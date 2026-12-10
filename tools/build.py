@@ -1,0 +1,477 @@
+#!/usr/bin/env python3
+"""
+Render the static site from data/*.json into index.html (+ legal pages),
+and assemble the deployable folder _site/.
+
+    python tools/build.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+OUT = ROOT / "_site"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import publist  # noqa: E402
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def load(name, default):
+    try:
+        return json.loads((DATA / name).read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def fmt_date(d: str | None, with_day=True) -> str:
+    if not d:
+        return ""
+    m = re.match(r"(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?", d)
+    if not m:
+        return d
+    y, mo, da = m.groups()
+    if mo and da and with_day:
+        return f"{int(da)} {MONTHS[int(mo) - 1]} {y}"
+    if mo:
+        return f"{MONTHS[int(mo) - 1]} {y}"
+    return y
+
+
+def years(start: str, end: str) -> str:
+    s, e = (start or "")[:4], (end or "")[:4]
+    if s and e and s != e:
+        return f"{s}–{e}"
+    return s or e
+
+
+def esc(s) -> str:
+    return html.escape(str(s or ""), quote=True)
+
+
+ME = re.compile(r"(Carbon,\s*C\.(?:\s*-?\s*C\.)?)")
+
+
+def authors_html(a: str) -> str:
+    a = esc(a)
+    return ME.sub(r'<span class="me">\1</span>', a)
+
+
+# ----------------------------------------------------------------------------
+# publications
+# ----------------------------------------------------------------------------
+CATS = [  # chip key, label, record types
+    ("articles", "Journal articles", {"journal", "editorial", "review"}),
+    ("books", "Books and chapters", {"book", "chapter"}),
+    ("proceedings", "Proceedings and reports", {"proceedings", "article", "preprint"}),
+    ("abstracts", "Published abstracts", {"abstract"}),
+    ("conference", "Conference contributions", {"conference"}),
+    ("theses", "Theses", {"thesis"}),
+]
+TYPE2CAT = {t: k for k, _, ts in CATS for t in ts}
+
+
+NOTE_RX = re.compile(r"\s*\[(?:HIGHLY CITED[^\]]*|HOT PAPER[^\]]*)\]", re.I)
+
+
+def venue_html(p: dict) -> str:
+    t = p["type"]
+    p = dict(p, details=NOTE_RX.sub("", p.get("details") or ""), venue=NOTE_RX.sub("", p.get("venue") or ""))
+    if t in ("journal", "editorial", "review", "abstract", "proceedings", "article") and p.get("journal"):
+        out = f"<i>{esc(p['journal'])}</i>"
+        if p.get("volume"):
+            out += f", {esc(p['volume']).rstrip('.')}"
+        det = re.sub(r"(\d)-(\d)", "\\1–\\2", (p.get("details") or "").strip()).rstrip(".")
+        if det:
+            out += esc(det) if det.startswith("(") else f", {esc(det)}"
+        if p.get("venue") and not p.get("volume") and not det and p["venue"] != p["journal"]:
+            rest = p["venue"][len(p["journal"]):].strip(" ,") if p["venue"].startswith(p["journal"]) else ""
+            if rest:
+                out += ", " + esc(rest)
+        return out
+    v = p.get("venue") or ""
+    if t in ("conference", "invited", "public"):
+        v = re.sub(r"\s*\(\d{1,2}\.[^()]*\d{4}[^()]*\)\.?\s*$", "", v).strip(" .")
+    return esc(v)
+
+
+def compile_theme(keywords: str):
+    parts = []
+    for k in [k.strip() for k in (keywords or "").split(";") if k.strip()]:
+        kk = re.escape(k)
+        parts.append(rf"\b{kk}" if len(k) >= 5 else rf"\b{kk}\b")
+    return re.compile("|".join(parts), re.I) if parts else None
+
+
+def prepare_pubs(records, themes, cfg):
+    show_cites = (cfg.get("publications") or {}).get("show_citations", True)
+    rx = [(t["key"], compile_theme(t.get("keywords", ""))) for t in themes]
+    out = []
+    for r in records:
+        cat = TYPE2CAT.get(r["type"])
+        if not cat:
+            continue
+        p = dict(r)
+        p["cat"] = cat
+        p["themes"] = [k for k, c in rx if c and c.search(r.get("title", ""))]
+        p["authors_html"] = authors_html(r.get("authors", ""))
+        p["venue_html"] = venue_html(r)
+        links = []
+        if r.get("doi"):
+            p["href"] = "https://doi.org/" + r["doi"]
+            links.append(("DOI", p["href"]))
+        elif r.get("url"):
+            p["href"] = r["url"]
+        if r.get("oa_url") and r.get("oa_url") != p.get("href") and "doi.org" not in (r.get("oa_url") or ""):
+            links.append(("Open access", r["oa_url"]))
+        if not r.get("doi") and cat in ("articles", "books", "proceedings"):
+            q = '"' + r.get("title", "")[:180] + '"'
+            links.append(("Find", "https://scholar.google.com/scholar?q=" + _q(q)))
+        p["links"] = links
+        p["cites"] = r.get("cited_by") if show_cites and r.get("cited_by") else None
+        if r.get("status") in ("in press", "accepted", "forthcoming") and not r.get("year"):
+            p["year"] = None
+        p["year_label"] = str(p["year"]) if p.get("year") else "In press"
+        out.append(p)
+    out.sort(key=lambda p: (p["year"] if p.get("year") else 9999, 1 if p.get("status") else 0, p.get("n") or 0), reverse=True)
+    return out
+
+
+def _q(s):
+    from urllib.parse import quote_plus
+    return quote_plus(s)
+
+
+def group_by_year(pubs):
+    groups, cur = [], None
+    for p in pubs:
+        lab = p["year_label"]
+        if not cur or cur["label"] != lab:
+            cur = {"label": lab, "items": []}
+            groups.append(cur)
+        cur["items"].append(p)
+    return groups
+
+
+# ----------------------------------------------------------------------------
+# talks, projects, honours, press
+# ----------------------------------------------------------------------------
+KIND = {"keynote": "Keynote", "invited talk": "Invited talk", "public talk": "Public talk",
+        "discussion": "Discussion", "chair": "Chair", "talk": "Talk", "poster": "Poster"}
+
+
+def prepare_talks(records, extra, today):
+    talks = []
+    for r in records:
+        if r["type"] not in ("invited", "public"):
+            continue
+        talks.append({"date": r.get("date") or (str(r.get("year")) if r.get("year") else ""),
+                      "title": r.get("title", ""), "event": venue_html(r),
+                      "kind": KIND.get(r.get("kind", ""), "Talk"), "year": r.get("year"),
+                      "link": r.get("url")})
+    for e in extra:
+        if not e.get("title"):
+            continue
+        ev = ", ".join(x for x in (e.get("event"), e.get("place")) if x)
+        talks.append({"date": e.get("date", ""), "title": e["title"], "event": esc(ev),
+                      "kind": KIND.get((e.get("kind") or "talk").lower(), e.get("kind") or "Talk"),
+                      "year": int(e["date"][:4]) if e.get("date", "")[:4].isdigit() else None,
+                      "link": e.get("link")})
+    talks.sort(key=lambda t: t["date"] or "", reverse=True)
+    for t in talks:
+        t["when"] = fmt_date(t["date"])
+        t["upcoming"] = bool(t["date"]) and t["date"][:10] > today
+    return talks
+
+
+def prepare_projects(rows):
+    cur, hi, allp = [], [], []
+    for p in rows:
+        if not p.get("title"):
+            continue
+        q = dict(p)
+        q["years"] = years(p.get("start", ""), p.get("end", ""))
+        allp.append(q)
+        if (p.get("status") or "").lower() == "current":
+            cur.append(q)
+        elif (p.get("highlight") or "").lower() in ("yes", "y", "x", "ja"):
+            hi.append(q)
+    key = lambda q: (q.get("start") or "")
+    cur.sort(key=lambda q: (q.get("end") or q.get("start") or "", q.get("start") or ""), reverse=True)
+    hi.sort(key=key, reverse=True)
+    allp.sort(key=key, reverse=True)
+    order = ["Public research funding", "Industry & transfer", "Teaching & outreach", "Internal grants"]
+    groups = {}
+    for q in allp:
+        groups.setdefault(q.get("category") or "Other", []).append(q)
+    archive = [(k, groups[k]) for k in order if k in groups] + \
+              [(k, v) for k, v in groups.items() if k not in order]
+    return cur, hi, archive, len(allp)
+
+
+def prepare_honours(rows):
+    ranks = sorted([h for h in rows if (h.get("kind") or "") == "ranking"], key=lambda h: h.get("year", ""))
+    others = sorted([h for h in rows if (h.get("kind") or "") != "ranking"],
+                    key=lambda h: h.get("year", ""), reverse=True)
+    spark = None
+    pts = []
+    for h in ranks:
+        m = re.search(r"rank\s*#?\s*(\d+)", h.get("detail", ""), re.I)
+        if m and h.get("year", "").isdigit():
+            pts.append((int(h["year"]), int(m.group(1))))
+    if len(pts) >= 2:
+        W, H, pad = 240, 64, 8
+        ys = [v for _, v in pts]
+        lo, hi = min(ys), max(ys)
+        span = max(hi - lo, 1)
+        coords = []
+        for i, (yr, v) in enumerate(pts):
+            x = pad + i * (W - 2 * pad) / (len(pts) - 1)
+            y = pad + (v - lo) / span * (H - 2 * pad - 14)   # lower rank = higher on the chart
+            coords.append((round(x, 1), round(y, 1), yr, v))
+        d = "M" + " L".join(f"{x},{y}" for x, y, _, _ in coords)
+        spark = {"w": W, "h": H, "d": d, "pts": coords}
+    rank_info = None
+    if pts:
+        rank_info = {"first": pts[0][0], "last": pts[-1][0], "best": min(v for _, v in pts),
+                     "latest": pts[-1][1], "body": ranks[-1].get("body", ""), "title": ranks[-1].get("title", ""),
+                     "field": re.sub(r",?\s*rank.*$", "", ranks[-1].get("detail", ""), flags=re.I)}
+    return others, rank_info, spark
+
+
+def prepare_press(feed_items, manual, hide_rules):
+    items = []
+    for i in feed_items:
+        items.append({"date": i.get("date"), "title": i.get("title"), "link": i.get("link"),
+                      "source": i.get("source") or "Department news"})
+    for m in manual:
+        if not m.get("title"):
+            continue
+        items.append({"date": m.get("date"), "title": m["title"], "link": m.get("link"),
+                      "source": ", ".join(x for x in (m.get("outlet"), m.get("medium")) if x) or "Press"})
+    frags = [publist.slug_title(h.get("what", "")) for h in hide_rules if h.get("what")]
+    urls = {h.get("what") for h in hide_rules}
+    items = [i for i in items if i.get("link") not in urls and
+             not any(f and f in publist.slug_title(i["title"]) for f in frags)]
+    seen, out = set(), []
+    for i in sorted(items, key=lambda i: i.get("date") or "", reverse=True):
+        k = i.get("link") or i["title"]
+        if k in seen:
+            continue
+        seen.add(k)
+        i["when"] = fmt_date(i.get("date"))
+        out.append(i)
+    return out
+
+
+NOTABLE = ["Die Zeit", "Zeit", "Süddeutsche Zeitung", "Frankfurter Allgemeine", "Spiegel Online", "Der Spiegel",
+           "Scientific American", "Bloomberg", "NBCnews", "The Conversation", "LiveScience.com", "ArsTechnica",
+           "Nautil.us", "mailOnline", "ScienceDaily", "Sciences et avenir.fr", "Welt.de", "Tagesschau",
+           "ARD Tagesthemen (mangelnde Maskenakzeptanz)", "ARD", "ZDF", "ARTE", "Nano (3sat)", "3sat",
+           "Deutschlandfunk", "Deutschlandfunk Nova", "Bayern 2", "WDR5", "SWR", "NDR", "Ö1",
+           "Schweizer Radio", "Deutsche Welle TV", "Mona Lisa in 3D (Nippon TV—Nationales Japanisches Fernsehen)",
+           "Mona Lisa in 3D (TV Asahi)", "Mona Lisa in 3D (MSNBC)", "N-TV", "SternTV", "Apotheken-Umschau",
+           "Neue Zürcher Zeitung", "Focus", "Stern", "Die Welt", "Handelsblatt", "taz", "Bild"]
+
+
+def clean_outlet(o: str) -> str:
+    o = o.split(";")[0]
+    o = re.sub(r"\s*\((?:mangelnde|Nippon|TV Asahi|MSNBC).*$", "", o)
+    o = re.sub(r"^Mona Lisa in 3D \(", "", o).rstrip(")")
+    return o.strip()
+
+
+def prepare_media(rows):
+    order = ["Print", "Television", "Radio and podcasts", "Online"]
+    by = {}
+    for r in rows:
+        by.setdefault(r.get("medium") or "Other", []).append(r)
+    counts = [(m, len(by[m])) for m in order if m in by]
+    names = {r["outlet"] for r in rows}
+    notable, seen_keys = [], set()
+    for n in NOTABLE:
+        for r in rows:
+            if r["outlet"] == n or r["outlet"].startswith(n + " ("):
+                c = clean_outlet(r["outlet"])
+                k = re.sub(r"^(die|der|das|the)\s+", "", c.lower())
+                if k not in seen_keys:
+                    seen_keys.add(k)
+                    notable.append(c)
+    groups = [(m, sorted({clean_outlet(r["outlet"]) for r in by[m]}, key=str.casefold)) for m in order if m in by]
+    return counts, notable, groups, len(rows)
+
+
+def kanizsa_svg() -> str:
+    """Kanizsa triangle: three 'pac-man' inducers whose 60° cut-outs align to an
+    illusory, downward-pointing triangle. Each inducer starts rotated (--from)
+    and turns into place once (CSS animation, skipped for reduced motion)."""
+    import math
+    s = 620.0
+    h = s * math.sqrt(3) / 2
+    r = 0.27 * s
+    pad = r + 4
+    A, B, C = (pad, pad), (pad + s, pad), (pad + s / 2, pad + h)
+    W, H = s + 2 * pad, h + 2 * pad
+    c30, s30 = math.cos(math.radians(30)) * r, math.sin(math.radians(30)) * r
+    d = f"M0,0 L{c30:.2f},{s30:.2f} A{r:.2f},{r:.2f} 0 1 1 {c30:.2f},{-s30:.2f} Z"
+    parts = []
+    for i, ((x, y), ang, fr) in enumerate(zip((A, B, C), (30, 150, -90), (-124, 101, 208))):
+        parts.append(
+            f'<g transform="translate({x:.2f} {y:.2f})"><g class="inducer" style="--i:{i};--from:{fr}deg">'
+            f'<circle r="{r:.2f}" fill="none"/><path class="disc" transform="rotate({ang})" d="{d}"/></g></g>')
+    return (f'<svg class="kanizsa" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-labelledby="kz-t">'
+            f'<title id="kz-t">Kanizsa triangle: three black discs with wedge-shaped cut-outs. '
+            f'Most viewers see a bright white triangle that is not drawn.</title>{"".join(parts)}</svg>')
+
+
+# ----------------------------------------------------------------------------
+def main():
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    content = load("content.json", {})
+    prof = content.get("profile", {})
+    pubs_raw = load("publications.json", {"records": []})["records"]
+    feed = load("press_feed.json", {"items": []})
+    podcast = load("podcast.json", {"episodes": []})
+    oa = load("openalex.json", {"author": {}})
+    meta = load("meta.json", {})
+    today = dt.date.today().isoformat()
+
+    themes = content.get("research", [])
+    pubs = prepare_pubs(pubs_raw, themes, cfg)
+    chip_counts = {k: sum(1 for p in pubs if p["cat"] == k) for k, _, _ in CATS}
+    chips = [(k, lab, chip_counts[k]) for k, lab, _ in CATS if chip_counts[k]]
+    theme_counts = {t["key"]: sum(1 for p in pubs if t["key"] in p["themes"] and p["cat"] == "articles")
+                    for t in themes}
+    groups = group_by_year(pubs)
+
+    # selected publications (title fragments from the workbook)
+    selected = []
+    for s in content.get("selected", []):
+        frag = publist.slug_title(s.get("title_contains", ""))
+        if not frag:
+            continue
+        hit = next((p for p in pubs if p["cat"] in ("articles", "books") and frag in publist.slug_title(p["title"])), None)
+        if hit and hit not in selected:
+            hit = dict(hit, note=s.get("note", ""))
+            selected.append(hit)
+
+    n_journal = sum(1 for r in pubs_raw if r["type"] == "journal")
+    n_conf = chip_counts.get("conference", 0)
+    talks = prepare_talks(pubs_raw, content.get("talks_extra", []), today)
+    n_invited = sum(1 for r in pubs_raw if r["type"] == "invited")
+    upcoming = [t for t in talks if t["upcoming"]]
+    upcoming.sort(key=lambda t: t["date"])
+    recent = [t for t in talks if not t["upcoming"]][: (cfg.get("display") or {}).get("talks_initial", 12)]
+    talk_years = []
+    for t in talks:
+        y = t["date"][:4] or "Undated"
+        if not talk_years or talk_years[-1][0] != y:
+            talk_years.append((y, []))
+        talk_years[-1][1].append(t)
+
+    facts = []
+    n_total = sum(1 for r in pubs_raw if r["type"] in ("journal", "editorial", "review", "book", "chapter",
+                                                        "proceedings", "article", "abstract", "thesis"))
+    for f in content.get("facts", []):
+        v = f.get("value", "")
+        v = v.replace("{journal_count}", str(n_journal)).replace("{invited_count}", str(n_invited))
+        if f.get("label", "").lower() == "publications" and n_total >= 500:
+            v = f"{n_total // 50 * 50}+"
+        facts.append({"label": f.get("label", ""), "value": v, "note": f.get("note", "")})
+
+    positions = content.get("positions", [])
+    pos_current = [p for p in positions if p.get("group") == "current"]
+    pos_past = [p for p in positions if p.get("group") == "past"]
+    pos_edu = [p for p in positions if p.get("group") == "education"]
+
+    links = content.get("links", [])
+    link_groups = {}
+    for l in links:
+        link_groups.setdefault(l.get("group") or "Links", []).append(l)
+
+    cur_projects, hi_projects, archive, n_projects = prepare_projects(content.get("projects", []))
+    honours, rank_info, spark = prepare_honours(content.get("honours", []))
+    press = prepare_press(feed.get("items", []), content.get("press", []), content.get("hide", []))
+    media_counts, notable, media_groups, n_outlets = prepare_media(content.get("media_archive", []))
+
+    eps = podcast.get("episodes") or []
+    pod = {"count": podcast.get("count") or len(eps), "title": podcast.get("title") or "Die Bamberger Psychokalypse",
+           "episodes": [dict(e, when=fmt_date(e.get("date"))) for e in eps[:4]],
+           "first": (eps[-1]["date"][:4] if eps and eps[-1].get("date") else "2020"),
+           "last": (eps[0]["date"][:4] if eps and eps[0].get("date") else (podcast.get("last") or "")[:4])}
+
+    updated = meta.get("checked_at") or dt.datetime.now(dt.timezone.utc).isoformat()
+    ctx = dict(
+        cfg=cfg, p=prof, links=links, link_groups=link_groups, facts=facts,
+        pos_current=pos_current, pos_past=pos_past, pos_edu=pos_edu,
+        themes=themes, theme_counts=theme_counts,
+        selected=selected, groups=groups, chips=chips, n_pubs=len(pubs), n_total=n_total,
+        n_journal=n_journal, n_conf=n_conf,
+        initial=(cfg.get("display") or {}).get("publications_initial", 40),
+        cur_projects=cur_projects, hi_projects=hi_projects, archive=archive, n_projects=n_projects,
+        honours=honours, rank=rank_info, spark=spark,
+        editorial=content.get("editorial", []), boards=content.get("boards", []),
+        memberships=[m for m in content.get("memberships", []) if m.get("group") != "beyond"],
+        beyond=[m for m in content.get("memberships", []) if m.get("group") == "beyond"],
+        upcoming=upcoming, recent=recent, talk_years=talk_years, n_talks=len(talks),
+        press=press, press_initial=(cfg.get("display") or {}).get("press_initial", 8),
+        topics=content.get("media_topics", []), media_counts=media_counts, notable=notable,
+        media_groups=media_groups, n_outlets=n_outlets, pod=pod,
+        oa=oa.get("author") or {}, updated=fmt_date(updated[:10]), updated_iso=updated[:10],
+        year=dt.date.today().year, today=today, kanizsa=kanizsa_svg(),
+    )
+
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"),
+                      autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
+    env.filters["fmt_date"] = fmt_date
+    env.filters["nl2br"] = lambda s: (esc(s).replace("\n", "<br>"))
+
+    pages = {"index.html": "index.html", "impressum.html": "impressum.html",
+             "datenschutz.html": "datenschutz.html", "404.html": "404.html"}
+    for out, tpl in pages.items():
+        (ROOT / out).write_text(env.get_template(tpl).render(**ctx, page=out), encoding="utf-8")
+
+    site = cfg.get("site_url", "").rstrip("/")
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>{site}/</loc><lastmod>{updated[:10]}</lastmod></url>\n'
+        f'  <url><loc>{site}/impressum.html</loc></url>\n  <url><loc>{site}/datenschutz.html</loc></url>\n</urlset>\n',
+        encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site}/sitemap.xml\n", encoding="utf-8")
+
+    # deployable folder
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    for f in ["index.html", "impressum.html", "datenschutz.html", "404.html", "sitemap.xml", "robots.txt",
+              "favicon.svg", "favicon.ico", "apple-touch-icon.png", "CNAME"]:
+        if (ROOT / f).exists():
+            shutil.copy2(ROOT / f, OUT / f)
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    # forwarding pages for the old site's addresses (never overwrite a real page)
+    for old, target in (cfg.get("redirects") or {}).items():
+        if (OUT / old).exists() or "/" in old:
+            continue
+        url = target if target.startswith("http") else f"{site}/{target.lstrip('./')}"
+        (OUT / old).write_text(
+            '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+            f'<title>Moved</title><meta http-equiv="refresh" content="0; url={html.escape(target)}">'
+            f'<link rel="canonical" href="{html.escape(url)}"><meta name="robots" content="noindex">'
+            '</head><body><p>This page has moved to '
+            f'<a href="{html.escape(target)}">{html.escape(url)}</a>.</p></body></html>\n',
+            encoding="utf-8")
+    print(f"built: {len(pubs)} publications, {len(talks)} talks, {n_projects} projects, "
+          f"{len(press)} press items -> {OUT.relative_to(ROOT)}/")
+
+
+if __name__ == "__main__":
+    main()

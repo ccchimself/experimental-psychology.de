@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block lang %}de{% endblock %}
+{% block title %}Impressum | {{ p.name }}{% endblock %}
+{% block main %}
+<article class="legal wrap">
+  <h1>Impressum</h1>
+  <h2>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
+  <p>{{ p.academic_title }} {{ p.name }}<br>{{ p.address|nl2br|safe }}</p>
+  <h2>Kontakt</h2>
+  <p>Telefon: {{ p.phone }}<br>E-Mail: <a href="mailto:{{ p.email }}">{{ p.email }}</a></p>
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>{{ p.academic_title }} {{ p.name }}, Anschrift wie oben.</p>
+  <h2>Hinweis</h2>
+  <p>Dies ist die persönliche Website von {{ p.name }}. Sie ist kein offizielles Informationsangebot der Otto-Friedrich-Universität Bamberg.</p>
+  <h2>Haftung für Inhalte</h2>
+  <p>Die Inhalte dieser Seiten wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen. Teile der Publikations- und Pressedaten werden automatisch aus öffentlichen Datenbanken (ORCID, OpenAlex, Crossref) und Newsfeeds übernommen. Bei Bekanntwerden von Rechtsverletzungen werden betroffene Inhalte umgehend entfernt.</p>
+  <h2>Haftung für Links</h2>
+  <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte kein Einfluss besteht. Für diese fremden Inhalte ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden derartige Links umgehend entfernt.</p>
+  <h2>Urheberrecht</h2>
+  <p>Die Inhalte dieser Website unterliegen dem deutschen Urheberrecht. Porträtfoto: {{ p.portrait_credit|replace('Portrait: ', '') }}.</p>
+  <h2>Schriften</h2>
+  <p>Jost (indestructible type*) und Newsreader (Production Type), beide unter der SIL Open Font License, lokal von diesem Server ausgeliefert.</p>
+</article>
+{% endblock %}

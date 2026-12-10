@@ -1,0 +1,4205 @@
+{
+ "profile": {
+  "name": "Claus-Christian Carbon",
+  "short_name": "CCC",
+  "academic_title": "Prof. Dr.",
+  "position": "Head of the Department of General Psychology and Methodology, University of Bamberg",
+  "tagline": "The art of science, the science of art.",
+  "intro": "Experimental psychologist. I study how perception constructs what we find beautiful, accept as new and believe to be true.",
+  "statement": "Perception is not a copy of the world but a prediction about it, and its illusions reveal its power rather than its failures. My group studies how this constructive machinery shapes what we find beautiful, what we accept as innovative and what we take to be true: in art and faces, in cars and everyday products, in cognitive maps and conspiracy narratives. Because aesthetic experience is dynamic and bound to its context, we measure it as it unfolds and, wherever possible, where it actually happens.",
+  "bio": "Claus-Christian Carbon (CCC) is a full professor and Head of the Department of General Psychology and Methodology at the University of Bamberg, Germany, where he leads the research group EPÆG (Ergonomics, Psychological Æsthetics, Gestalt) and the Bamberg Graduate School of Affective and Cognitive Sciences (BaGrACS), which he founded in 2013. He studied psychology (Dipl.-Psych.) and philosophy (M.A.) at the University of Trier, received his PhD from Freie Universität Berlin and his habilitation from the University of Vienna, and has held visiting positions at the University of Glasgow, Delft University of Technology and the universities of Warsaw and Pavia.\n\nHe is the author of more than 500 publications, including more than 270 peer-reviewed journal articles, mainly on perception, empirical aesthetics, design and innovation, and has conducted research projects with a total volume of more than €5 million, many of them with partners from industry. CCC is Editor-in-Chief of Art & Perception, Section Editor of Perception and i-Perception, and Associate Editor of Frontiers in Psychology, Frontiers in Neuroscience, Journal of Perceptual Imaging and Advances in Cognitive Psychology. Since 2023 he has been an ordinary member of the European Academy of Sciences and Arts.",
+  "bio_short": "Claus-Christian Carbon studied psychology (Dipl.-Psych.) and philosophy (M.A.), received his PhD from Freie Universität Berlin and his habilitation from the University of Vienna. He is Head of the Department of General Psychology and Methodology at the University of Bamberg and leads EPÆG, a research group on cognitive ergonomics, psychological aesthetics and Gestalt. He is Editor-in-Chief of Art & Perception.",
+  "email": "ccc@experimental-psychology.de",
+  "phone": "+49 951 863-1861",
+  "address": "University of Bamberg\nDepartment of General Psychology and Methodology\nMarkusplatz 3\n96047 Bamberg, Germany",
+  "portrait_credit": "Portrait: Val Thoermer",
+  "meta_description": "Claus-Christian Carbon, Head of the Department of General Psychology and Methodology at the University of Bamberg: research on perception, empirical aesthetics, Gestalt, design and innovation. Publications, projects, talks and press.",
+  "press_note": "For interviews and background talks, please write by email. A portrait for press use and short biographies are below.",
+  "domain": "experimental-psychology.de"
+ },
+ "links": [
+  {
+   "label": "ORCID",
+   "url": "https://orcid.org/0000-0002-3446-9347",
+   "group": "Profiles"
+  },
+  {
+   "label": "Google Scholar",
+   "url": "https://scholar.google.com/citations?user=RfizTekAAAAJ&hl=en",
+   "group": "Profiles"
+  },
+  {
+   "label": "OpenAlex",
+   "url": "https://openalex.org/authors/A5057742743",
+   "group": "Profiles"
+  },
+  {
+   "label": "ResearchGate",
+   "url": "https://www.researchgate.net/profile/Claus-Christian-Carbon",
+   "group": "Profiles"
+  },
+  {
+   "label": "Web of Science",
+   "url": "https://www.webofscience.com/wos/author/record/A-7494-2008",
+   "group": "Profiles"
+  },
+  {
+   "label": "Frontiers Loop",
+   "url": "https://loop.frontiersin.org/people/39287/overview",
+   "group": "Profiles"
+  },
+  {
+   "label": "Department, University of Bamberg",
+   "url": "https://www.uni-bamberg.de/en/allgpsych/",
+   "group": "Institutions"
+  },
+  {
+   "label": "Research group EPÆG",
+   "url": "https://www.epaeg.de/",
+   "group": "Institutions"
+  },
+  {
+   "label": "Graduate school BaGrACS",
+   "url": "https://www.uni-bamberg.de/BaGrACS/",
+   "group": "Institutions"
+  },
+  {
+   "label": "Art & Perception",
+   "url": "https://brill.com/view/journals/artp/artp-overview.xml",
+   "group": "Institutions"
+  },
+  {
+   "label": "European Academy of Sciences and Arts",
+   "url": "https://euro-acad.eu/",
+   "group": "Institutions"
+  },
+  {
+   "label": "Podcast: Die Bamberger Psychokalypse",
+   "url": "https://bamberger-psychokalypse.de/",
+   "group": "Media"
+  },
+  {
+   "label": "Podcast on Spotify",
+   "url": "https://open.spotify.com/show/3RJ33azqEB8UB2GhkE91VT",
+   "group": "Media"
+  },
+  {
+   "label": "Podcast on Apple Podcasts",
+   "url": "https://podcasts.apple.com/podcast/id1518294463",
+   "group": "Media"
+  },
+  {
+   "label": "Lab on Instagram",
+   "url": "https://www.instagram.com/allgpsych_uni_bamberg/",
+   "group": "Media"
+  },
+  {
+   "label": "Department news",
+   "url": "https://www.uni-bamberg.de/allgpsych/news/",
+   "group": "Media"
+  }
+ ],
+ "facts": [
+  {
+   "label": "Publications",
+   "value": "500+",
+   "note": "auto: replaced by the live count if higher"
+  },
+  {
+   "label": "Peer-reviewed journal articles",
+   "value": "{journal_count}",
+   "note": "auto"
+  },
+  {
+   "label": "Invited talks and keynotes",
+   "value": "{invited_count}",
+   "note": "auto"
+  },
+  {
+   "label": "h-index (Google Scholar)",
+   "value": "60+",
+   "note": "per CV; update by hand"
+  },
+  {
+   "label": "Citations (Google Scholar)",
+   "value": "12,500+",
+   "note": "per CV; update by hand"
+  },
+  {
+   "label": "Third-party funding",
+   "value": "€5 million+",
+   "note": ""
+  },
+  {
+   "label": "World's Top 2% Scientists",
+   "value": "2021–2025",
+   "note": "Stanford University & Elsevier"
+  }
+ ],
+ "positions": [
+  {
+   "period": "since 2008",
+   "role": "Full professor and Head of the Department of General Psychology and Methodology",
+   "organisation": "University of Bamberg",
+   "group": "current"
+  },
+  {
+   "period": "since 2010",
+   "role": "Head of the research group EPÆG (Ergonomics, Psychological Æsthetics, Gestalt)",
+   "organisation": "University of Bamberg",
+   "group": "current"
+  },
+  {
+   "period": "since 2013",
+   "role": "Founder and head of the Bamberg Graduate School of Affective and Cognitive Sciences (BaGrACS)",
+   "organisation": "University of Bamberg",
+   "group": "current"
+  },
+  {
+   "period": "since 2023",
+   "role": "Ordinary member",
+   "organisation": "European Academy of Sciences and Arts",
+   "group": "current"
+  },
+  {
+   "period": "since 2024",
+   "role": "International professor, Faculty of Psychology",
+   "organisation": "UniNettuno, Rome",
+   "group": "current"
+  },
+  {
+   "period": "since 2025",
+   "role": "Programme director, PhD in Innovation Science and BSc in Psychology",
+   "organisation": "Kutaisi International University, Georgia",
+   "group": "current"
+  },
+  {
+   "period": "since 2026",
+   "role": "Lead senior scientific advisor",
+   "organisation": "Alma Mater Europaea – ECH, Research Institute of the European Academy of Sciences and Arts",
+   "group": "current"
+  },
+  {
+   "period": "since 2023",
+   "role": "Co-founder, CEO and chief science officer",
+   "organisation": "PsyAIHance GmbH, Berlin",
+   "group": "current"
+  },
+  {
+   "period": "since 2019",
+   "role": "Member of the Future Council (Zukunftsrat)",
+   "organisation": "City of Bamberg",
+   "group": "current"
+  },
+  {
+   "period": "2021–2023",
+   "role": "Dean of the Faculty of Human Sciences",
+   "organisation": "University of Bamberg",
+   "group": "past"
+  },
+  {
+   "period": "2018–2019",
+   "role": "Director of the Institute of Psychology",
+   "organisation": "University of Bamberg",
+   "group": "past"
+  },
+  {
+   "period": "2012",
+   "role": "Visiting professor",
+   "organisation": "University of Pavia; University of Warsaw (2007, 2011, 2012)",
+   "group": "past"
+  },
+  {
+   "period": "2008",
+   "role": "Visiting professor",
+   "organisation": "Delft University of Technology",
+   "group": "past"
+  },
+  {
+   "period": "2005–2008",
+   "role": "Assistant professor, then associate professor (Privatdozent)",
+   "organisation": "University of Vienna",
+   "group": "past"
+  },
+  {
+   "period": "2004",
+   "role": "Visiting post-doctoral researcher",
+   "organisation": "University of Glasgow",
+   "group": "past"
+  },
+  {
+   "period": "2001–2005",
+   "role": "Researcher and project manager (DFG “Face Processing”, SFB 626 “Empirical Aesthetics”)",
+   "organisation": "Freie Universität Berlin",
+   "group": "past"
+  },
+  {
+   "period": "2006",
+   "role": "Habilitation in psychology: “On the processing and representation of complex visual objects”",
+   "organisation": "University of Vienna",
+   "group": "education"
+  },
+  {
+   "period": "2003",
+   "role": "PhD in psychology (magna cum laude): “Face processing: Early processing in the recognition of faces”",
+   "organisation": "Freie Universität Berlin",
+   "group": "education"
+  },
+  {
+   "period": "1999",
+   "role": "M.A. in philosophy",
+   "organisation": "University of Trier",
+   "group": "education"
+  },
+  {
+   "period": "1998",
+   "role": "Dipl.-Psych. (psychology)",
+   "organisation": "University of Trier",
+   "group": "education"
+  }
+ ],
+ "research": [
+  {
+   "key": "aesthetics",
+   "title": "Empirical aesthetics and art",
+   "text": "Why some things move us and others leave us cold. We study aesthetic experience as a dynamic process: the pleasure of insight (the Aesthetic Aha), semantic instability and ambiguity, kitsch versus art, and art experienced in museums and other real settings rather than only on lab screens.",
+   "keywords": "aesthetic; art; artwork; artist; beauty; beautiful; liking; kitsch; painting; museum; gallery; Mona Lisa; Vermeer; Mondrian; Rembrandt; ambiguity; instability; insight; Aha; appreciation; taste"
+  },
+  {
+   "key": "perception",
+   "title": "Perception, Gestalt and illusions",
+   "text": "Illusions show the power of perception, not its failure. We use them, from the moon illusion to bistable motion and lighting conventions in paintings, to understand perception as active prediction and the emergence of Gestalt.",
+   "keywords": "illusion; Gestalt; perception; perceptual; perceive; bistable; multistable; structure-from-motion; kinetic-depth; moon; shadow; light; colour; color; depth; occlusion; serial dependence; numerosity; saccad; adaptation"
+  },
+  {
+   "key": "faces",
+   "title": "Faces",
+   "text": "How we recognise familiar faces, how face representations adapt within minutes and persist for days, why roughly one in 40 people lives with congenital prosopagnosia, and how face masks change the reading of emotions.",
+   "keywords": "face; faces; facial; prosopagnos; Thatcher; mask; emotion; attractiveness; attractive; super-recogni; selfie; identity; other-race; beard"
+  },
+  {
+   "key": "design",
+   "title": "Design, innovation and acceptance",
+   "text": "Psychology as the basis of design rather than an end-of-pipe test. We study how people come to accept the substantially new, using methods such as the Repeated Evaluation Technique, in cars and interiors, products, brands, digital services and e-mobility.",
+   "keywords": "design; innovation; innovative; product; car; automotive; vehicle; interior; consumer; brand; marketing; acceptance; usability; ergonomic; mobility; e-mobility; SME; creativity; creative; umwelt; sustainab"
+  },
+  {
+   "key": "multisensory",
+   "title": "Haptics and the multisensory",
+   "text": "Beyond the predominance of the visual: touch, materials, sound and taste shape experience as much as sight. We study haptic aesthetics, material perception and multisensory congruence, also within the EU doctoral network EXPLORA.",
+   "keywords": "haptic; touch; tactile; multisensory; cross-modal; crossmodal; sound; acoustic; music; material; texture; taste; food; flavour; smell; olfactory; beer; ASMR"
+  },
+  {
+   "key": "society",
+   "title": "Cognition, beliefs and science",
+   "text": "Cognitive maps that bend distances along political borders, the flat Earth in our implicit representations, conspiracy theories as stories of individuation, misinformation, and fair indicators of scientific impact.",
+   "keywords": "cognitive map; distance; map; conspiracy; misinformation; belief; stereotype; alien; SETI; extraterrestrial; h-index; scientometric; citation; statistics anxiety; science"
+  }
+ ],
+ "selected": [
+  {
+   "title_contains": "High-resolution Kitsch by AI",
+   "note": "Guest editorial, Perception 2026"
+  },
+  {
+   "title_contains": "The Communicative Umwelt for Creative Design",
+   "note": ""
+  },
+  {
+   "title_contains": "About the role of perceptual psychology in art history",
+   "note": ""
+  },
+  {
+   "title_contains": "The impact of face masks on emotional reading",
+   "note": "Highly Cited Paper (Web of Science)"
+  },
+  {
+   "title_contains": "Psychology of Design",
+   "note": ""
+  },
+  {
+   "title_contains": "Understanding human perception by human-made illusions",
+   "note": ""
+  },
+  {
+   "title_contains": "The Aesthetic Aha",
+   "note": ""
+  },
+  {
+   "title_contains": "Sustained effects of adaptation on the perception of familiar faces",
+   "note": ""
+  },
+  {
+   "title_contains": "The cycle of preference",
+   "note": ""
+  },
+  {
+   "title_contains": "The Earth is flat when personally significant experiences",
+   "note": ""
+  },
+  {
+   "title_contains": "Escaping attention",
+   "note": ""
+  }
+ ],
+ "projects": [
+  {
+   "status": "current",
+   "start": "2026",
+   "end": "",
+   "title": "Science and education event series “The Magic of Science”",
+   "original_title": "Wissenschafts- und Bildungsveranstaltungsreihe \"Die Magie der Wissenschaft\"",
+   "funder": "Oberfrankenstiftung",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Teaching & outreach",
+   "highlight": "yes",
+   "link": "",
+   "description": "A public series of science and education events in Upper Franconia.",
+   "show": "yes"
+  },
+  {
+   "status": "current",
+   "start": "2026-02",
+   "end": "2026-12",
+   "title": "Increasing Resilience against Misinformation in Societies",
+   "original_title": "",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Roetner, M.",
+   "category": "Internal grants",
+   "highlight": "yes",
+   "link": "",
+   "description": "How societies can become more resilient against misinformation.",
+   "show": "yes"
+  },
+  {
+   "status": "current",
+   "start": "2025-10",
+   "end": "2029-09",
+   "title": "Perception of materials, objects and spaces through active EXPLORAtion (EXPLORA)",
+   "original_title": "",
+   "funder": "European Research Executive Agency (REA)",
+   "programme": "Horizon Europe, Marie Skłodowska-Curie Actions (Doctoral Network)",
+   "role": "Principal investigator",
+   "partners": "coordinated by Katja Doerschner",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "https://cordis.europa.eu/project/id/101226908",
+   "description": "Horizon Europe Marie Skłodowska-Curie Doctoral Network on how we perceive materials, objects and spaces through active exploration, coordinated by Katja Doerschner. The Bamberg node studies active, multisensory exploration and aesthetic experience.",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2024-09",
+   "end": "2026-02",
+   "title": "ANTI-STUTTER: Assistive Anti-Stutter AI Technology",
+   "original_title": "ANTI-STOTTER: Assistive Anti-Stotter KI-Technologie",
+   "funder": "Federal Ministry of Education and Research (BMBF)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "Assistive AI technology for people who stutter, funded by the German Federal Ministry of Education and Research.",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2024-09",
+   "end": "2025-12",
+   "title": "The development of the Touch Affordance Scale (TAS) for recording aesthetic and explorative behaviors in the context of the sense of touch. Foundations for haptic aesthetics research",
+   "original_title": "Die Entwicklung der Touch Affordance Skala (TAS) zur Erfassung ästhetischer und explorativer Verhaltensweisen im Kontext des Tastsinns. Grundlegungen für eine haptische Ästhetikforschung",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Campagna, M.",
+   "category": "Internal grants",
+   "highlight": "yes",
+   "link": "",
+   "description": "Horizon Europe Marie Skłodowska-Curie Doctoral Network on how we perceive materials, objects and spaces through active exploration, coordinated by Katja Doerschner. The Bamberg node studies active, multisensory exploration and aesthetic experience.",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2024",
+   "end": "",
+   "title": "Car clinics",
+   "original_title": "",
+   "funder": "BMW AG Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2024",
+   "end": "",
+   "title": "Aesthetics of stoma care products",
+   "original_title": "",
+   "funder": "Salts Healthcare",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2024",
+   "end": "",
+   "title": "Analysis and evaluation of the speech therapy intervention project TELE-JUST (online group speech therapy for adolescents aged between 14 and 17)",
+   "original_title": "Analyse und Evaluation des sprachtherapeutischen Interventionsprojekt TELE-JUST (Online-Gruppensprachtherapie für Jugendliche im Alter zwischen 14 und 17)",
+   "funder": "GeBO – Gesundheitseinrichtungen des Bezirks Oberfranken",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2024",
+   "end": "",
+   "title": "Educational conference on the sustainability of nutrition and social interaction in Upper FranconiaOberfranken",
+   "original_title": "Bildungskonferenz Nachhaltigkeit der Ernährung und des Sozialen Miteinanders",
+   "funder": "Oberfrankenstiftung",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2023-10",
+   "end": "2024-08",
+   "title": "Perceptual Theory – Insights from Psychology and Design",
+   "original_title": "Wahrnehmungstheorie – Einblicke aus Psychologie und Gestaltung",
+   "funder": "Virtual University of Bavaria (vhb)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2023",
+   "end": "",
+   "title": "Design Evaluation",
+   "original_title": "",
+   "funder": "BMW AG Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2023-03",
+   "end": "2023-10",
+   "title": "About the impact of multisensory virtualisation of nature experience on wellbeing",
+   "original_title": "Multisensorische Virtualisierung von Naturwahrnehmung und deren Einfluss auf das Wohlbefinden",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Weeth, A.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2023-01",
+   "end": "2025-12",
+   "title": "SME AI Experience Centre",
+   "original_title": "KMU-KI-Erfahrungszentrum",
+   "funder": "Bavarian Ministry of Economic Affairs, Regional Development and Energy",
+   "programme": "",
+   "role": "Co-investigator",
+   "partners": "with Schmid, U., Franz, J.",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "A centre where small and medium-sized enterprises can experience and adopt artificial intelligence, with U. Schmid and J. Franz. Recognised as an ‘Innovationsort’ in the 2025 ‘Innovator des Jahres’ competition.",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2022",
+   "end": "",
+   "title": "Innovation in Design",
+   "original_title": "",
+   "funder": "BMW AG Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2022",
+   "end": "",
+   "title": "Innovation in Psychoacoustics",
+   "original_title": "",
+   "funder": "BMW AG Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2022",
+   "end": "",
+   "title": "Brand core of the Rennsteig region",
+   "original_title": "Markenkern Rennsteig-Region",
+   "funder": "Heinz-Glas Kleintettau",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2021",
+   "end": "",
+   "title": "Psychoacoustical measures",
+   "original_title": "",
+   "funder": "BMW AG Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2022-04",
+   "end": "2022-09",
+   "title": "Complexity II",
+   "original_title": "Komplexität II",
+   "funder": "Virtual University of Bavaria (vhb)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2021-08",
+   "end": "2022-03",
+   "title": "Complexity I",
+   "original_title": "Komplexität I",
+   "funder": "Virtual University of Bavaria (vhb)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2021-08",
+   "end": "2022-12",
+   "title": "Distance as Chance for SMEs: Strategic Virtualization",
+   "original_title": "Distanz als Chance für KMU: Strategische Virtualisation",
+   "funder": "European Social Fund (ESF) and Bavarian Ministry of Science",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Raab, M. H.",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2019-08",
+   "end": "2021-07",
+   "title": "Developing Future Car Concepts",
+   "original_title": "",
+   "funder": "Brose Fahrzeugteile",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "yes",
+   "link": "",
+   "description": "Psychological foundations for future car concepts, including the interaction with car doors.",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2019-11",
+   "end": "2021-10",
+   "title": "Emotional Design for SMEs — Using emotional psychology for effective communication of brands products and services",
+   "original_title": "Emotional Design für KMU— Emotionspsychologie zur effektiven Kommunikation von Marken, Produkten und Dienstleistungen nutzen",
+   "funder": "European Social Fund (ESF) and Bavarian Ministry of Science",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2019",
+   "end": "",
+   "title": "Foundations for a marketing campaign",
+   "original_title": "Grundlagen für eine Marketingoffensive",
+   "funder": "Heinz-Glas Kleintettau",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2019",
+   "end": "",
+   "title": "Improving energy efficiency through innovative psychological approaches",
+   "original_title": "Verbesserung der Energieeffizienz durch innovative psychologische Ansätze",
+   "funder": "ista International GmbH",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2019-06",
+   "end": "2020-12",
+   "title": "Haptic quality",
+   "original_title": "",
+   "funder": "BMW AG Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2019-05",
+   "end": "2019-09",
+   "title": "Update for Designing and analyzing questionnaires",
+   "original_title": "Aktualisierung zu „Praxis der Fragebogenkonstruktion: Von der Idee bis zur Auswertung“",
+   "funder": "Virtual University of Bavaria (vhb)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2018-04",
+   "end": "2019-12",
+   "title": "Methods for Perceived Quality",
+   "original_title": "",
+   "funder": "BMW AG Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2018-10",
+   "end": "2019-12",
+   "title": "Aesthetics and Experience",
+   "original_title": "",
+   "funder": "BMW AG Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2018",
+   "end": "",
+   "title": "Associations and product preferences in retail",
+   "original_title": "Assoziationen und Produktpräferenzen im Einzelhandel",
+   "funder": "TTL / TTM",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2018-04",
+   "end": "2020-03",
+   "title": "Visual perception in head-mounted displays",
+   "original_title": "Methoden für die realitätsgetreue visuelle Wahrnehmung durch Eye-Tracking im Head-Mounted Display",
+   "funder": "Bavarian Research Foundation",
+   "programme": "",
+   "role": "Co-investigator",
+   "partners": "with Wartzack, S., Wagner, P.-O.; joint project of FAU Erlangen, U Bamberg and BMW AG München",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2017-10",
+   "end": "2018-12",
+   "title": "Evaluation of the pilot introduction of joint assessment procedures in the German armed forces",
+   "original_title": "Evaluative Begleitung der Einführung von bundeswehrgemeinsamen Assessmentverfahren im Rahmen einer Pilotanwendung",
+   "funder": "Federal Ministry of Defence",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2018-03",
+   "end": "2020-02",
+   "title": "Figural Face Aftereffects with information of local features—CA 917/7",
+   "original_title": "Gesichtsadaptationseffekte mit Informationen lokaler Merkmale",
+   "funder": "German Research Foundation (DFG)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "How information from local features drives figural face aftereffects (DFG CA 917/7).",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2017-05",
+   "end": "2017-09",
+   "title": "Patterns of interaction of car doors",
+   "original_title": "Interaktionsmuster bei PKW-Seiteneinstiegs- und Heckklappentüren",
+   "funder": "Brose Fahrzeugteile GmbH & Co. KG Bamberg",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2017-05",
+   "end": "2017-12",
+   "title": "user-oriented booking experience—phase 1",
+   "original_title": "Bedürfnisorientiertes Buchungserlebnis—Phase 1",
+   "funder": "NixWieWeg GmbH, Parkstein",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2017-06",
+   "end": "2019-05",
+   "title": "Fit for Innovation — Blended-Training of Innovation Capacity for SMEs",
+   "original_title": "Fit für Innovation — Kreativität und Innovationsfähigkeit in KMU netzgestützt trainieren",
+   "funder": "European Social Fund (ESF) and Bavarian Ministry of Science",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2017-01",
+   "end": "2017-08",
+   "title": "Vermeer studio (USA)",
+   "original_title": "",
+   "funder": "Bavarian Research Alliance (BayFOR)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2017-02",
+   "end": "2017-11",
+   "title": "Investigating the moon illusion",
+   "original_title": "Auf der Spur der Mond-Täuschung",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2016-09",
+   "end": "2020-08",
+   "title": "Harnessing the Power of Drawing for the Enhancement of Learning across Levels of Vision Function",
+   "original_title": "",
+   "funder": "National Science Foundation (NSF), USA",
+   "programme": "",
+   "role": "Co-investigator",
+   "partners": "with Likova, L., Tyler, C., Geer, T., Burton, J.",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "Drawing as a means to enhance learning across levels of vision function (NSF; PI L. Likova).",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2016-10",
+   "end": "2017-06",
+   "title": "Global and local processing of shadows",
+   "original_title": "Globales vs. lokales Verarbeitung von Schatteninformationen",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2016-06",
+   "end": "2017-05",
+   "title": "Smart multivariate analysis tools part 2/2",
+   "original_title": "Multivariate Auswertetools mit Köpfchen Teil 2/2",
+   "funder": "Virtual University of Bavaria (vhb)",
+   "programme": "",
+   "role": "Co-investigator",
+   "partners": "with Wilbers, K.",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2016-06",
+   "end": "2017-05",
+   "title": "Smart multivariate analysis tools part 1/2",
+   "original_title": "Multivariate Auswertetools mit Köpfchen Teil 1/1",
+   "funder": "Virtual University of Bavaria (vhb)",
+   "programme": "",
+   "role": "Co-investigator",
+   "partners": "with Wilbers, K.",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2016-01",
+   "end": "2016-10",
+   "title": "Technical and painterly methods of Johannes Vermeer (USA)",
+   "original_title": "Erforschung technischer und malerischer Verfahren von Johannes Vermeer (USA)",
+   "funder": "Bavarian Research Alliance (BayFOR)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2015-09",
+   "end": "2015-10",
+   "title": "Evaluating Ewoplass",
+   "original_title": "",
+   "funder": "Individual Coaching, Vienna, Austria",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Fischer, U. C.",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2015-06",
+   "end": "2017-05",
+   "title": "Multimodal marketing for SMEs: Using the five senses for successful presentation of products and services",
+   "original_title": "Multimodal Marketing für KMU: Fünf Sinne zur erfolgreichen Präsentation von Produkten und Dienstleistungen nutzen",
+   "funder": "European Social Fund (ESF) and Bavarian Ministry of Science",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2014-12",
+   "end": "2015-11",
+   "title": "Cognitive maps",
+   "original_title": "",
+   "funder": "Orange labs, France",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2014-10",
+   "end": "2014-12",
+   "title": "Integrative model of aesthetic experience—a cooperative project with the Republic of Serbia",
+   "original_title": "",
+   "funder": "BAYHOST",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2014-10",
+   "end": "2014-12",
+   "title": "Cross-cultural study on the phenomenon of Kitsch—a cooperative project with the Republic of Serbia",
+   "original_title": "",
+   "funder": "BAYHOST",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2014-05",
+   "end": "2015-02",
+   "title": "Designing and analyzing questionnaires",
+   "original_title": "Praxis der Fragebogenkonstruktion: Von der Idee bis zur Auswertung",
+   "funder": "Virtual University of Bavaria (vhb)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2014-08",
+   "end": "2015-07",
+   "title": "Aesthetic processing and appreciation of „visionaries“",
+   "original_title": "Wenn aus Geometrie Gestalt wird: Untersuchung der kognitiven Verarbeitung von \"Visionaries\" (geometrischen Mustern) und deren Einfluss auf das Gefallen",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2014-04",
+   "end": "2015-04",
+   "title": "Visual marketing for SMEs",
+   "original_title": "Visual Marketing für KMU",
+   "funder": "European Social Fund (ESF)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2014-07",
+   "end": "2016-12",
+   "title": "Psychological factors of senior occupation after profession",
+   "original_title": "",
+   "funder": "EU Active and Assisted Living Programme (AAL)",
+   "programme": "EU Joint Programme AAL: SOPHIA = Senior Occupation after Profession: Habit Intriguing Adults",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2013-09",
+   "end": "2014-08",
+   "title": "Visual perception and deception: Practical implications for advertising, usability, design and aesthetics",
+   "original_title": "Visuelle Wahrnehmung und wie sie uns täuscht: Praktische Implikationen für Werbung, Usability, Design und Ästhetik",
+   "funder": "Virtual University of Bavaria (vhb)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2013-04",
+   "end": "2015-08",
+   "title": "EE-Pro-Skills2",
+   "original_title": "",
+   "funder": "Zepf, Landau",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Fischer, U. C.",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2013-01",
+   "end": "2016-02",
+   "title": "Psychological factors of using and developing fast charge capabilities in the e-Mobility sector",
+   "original_title": "Psychologische Faktoren der Nutzung und Entwicklung von e-Mobility Schnellladestationen",
+   "funder": "Federal Ministry of Transport, Building and Urban Development",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012-10",
+   "end": "2013-12",
+   "title": "Fundamental factors for security in public spaces",
+   "original_title": "Fundamentale Faktoren für Sicherheit im öffentlichen Raum",
+   "funder": "German Federal Police and Deutsche Bahn",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2013-01",
+   "end": "2013-12",
+   "title": "Fluency and aesthetic appreciation",
+   "original_title": "Wahrnehmungspsychologische Untersuchung des Einflusses kognitiver Verarbeitungscharakteristika auf ästhetische Urteile",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Albrecht, S.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012-10",
+   "end": "2013-12",
+   "title": "Cross-cultural study of the other-race effect (Africa and Europe)",
+   "original_title": "Cross-kulturelle Erforschung des \"Other race Effekts\" (Afrika-Europa)",
+   "funder": "Bavarian Research Alliance (BayFOR)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012-07",
+   "end": "2013-06",
+   "title": "Alterations of cognitive maps of women becoming mothers",
+   "original_title": "",
+   "funder": "Orange labs, France",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012",
+   "end": "",
+   "title": "Color associations during web-based buying processes",
+   "original_title": "",
+   "funder": "BAUR Versand, Weismain",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012",
+   "end": "",
+   "title": "Invisible attractions: Does estimation of distances in South-Tyrolean inhabitants depend on their linguistic preference?",
+   "original_title": "",
+   "funder": "Faculty of Education, Free University of Bozen, Italy",
+   "programme": "",
+   "role": "Co-investigator",
+   "partners": "with Basso, D.",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012",
+   "end": "",
+   "title": "FUTUR Program for promoting applied research at Bavarian universities",
+   "original_title": "",
+   "funder": "Free State of Bavaria",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012-01",
+   "end": "2012-12",
+   "title": "Cheap technology for ambient assistance",
+   "original_title": "Ein 'Grundbaukasten' für ein aktives Altern in den eigenen vier Wänden - Unabhängigkeit, Sicherheit und Lebensqualität durch serienfertige und kostengünstige assistive Technologien",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Streffing, G.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012-01",
+   "end": "2012-08",
+   "title": "Perceptual investigation of mediaval paintings",
+   "original_title": "Wahrnehmungspsychologische Untersuchung Mittelalterlicher Malerei",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2012-01",
+   "end": "2012-12",
+   "title": "Cheap RFID solutions for realtime measurement of trajectories in field experiments",
+   "original_title": "Günstige RFID-Technologie zur Echtzeit-Erfassung von Bewegungsverhalten in psychologischen Feldexperimenten",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Raab, M.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-11",
+   "end": "2012-10",
+   "title": "Aesthetic Appreciation of car interiors",
+   "original_title": "Raumwirkung in Fahrzeuginnenräumen",
+   "funder": "BMW Group, Munich",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-10",
+   "end": "2012-09",
+   "title": "Sind Schönheitsideale unveränderlich? [Are ideals of beauty eternal?] (project. No. 02060223)",
+   "original_title": "",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Faerber, S.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-10",
+   "end": "2012-09",
+   "title": "On the impact of narrative embedment on the perception of violence in computer games",
+   "original_title": "Der Einfluss narrativer Einbettung auf die Auswirkungen von Gewaltdarstellungen in Computerspielen",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Raab, M.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-09",
+   "end": "2012-08",
+   "title": "Dynamical categorization of faces from different ethnic groups",
+   "original_title": "Dynamische Kategorisierung von Gesichtern verschiedener ethnischer Gruppen",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Harsányi, G.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-07",
+   "end": "2014-06",
+   "title": "Psychological investigation of Ambient Assisted Living",
+   "original_title": "",
+   "funder": "EU Active and Assisted Living Programme (AAL)",
+   "programme": "EU Joint Programme AAL: FEARLESS = Fear Elimination As Resolution for Loosing Elderly’s Substantial Sorrows",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-08",
+   "end": "2012-07",
+   "title": "Development of preliminary steps for training people with congenital prosopagnosia",
+   "original_title": "Entwicklung erster Schritte zu einem Trainingsprogramm für Angeborene Prosopagnosie",
+   "funder": "Dr. Robert Pfleger Foundation",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011",
+   "end": "",
+   "title": "Ambient Assisted Living (AAL)",
+   "original_title": "",
+   "funder": "University of Bamberg",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-08",
+   "end": "2012-03",
+   "title": "Cultural variations of cognitive maps and information apprehension",
+   "original_title": "",
+   "funder": "France Télécom, Issy les Moulineaux",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Industry & transfer",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-02",
+   "end": "2011-12",
+   "title": "Dynamics of object appreciation: Intra- and crossmodal adaptation effects",
+   "original_title": "Dynamiken des Gefallens von Objekten: Intra- und crossmodale Adaptationseffekte",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Faerber, S.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-02",
+   "end": "2011-12",
+   "title": "Work satisfaction: Factors and their weighting",
+   "original_title": "Arbeitszufriedenheit: Faktoren und deren Gewichtung",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Schmittlutz, T.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2011-01",
+   "end": "2011-12",
+   "title": "Formation of aesthetic judgements",
+   "original_title": "Ästhetische Urteilsbildung",
+   "funder": "Universität Bayern e.V.",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Ivens, B., Schmid, U.",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2010",
+   "end": "",
+   "title": "Cascaded Blended Mentoring, Verlängerung",
+   "original_title": "",
+   "funder": "University of Vienna",
+   "programme": "",
+   "role": "Co-investigator",
+   "partners": "with Schabmann, A.",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2010-01",
+   "end": "2010-07",
+   "title": "Use of style and motif information when viewing art",
+   "original_title": "Nutzung von Stil- und Motivinformationen bei der Kunstbetrachtung",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Harsányi, G.",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2009-08",
+   "end": "2009-12",
+   "title": "Cognitive Development of face-identity and face-emotion over the span of life",
+   "original_title": "Kognitive Entwicklung von Gesichts- und Emotionserkennung über die Lebensspanne",
+   "funder": "University of Bamberg",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2009-01",
+   "end": "2010-07",
+   "title": "Developing a clinical diagnostic test for congenital prosopagnosia",
+   "original_title": "",
+   "funder": "University of Bamberg (FNK research fund)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2008",
+   "end": "",
+   "title": "Innovative Methods of Product Marketing",
+   "original_title": "",
+   "funder": "Delft University of Technology",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2008",
+   "end": "",
+   "title": "Cascaded Blended Mentoring, Part 2",
+   "original_title": "",
+   "funder": "University of Vienna",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Schabmann, A.",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2008",
+   "end": "",
+   "title": "State-of-the-art 3D face stimuli",
+   "original_title": "",
+   "funder": "University of Vienna",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2008",
+   "end": "",
+   "title": "Cognitive Maps of Europe",
+   "original_title": "",
+   "funder": "City of Vienna, Cultural Affairs (MA 7)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2006",
+   "end": "2009",
+   "title": "Psychological evaluation of switches haptics in car interiors",
+   "original_title": "",
+   "funder": "Henry Ford Foundation",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2006",
+   "end": "2009",
+   "title": "Psychological aesthetics. Dynamics of innovation and liking",
+   "original_title": "Psychologie der Ästhetik. Die Dynamik von Innovation und Gefallen",
+   "funder": "Austrian Science Fund (FWF)",
+   "programme": "",
+   "role": "Co-investigator",
+   "partners": "with Leder, H.",
+   "category": "Public research funding",
+   "highlight": "yes",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2006",
+   "end": "2007",
+   "title": "Congenital prosopagnosia in children",
+   "original_title": "Kongenitale Prosopagnosie bei Kindern",
+   "funder": "City of Vienna, Cultural Affairs (MA 7)",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Public research funding",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2006",
+   "end": "2008",
+   "title": "eLearning: Cascaded Blended Mentoring (CBM) for study beginners of psychology",
+   "original_title": "e-learning: Kaskadiertes blended-mentoring (CBM) System zur Studieneingangsphase in Psychologie",
+   "funder": "University of Vienna",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "with Hölzl, E.",
+   "category": "Teaching & outreach",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  },
+  {
+   "status": "completed",
+   "start": "2004",
+   "end": "2005",
+   "title": "Investigating congenital prosopagnosia",
+   "original_title": "",
+   "funder": "Freie Universität Berlin",
+   "programme": "",
+   "role": "Principal investigator",
+   "partners": "",
+   "category": "Internal grants",
+   "highlight": "",
+   "link": "",
+   "description": "",
+   "show": "yes"
+  }
+ ],
+ "honours": [
+  {
+   "year": "2025",
+   "title": "World’s Top 2% Scientists",
+   "body": "Stanford University & Elsevier",
+   "detail": "Experimental Psychology, rank 277",
+   "kind": "ranking",
+   "link": ""
+  },
+  {
+   "year": "2024",
+   "title": "World’s Top 2% Scientists",
+   "body": "Stanford University & Elsevier",
+   "detail": "Experimental Psychology, rank 328",
+   "kind": "ranking",
+   "link": ""
+  },
+  {
+   "year": "2023",
+   "title": "World’s Top 2% Scientists",
+   "body": "Stanford University & Elsevier",
+   "detail": "Experimental Psychology, rank 292",
+   "kind": "ranking",
+   "link": ""
+  },
+  {
+   "year": "2022",
+   "title": "World’s Top 2% Scientists",
+   "body": "Stanford University & Elsevier",
+   "detail": "Experimental Psychology, rank 438",
+   "kind": "ranking",
+   "link": ""
+  },
+  {
+   "year": "2021",
+   "title": "World’s Top 2% Scientists",
+   "body": "Stanford University & Elsevier",
+   "detail": "Experimental Psychology, rank 570",
+   "kind": "ranking",
+   "link": ""
+  },
+  {
+   "year": "2025",
+   "title": "Innovationsort, Innovator des Jahres",
+   "body": "Die Deutsche Wirtschaft",
+   "detail": "For the KMU-KI-Erfahrungszentrum (SME AI Experience Centre), with U. Schmid and J. Franz",
+   "kind": "award",
+   "link": ""
+  },
+  {
+   "year": "2023",
+   "title": "DSJ Excellence in Design Science Award",
+   "body": "Design Science Society",
+   "detail": "For “The design mindset inventory (D-Mindset0)”, with J. C. Lavrsen and J. Daalhuizen; ICED 2023, Bordeaux",
+   "kind": "award",
+   "link": ""
+  },
+  {
+   "year": "2023",
+   "title": "Ordinary member",
+   "body": "European Academy of Sciences and Arts",
+   "detail": "",
+   "kind": "academy",
+   "link": "https://euro-acad.eu/"
+  },
+  {
+   "year": "2026",
+   "title": "Dagstuhl Seminar “Conveying the Essence via Abstraction: From Art to AI”",
+   "body": "Schloss Dagstuhl",
+   "detail": "Organiser, with P. Hitzler and Z. G. Saribatur",
+   "kind": "seminar",
+   "link": ""
+  },
+  {
+   "year": "2024",
+   "title": "Dagstuhl Seminar “Art, Visual Illusions, and Data Visualization”",
+   "body": "Schloss Dagstuhl",
+   "detail": "Organiser, with C. Hurter, B. Rogowitz and M. Martino",
+   "kind": "seminar",
+   "link": ""
+  },
+  {
+   "year": "2025",
+   "title": "Jury member, Art of Neuroscience",
+   "body": "Netherlands Institute for Neuroscience and Royal Netherlands Academy of Arts and Sciences",
+   "detail": "",
+   "kind": "service",
+   "link": ""
+  },
+  {
+   "year": "2020",
+   "title": "Highly Cited Paper",
+   "body": "Web of Science",
+   "detail": "“The impact of face masks on emotional reading”",
+   "kind": "citation",
+   "link": ""
+  },
+  {
+   "year": "2014",
+   "title": "Fellow",
+   "body": "Psychonomic Society",
+   "detail": "",
+   "kind": "fellowship",
+   "link": ""
+  },
+  {
+   "year": "2008",
+   "title": "Nomination, MedidaPrix",
+   "body": "Austrian Federal Ministry of Science and Research",
+   "detail": "For Cascaded Blended Mentoring, with A. Schabmann",
+   "kind": "nomination",
+   "link": ""
+  },
+  {
+   "year": "2006",
+   "title": "Award winner",
+   "body": "Henry Ford Foundation",
+   "detail": "For research on the psychological evaluation of switch haptics in car interiors",
+   "kind": "award",
+   "link": ""
+  },
+  {
+   "year": "2004",
+   "title": "Nomination, Postbank Finance Award",
+   "body": "Postbank",
+   "detail": "For the study “Banking der Zukunft”",
+   "kind": "nomination",
+   "link": ""
+  }
+ ],
+ "editorial": [
+  {
+   "journal": "Art & Perception",
+   "role": "Editor-in-Chief",
+   "since": "2018",
+   "until": "",
+   "link": "https://brill.com/view/journals/artp/artp-overview.xml"
+  },
+  {
+   "journal": "Perception",
+   "role": "Editor, Short & Sweet",
+   "since": "2013",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "i-Perception",
+   "role": "Editor, Short & Sweet",
+   "since": "2013",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Frontiers in Neuroscience",
+   "role": "Associate Editor; Research Area Editor since 2021",
+   "since": "2017",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Frontiers in Psychology",
+   "role": "Associate Editor",
+   "since": "2017",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Journal of Perceptual Imaging",
+   "role": "Associate Editor",
+   "since": "2020",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Advances in Cognitive Psychology",
+   "role": "Associate Editor",
+   "since": "2010",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Musicae Scientiae",
+   "role": "Editorial Board",
+   "since": "2015",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Open Psychology",
+   "role": "Editorial Board",
+   "since": "2017",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Journal of Basic & Applied Sciences",
+   "role": "Editorial Board",
+   "since": "2022",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Yearbook of Music Psychology",
+   "role": "Editorial Board",
+   "since": "2024",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Vision",
+   "role": "Editorial Board",
+   "since": "2026",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Frontiers in ICT, Computer Science, Digital Humanities",
+   "role": "Review Editor",
+   "since": "2019",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Cognitive Systems Research",
+   "role": "Board of reviewers",
+   "since": "",
+   "until": "",
+   "link": ""
+  },
+  {
+   "journal": "Leadership, Education, Personality",
+   "role": "Editorial Board",
+   "since": "2020",
+   "until": "2025",
+   "link": ""
+  }
+ ],
+ "boards": [
+  {
+   "role": "Member, advisory board",
+   "organisation": "Centre for the Study of Perception and Art (CArPe), University of Padova",
+   "since": "2024",
+   "until": ""
+  },
+  {
+   "role": "Member",
+   "organisation": "Humanities Laboratory, University of Bergen",
+   "since": "2024",
+   "until": ""
+  },
+  {
+   "role": "Member, advisory council",
+   "organisation": "Kutaisi International University, Georgia",
+   "since": "2024",
+   "until": ""
+  },
+  {
+   "role": "Member, advisory board",
+   "organisation": "Bamberg Mathematical Consciousness Science Initiative (BAMΞ)",
+   "since": "2025",
+   "until": ""
+  },
+  {
+   "role": "Deputy chairman, board of directors",
+   "organisation": "Studierendenwerk Würzburg",
+   "since": "2025",
+   "until": ""
+  },
+  {
+   "role": "Board member (Kuratorium)",
+   "organisation": "Sozialstiftung Bamberg Altenhilfe",
+   "since": "2026",
+   "until": ""
+  },
+  {
+   "role": "Member, steering committee",
+   "organisation": "transform_EMN – Transformation of the automotive and supplier industry, Nuremberg Metropolitan Region",
+   "since": "2022",
+   "until": ""
+  },
+  {
+   "role": "Speaker, board of coordinators",
+   "organisation": "Research focus Digital Humanities, Social and Human Sciences, University of Bamberg",
+   "since": "2019",
+   "until": ""
+  },
+  {
+   "role": "Chair, advisory board",
+   "organisation": "University Library Bamberg",
+   "since": "2020",
+   "until": ""
+  },
+  {
+   "role": "Co-founder and board member",
+   "organisation": "Centre for Innovative Applications of Informatics (ZIAI), University of Bamberg",
+   "since": "2015",
+   "until": ""
+  },
+  {
+   "role": "Member, scientific committee",
+   "organisation": "Visual Science of Art Conference (VSAC), London 2026; European Conference on Visual Perception (ECVP), Bournemouth 2026",
+   "since": "2026",
+   "until": ""
+  }
+ ],
+ "memberships": [
+  {
+   "organisation": "Psychonomic Society",
+   "role": "Fellow",
+   "since": "2014",
+   "until": "",
+   "group": "science"
+  },
+  {
+   "organisation": "European Academy of Sciences and Arts",
+   "role": "Ordinary member",
+   "since": "2023",
+   "until": "",
+   "group": "science"
+  },
+  {
+   "organisation": "International Association of Empirical Aesthetics (IAEA)",
+   "role": "Member",
+   "since": "2023",
+   "until": "",
+   "group": "science"
+  },
+  {
+   "organisation": "German Psychological Society (DGPs)",
+   "role": "Member",
+   "since": "2003",
+   "until": "",
+   "group": "science"
+  },
+  {
+   "organisation": "Austrian Psychological Society (ÖGP)",
+   "role": "Member",
+   "since": "2005",
+   "until": "",
+   "group": "science"
+  },
+  {
+   "organisation": "European Society for the Cognitive Sciences of Music (ESCOM)",
+   "role": "Member",
+   "since": "2019",
+   "until": "",
+   "group": "science"
+  },
+  {
+   "organisation": "Applied Vision Association (AVA)",
+   "role": "Life member",
+   "since": "2026",
+   "until": "",
+   "group": "science"
+  },
+  {
+   "organisation": "Federation of German Scientists (VDW)",
+   "role": "Member",
+   "since": "2025",
+   "until": "",
+   "group": "science"
+  },
+  {
+   "organisation": "PsyAIHance GmbH, Berlin",
+   "role": "Co-founder",
+   "since": "2023",
+   "until": "",
+   "group": "beyond"
+  },
+  {
+   "organisation": "European Beer Consumers Union (EBCU), Brussels",
+   "role": "Co-founder; executive board 2021–2024",
+   "since": "2021",
+   "until": "",
+   "group": "beyond"
+  },
+  {
+   "organisation": "FreaksToTable (sustainable food network)",
+   "role": "Co-founder; ambassador",
+   "since": "2023",
+   "until": "",
+   "group": "beyond"
+  },
+  {
+   "organisation": "FreaksForFuture e.V.",
+   "role": "Co-founder and chairman",
+   "since": "2025",
+   "until": "",
+   "group": "beyond"
+  },
+  {
+   "organisation": "Digitalraum Main-Donau-Moldau",
+   "role": "Co-founder",
+   "since": "2023",
+   "until": "",
+   "group": "beyond"
+  }
+ ],
+ "talks_extra": [],
+ "press": [],
+ "media_topics": [
+  {
+   "topic": "ASMR and ‘oddly satisfying’ videos",
+   "keywords": "asmr; oddly"
+  },
+  {
+   "topic": "Face masks and reading emotions",
+   "keywords": "mask; masken"
+  },
+  {
+   "topic": "Selfies and self-perception",
+   "keywords": "selfie; spiegelbild"
+  },
+  {
+   "topic": "Face blindness and super-recognisers",
+   "keywords": "prosopagn; super-recogn; gesichtsblind"
+  },
+  {
+   "topic": "The Mona Lisa in 3D",
+   "keywords": "mona lisa"
+  },
+  {
+   "topic": "Passport photos and face matching",
+   "keywords": "pass"
+  },
+  {
+   "topic": "Haute cuisine and the perception of food",
+   "keywords": "küche; cuisine; restaurant; genuss; food"
+  },
+  {
+   "topic": "Cars, e-mobility and the acceptance of the new",
+   "keywords": "auto; e-auto; emobil; mobilit; verbrenner"
+  },
+  {
+   "topic": "Conspiracy theories and misinformation",
+   "keywords": "verschwörung; conspiracy; fake"
+  },
+  {
+   "topic": "Kitsch, beauty and attractiveness",
+   "keywords": "kitsch; attrakti; schön; beauty"
+  }
+ ],
+ "media_archive": [
+  {
+   "medium": "Print",
+   "outlet": "20min-CH",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Aachener Nachrichten",
+   "topics": "Genuss durch Spitzenküche"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Aachener Zeitung",
+   "topics": "Kommunikation mit Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Aargauer Zeitung",
+   "topics": "Mona Lisa 3D"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Ahlener Tageblatt",
+   "topics": "Spitzenküche"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Allgäuer Zeitung",
+   "topics": "Maskenakzeptanz"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Allgemeine Hotel- und Gastronomie-Zeitung",
+   "topics": "Michelin stars cuisine"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Allgemeine Zeitung",
+   "topics": "Facial Emotions; ASMR; So bleiben Sie auch nach dem Urlaub entspannt"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Apotheken-Umschau",
+   "topics": "Prosopagnosie; Maskenpflicht; transparente Mund-Nasemasken; Multitasking-Monotasking; Work-Life-Balance; Ich bleib entspannt; Konzentration"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Apotheker Zeitung",
+   "topics": "Gesichtsmasken und Kommunikation"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Arstechnica",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Ärztliches Journal",
+   "topics": "Emotionen mit Gesichtsmasken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "ATZ Extra",
+   "topics": "Interior-Design"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Aufeminin",
+   "topics": "Masken und Emotionen"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Augsburger Allgemeine",
+   "topics": "Selfies; ASMR; Maskenakzeptanz; Entrümpelunf—Materielles"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Automobil-Industrie",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Automobilproduktion",
+   "topics": "eMobilität"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Automobilwoche",
+   "topics": "eMobilität"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Autohaus",
+   "topics": "Akzeptanz von eMobilität"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Badische Zeitung",
+   "topics": "Genuss; Fake Medizin"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Badisches Tagblatt",
+   "topics": "Pudding mit Gabel essen"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Bayerische Rundschau",
+   "topics": "Denunziation in Zeiten von COVID-19; Ausstellungseröffnung FUTUR II"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Benessere & Salute",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Berliner Kurier",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Berliner Morgenpost",
+   "topics": "ASMR-Erotik"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Berliner Morgenzeitung",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Berliner Zeitung",
+   "topics": "ASMR; ASMR-Erotik"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Börsenblatt",
+   "topics": "Emotionen und Gesichtsmasken im Buchhandel"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Brandeins",
+   "topics": "Stockphotos; Diagnostics; Schönheitsideale--Selbstzweifel"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Brigitte",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Bunte",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Cabrio Live",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Coburger Tagblatt",
+   "topics": "Aussage von Wahlplakaten; Ästhetik und Gesundheit"
+  },
+  {
+   "medium": "Print",
+   "outlet": "ConsorsFinanz",
+   "topics": "eMobility"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Corriere della Serra",
+   "topics": "Renaissance Selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Der Albrecht",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Fernsehwoche",
+   "topics": "Kitsch"
+  },
+  {
+   "medium": "Print",
+   "outlet": "der Freitag",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Der Neue Wiesentbote",
+   "topics": "Mona Lisa; Innovation; Osterkitsch; Akzeptanz von Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Der SPIEGEL",
+   "topics": "Kognitive Dissonanz bei Klimaaktivisten; vermeintliche Gewalt in Freibädern; Augenringe: Ästhetik und Mode; Geht die deutsche Autoindustrie an ihrer konservativen Kundschaft zugrunde? Autofahrer gegen Autogegner in Berlin; Wie sie im Schwimmbad mit Plakaten gegen sexualisierte Gewalt ankämpfen"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Der Standard",
+   "topics": "Carbon-h_index; Aesthetics / face matching of policemen; Verschwörungstheorien; Über die Persönlichkeit von Friedich Merz"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Deutsches Ärzteblatt",
+   "topics": "Name-face-associations"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Die Glocke",
+   "topics": "Sterneküche"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Die Rheinpfalz",
+   "topics": "Fast attractiveness decision; ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Die Welt",
+   "topics": "Selfie-Studie; Transhumane Schönheit; Ende der Maskenpflicht; Spiegelbild; Misophonie; Über die Wirkung der Körpergröße"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Donaukurier",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Dresdner Neueste Nachrichten",
+   "topics": "Mit Aluhut verheiratet; Gesichtsblindheit"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Echt Oberfranken",
+   "topics": "Forschen und Gestalten in der Automobilindustrie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "eFahrer",
+   "topics": "Hass auf Elektromobilität"
+  },
+  {
+   "medium": "Print",
+   "outlet": "eHealth",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "ElektronikPraxis",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Erlanger Nachrichten",
+   "topics": "Spitzengastronomie; ASMR; Wenn Kinder töten"
+  },
+  {
+   "medium": "Print",
+   "outlet": "ELMA—Elternmagazin",
+   "topics": "Die Magie des Staunens"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Express",
+   "topics": "Selfies; Verschwörungstheorien im Verwandtenkreis; Masken und Emotionen"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Focus",
+   "topics": "Prosopagnosie; Gesichtsverarbeitung; Schönheit; Attractiveness-EEG; Marketing Region Oberfranken; ASMR; FaceTime—Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Franken-Tagblatt",
+   "topics": "Verschwörungstheorien"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Frankenpost",
+   "topics": "FreaksToTable; Kitsch zur Weihnachtszeit; Falscherkennung UFOs"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Fränkischer Tag",
+   "topics": "Mona Lisa; Multimodales Marketing; Gefahr durch Motorradfahrer; Marketing Region Oberfranken; Verkleiden—Maskerade—Fasching; ASMR-Erotik; Eskalationen im Alltag; Verkehr und Aggressionen; Autoland Deutschland; Bamberger Gesprächstherapie; Corona-Virus; Fremdenfeindlichkeit; Söder als Führungskraft; Maskenpflicht in Deutschland; Maskenakzeptanz; Oberfranken Offensiv und Corona-Krise; Autoland3 während COVID-19; Alltag in Corona-Zeiten; Abschaffung der Maskenpflicht; Uni-Bier 2022; Zeugenaussagen; Wahlplakate 2023; MINT_Konferenz Bamberg; DeHoGa-Neujahresempfang; Bieranstich 36Kreisla; Bitte um mehr Respekt; Botschafter Bamberg; Bürokratieabbau für Aufschwung und Entfaltung; Wünsch Dich glücklich; Politische Aussgaen auf Faschingswägen; Wahrmehmung und Wirklichkeit—Gefahr für Demokratie; Eröffnung Ausstellung numero chromatico im Kesselhaus"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Frankfurter Allgemeine Zeitung",
+   "topics": "Design-Zeitgeist; Passbildabgleich"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Frankfurter Neue Presse",
+   "topics": "Super Recognizers"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Frankfurter Rundschau",
+   "topics": "Super Recognizers; Mona Lisa; Bunt—Farbwirkung"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Fürther Nachrichten",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Gazzetta di Modena",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Gehirn & Geist",
+   "topics": "Kitsch & Kunst; ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Gesundheitsnachrichten / Schweiz",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Göttinger Tagblatt",
+   "topics": "Prosopagnosie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Greenpeace-Magazin",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Handelsblatt",
+   "topics": "Elektromobilität-Akzeptanz; Innovation im Mittelstand"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Hannoversche Allgemeine Zeitung",
+   "topics": "Gesichter; Gesichtsmasken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "HealthCare",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Herald-Tribune",
+   "topics": "Masks and Emotions"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Hessische Allgemeine",
+   "topics": "Gemeinsam Pudding mit Gabel essen"
+  },
+  {
+   "medium": "Print",
+   "outlet": "HochRheinAnzeiger",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Hochschwarzwald Kurier",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "inFranken",
+   "topics": "Selfies; Angst vor LKW; Bayerns Biervielfalt"
+  },
+  {
+   "medium": "Print",
+   "outlet": "K&A BrainCady",
+   "topics": "Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Katholische Nachrichtenagentur",
+   "topics": "Akzeptanz von Gesichtsmasken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "KFZ-Betrieb",
+   "topics": "eMobility"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Kölner Stadtanzeiger",
+   "topics": "Masken im Alltag"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Kölnische Rundschau",
+   "topics": "ASMR; Masken und Emotionen; Alltagsmasken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Konstanzer Anzeiger",
+   "topics": "Perfect selfie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Konsument",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Krone",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Kulmbach Land",
+   "topics": "Psychologie der Denunziation"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Kulturbetrieb",
+   "topics": "Art perception in the museum"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Kunstzeitung",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Kurier",
+   "topics": "ASMR; ASMR-Erotik; Autoland Deutschland; Kommunikation mit Masken; Bezeichnung von Virenstämmen"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Lausitzer Rundschau",
+   "topics": "Chefküche"
+  },
+  {
+   "medium": "Print",
+   "outlet": "La Repubblica",
+   "topics": "Renaissance selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "La Riceta",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "La Tribune",
+   "topics": "Emotionen und Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Leipziger Volkszeitung",
+   "topics": "ASMR; Kommunikation mit Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Luxemburger Wort",
+   "topics": "Selfie-Studie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Magazin365 des Bundesverbands Kinderhospiz",
+   "topics": "Wahrnehmung"
+  },
+  {
+   "medium": "Print",
+   "outlet": "editMain-Echo",
+   "topics": "Super-Recognizers"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Mainpost",
+   "topics": "Mona Lisa in 3D; Selfies; Attraktivität im EEG; Leonardo da Vinci; Emotional Design; Maskenakzeptanz; A Game of Covid; Vertrauen in Wissenschaft"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Märkische Allgemeine",
+   "topics": "Mona Lisa; ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Marktforschung",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Men’s Health magazine",
+   "topics": "U.S. & International) (Body attractiveness; Selfie-Portraits"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Monopol",
+   "topics": "Kunst mit Spinnen; Visuelle Vorherrschaft—ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Morgenpost",
+   "topics": "Menschensucher"
+  },
+  {
+   "medium": "Print",
+   "outlet": "National Geographic",
+   "topics": "Tanning; Moon Illusion; Weihnachten"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Neckarquelle",
+   "topics": "Prosopagnosie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Neue Coburger Kolumne",
+   "topics": "Mimik und Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Neue Osnabrücker Zeitung",
+   "topics": "Passbildabgleich"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Neue Presse",
+   "topics": "Marketing Region Oberfranken; Regional-Marketing Rennsteig-Region; Grüner Wasserstoff als Game-Changer"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Neue Presse Kronach",
+   "topics": "Starkes Wir-Gefühl der Rennsteig-Region"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Neue Württembergische Zeitung",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Neues Ruhrwort",
+   "topics": "Emotionen und Gesichtsmasken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "New Scientist",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "New Yorker",
+   "topics": "Mental walls"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Nordbayerischer Kurier",
+   "topics": "Gesichtserkennung; Spitzenköche"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Nordwestzeitung",
+   "topics": "Passbildabgleich; Selfie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Nürnberger Nachrichten",
+   "topics": "Mona Lisa in 3D; Verlusterleben vs. Gewinnframing; 3 Jahre nach Corona"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Nürnberger Zeitung",
+   "topics": "Gesichtserkennung; Akzeptanz von Gesichtsmasken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "NZZ—Neue Zürcher Zeitung",
+   "topics": "Geräusche; ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Oberbayerisches Volksblatt",
+   "topics": "Emotionen und Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Ostsee-Zeitung",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Pacific Standard",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Pharmazeutische Zeitung",
+   "topics": "Masken; Schönheit entsteht im Gehirn"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Popular Science",
+   "topics": "Cognitive maps"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Die Presse",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Psychologie Heute",
+   "topics": "Biergärten; Semantik von Selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Psychology Today",
+   "topics": "Communicating with face masks"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Report Psychologie",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Reutlinger General-Anzeiger",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Rheinische Post",
+   "topics": "DIN-Normierung; Zukunft des Restaurants; Die Maske der Zukunft; Impfgegner"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Rhein-Neckar-Zeitung",
+   "topics": "ASMR-Erotik; ASMR-Trend"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Die Rheinpfalz",
+   "topics": "Fake News bei Medikamenten"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Ruhrnachrichten",
+   "topics": "Psychokalypse"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Rundschau am Wochenende",
+   "topics": "Urlaubsvorbereitungen"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Saarbrückener Zeitung",
+   "topics": "ASMR-Erotik; Masken und Verstehen von Lauten"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Schweizer Familie",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Schweizer Illustrierte",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Schweriner Volkszeitung",
+   "topics": "Emotionen und Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Scientific American",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Singapore Straits Times",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Spektrum der Wissenschaft",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Smithsonian Magazine",
+   "topics": "Cross-Modal Illusions"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Sputniknews",
+   "topics": "Attraktivität im EEG"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Stadtanzeiger",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Stern",
+   "topics": "Passport-Match Police; ASMR; Selfies; Kommunikation mit Masken; Empathie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Straubinger Tagblatt",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Stuttgarter Nachrichten",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Stuttgarter Zeitung",
+   "topics": "Super Recognizers; Prosopagnosie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Style Magazine / Corriere della Serra",
+   "topics": "Renaissance Selfies"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Süddeutsche Zeitung",
+   "topics": "The Sound of the Hofbräuhaus; Spitzenküche; Träume; Gesichtsmasken und Emotionen; Hilflosigkeit; Masken und Gesellschaft; Emotionen und Masken; Corona und Verschwörungstheorien; ASMR-Putzvideos; Masken und Emotionen; Gemeine Kuscheltiere; Ist ein 911 heute noch zeitgemäß?; Hass gegen e-Autos; e-Auto-Verweigerung; Prosopagnosie"
+  },
+  {
+   "medium": "Print",
+   "outlet": "SZ-Magazin",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Südkurier",
+   "topics": "Kommunikation mit Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Tagesanzeiger / Schweiz",
+   "topics": "Kommunikation mit Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Tagesspiegel",
+   "topics": "Gesichtsverarbeitung; Maskenakzeptanz; Kulturelles und soziales Leben nach Covid-19; Schönheitssalon: Psychologie der Wahrnehmung"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Technikjournal",
+   "topics": "Wie ASMR mein Leben verändert hat"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Thüringer Allgemeine",
+   "topics": "Ästhetik des Corona-Virus"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Tiroler Tageszeitung",
+   "topics": "ASMR; Neuroästhetik"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Trierischer Volksfreund",
+   "topics": "DIN-Normierung"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Tristan—Das Mitarbeiter:innenmagazin der oberfränkischen Polizei",
+   "topics": "Bodycams; Wahrnehmung; Als Polizei muss man in einer Mission sein"
+  },
+  {
+   "medium": "Print",
+   "outlet": "USNews",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Vernetzt",
+   "topics": "Marken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "WAZ",
+   "topics": "Super-Recognisers"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Die Welt",
+   "topics": "Super-Recognisers; ASMR-Erotik; Body modifications; Emotionen und Masken; Sechs Fotos; die über Ihr Liebesleben entscheiden"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Die Zeit",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Wall Street Journal",
+   "topics": "Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Washington News Today",
+   "topics": "Masks and Emotions"
+  },
+  {
+   "medium": "Print",
+   "outlet": "The Week",
+   "topics": "Advice for usage of masks"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Welt am Sonntag",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Westdeutsche Zeitung",
+   "topics": "Ästhetik; Spitzenküche; Maskenakzeptanz; Emotionen und Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Westfalen-Blatt",
+   "topics": "Gesichtsattraktivität"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Westfälische Rundschau",
+   "topics": "Biergarten"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Wienerin",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "WirtschaftsWoche",
+   "topics": "eMobility"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Wobla",
+   "topics": "Mona Lisa; Autoland; Autoland3; Energieforum; Botschafter Bamberg; Podiumsdiskussion Bürokratieabbau"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Wochenspiegel Thüringen",
+   "topics": "Region Oberfranken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Wormser Zeitung",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Print",
+   "outlet": "x.press",
+   "topics": ""
+  },
+  {
+   "medium": "Print",
+   "outlet": "Zeit",
+   "topics": "ASMR; Kommunikation mit Masken; Gefühltes Alter; Kinder und Masken; Drei Tonnen auf Rädern"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Zeit-Online",
+   "topics": "Pandemie-Masken"
+  },
+  {
+   "medium": "Print",
+   "outlet": "Zürcher Sonntagszeitung",
+   "topics": ""
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "100% Bamberg",
+   "topics": "Autoland Deutschland"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "1Live",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "66seconds",
+   "topics": "freakstotable—Nachhaltige Lebensmittel"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "WELT Aha! AlltagsWissen",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Antenne Bayern",
+   "topics": "Neue Uniform der Deutschen Bahn; ASMR; Kreativität"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Bayern 1",
+   "topics": "Bierbrauereien; Gesichtsmasken; Verschwörungstheorien; Psychologie der Impfung"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Bayern 2",
+   "topics": "Super-Recognizer; Geräusche; AVAs in E-Autos; ASMR; Maskenpflicht; Maskenakzeptanz; Soziale Kontakte während COVID-19-Lockdown; Impfgegner und Freundschaften; sog. Corona-Spaziergänge; Tagesgespräch: Tag des Lärms; Radiowelt: Warum sich die Maske nicht als Krankheitsschutz durchgesetzt hat; Tagesgespräch: Mit Vogelgezwitscher zum Glück: Was machen Geräusche mit Ihnen? Radiowissen: Super-Recognizer und Prosopagnosie"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Bayern 3",
+   "topics": "Stress im Alltag: Hilfe und Abhilfe"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Bayern 5",
+   "topics": "Passkontrollen"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Bayern Heimat",
+   "topics": "Maskenpflicht"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Bayern Plus",
+   "topics": "Multimodales Oktoberfest"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Bayern 1Schlager",
+   "topics": "Aberglaube; Ticks und Marotten; Wie umgehen mit der Angst im Kriegsfall; Stress: Zwischen Eustress und Distress; Wie wir uns wirklich sehen—Spiegelbild; Gute Vorsätze für das Neue Jahr; Gesichtsblindheit—Prosopagnosie; Brüll Dir den Ärger aus dem Leib!; freakstotable; ZuTisch!24 in Wirsberg; Emojis—warum sie manchmal verwirren; wie wir die Gesellschaft wieder zusammenkriegen; Was empfinden wir als attraktiv?"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Deutschlandradio",
+   "topics": "Passkontrollen; Selfies; ASMR; Maskenmode; Ende der Maskenpflicht; Mukbang-Videos"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Deutschlandfunk",
+   "topics": "Passkontrollen"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Deutschlandfunk",
+   "topics": "Super-Recognizers"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Deutschlandfunk Nova",
+   "topics": "Selfies; ASMR; Prosopagnosie"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Deutschlandfunk",
+   "topics": "Von Sinnen—Hören"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Deutschlandfunk",
+   "topics": "Ästhetik von Bärten"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "FluxFM",
+   "topics": "ASMR-Bob Ross"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "HR1",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Hessischer Rundfunk",
+   "topics": "Prosopagnosie; Prosopagnosie-Comic; Verkehrspsychologie; Fake News—Impfgegner; Abneigung gegen e-Autos"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Junges Kulturradio",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Kulturradio Berlin",
+   "topics": "Mehrdeutige Kunstwerke"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Manufactum; Natur pur: Wie Materialien unser Wohlbefinden beeinflussen",
+   "topics": ""
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "M94.5",
+   "topics": "Beauty of Criminals"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "MDR",
+   "topics": "Ekel"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Männer, wir müssen reden",
+   "topics": "Männerfreundschaften"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Manufactum",
+   "topics": "Bewusst gemacht—Nachhaltigkeit und Assoziationen"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "NDR",
+   "topics": "Prosopagnosia; Selfies"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "NOS",
+   "topics": ""
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Oberfranken Offensiv",
+   "topics": "Oberinnovativ: KMU-KI-Erfahrungszentrum"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Ö1",
+   "topics": "Gesichtsattraktivität; ASMR"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Puls",
+   "topics": "Hot or Not: Was finden wir attraktiv?"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Radio Bamberg",
+   "topics": "Autoland Deutschland"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Radio Bremen",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Radio Gong",
+   "topics": "Maskenakzeptanz"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Radio Köln",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Riverside FM",
+   "topics": "Impostor-Phänomen"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "RP",
+   "topics": "DIN-Normierung"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Talk Radio Europe",
+   "topics": "Love at first sight"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Transformation als Chefsache",
+   "topics": "Den Weg frei machen für Innovation"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Uni-Vox",
+   "topics": ""
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Schweizer Radio",
+   "topics": "Was der Name über uns sagt"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Servus-KI",
+   "topics": "Emotionalität und KI"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "SWR",
+   "topics": "ASMR und Misophonie"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "SWR Aktuell",
+   "topics": "Maskenakzeptanz"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "SWR",
+   "topics": "Aufhebung der Maskenpflicht"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "SWR Kultur",
+   "topics": "Abneigung gegen eMobilität"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "SWR Matinee",
+   "topics": "Warum wir den Glanz so lieben"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "VRM stories",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "WELT",
+   "topics": "ASMR; Misophonie"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "Wissen Weekly",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "WDR3",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Radio and podcasts",
+   "outlet": "WDR5",
+   "topics": "ASMR; Freiheit mit Masken: Framing von Masken bei Kindern; Welcher Klang klingt schön?; Hintergrundmusik in Wartebereichen"
+  },
+  {
+   "medium": "Online",
+   "outlet": "20min.ch",
+   "topics": "Reue"
+  },
+  {
+   "medium": "Online",
+   "outlet": "3sat.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Absolvent.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Academics.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Ad-hoc-news",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Amy Ione Online",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "ArsTechnica",
+   "topics": "Renaissance selfies"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Artichox",
+   "topics": "Spitzenküche"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Arzt-Aspekte",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "BDP Online",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Bild.de",
+   "topics": "Mona Lisa; Passbildabgleich"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Biermann-Medizin",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Bimbisaniebelli.it",
+   "topics": "Facial attractiveness"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Bloomberg",
+   "topics": "Art experience in the museum"
+  },
+  {
+   "medium": "Online",
+   "outlet": "BR24",
+   "topics": "Gastronomen schlagen Alarm; Helmpflicht für Fahrradfahrer"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Brandigg.de",
+   "topics": "True art experience"
+  },
+  {
+   "medium": "Online",
+   "outlet": "BusinesTimes",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Career-Women",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "The Conversation",
+   "topics": "Facial Emotions—Facial Masks"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Dana-Farber/Harvard Cancer Center",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Der Merkur",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "DeSignale",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Die Frau.ch",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Doppelpunkt",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Elsevier FLASH",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Eppendorfer",
+   "topics": "Conspiracy Theories"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Feefage.com",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Flavors.me",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "FraPress.gr",
+   "topics": "Gerhard Richter-study"
+  },
+  {
+   "medium": "Online",
+   "outlet": "FreshPlaza.it",
+   "topics": "Appreciation of carrots"
+  },
+  {
+   "medium": "Online",
+   "outlet": "ForumGesundheit Österreich",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Gallerytalk",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Gestaltrevision.be",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Gmx.de",
+   "topics": "Prosopagnosie"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Grenzwissenschaft-aktuell.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Howwe.biz",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Humanfactors-Berlin.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Idowa",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Huknews-.com",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "InFranken.de",
+   "topics": "Mona Lisa; Wahrnehmung von Motorradfahrern; Osterkitsch"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Ingenieur.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Innovations-Report",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Ita-Wirtschaftsforum",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "IWD",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Join-Treffpunkt für den Mittelstand",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "JuraForum",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Krone.at",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Lausitzer Rundschau",
+   "topics": "100 Jahre DIN-Normierung"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Lead.de",
+   "topics": "ASMR-Erotik"
+  },
+  {
+   "medium": "Online",
+   "outlet": "LeslieSacksFineArts.com",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "LifeScience.com",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "LiveScience.com",
+   "topics": "Mona Lisa"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Mads.de",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Online",
+   "outlet": "mailOnline",
+   "topics": "Attractiveness needs Gender first"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Maxisciences",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Mediaculture online",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Medien-Mittweida",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "MeineStadt.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Mendeley",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Mes-Actus.fr",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Millpondnews.com",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "MittelstandsWiki",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "N24.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "NBCnews",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Nachrichtzeiger",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Nautil.us",
+   "topics": "Attractiveness | Cognitive maps"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Neuroanker",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Neuromedia Corner",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "NMN",
+   "topics": "Neues Museum Nürnberg"
+  },
+  {
+   "medium": "Online",
+   "outlet": "NOL.nl",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Obermain.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Ophtalmologische Nachrichten",
+   "topics": "Passport-Match Police"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Pratique.fr",
+   "topics": "Mona Lisa 3D"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Pflaster-Info-Agentur",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Pointer",
+   "topics": "Akzeptanz von Gesichtsmasken"
+  },
+  {
+   "medium": "Online",
+   "outlet": "PsychHealth",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "PsychologieNachrichten",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Ratschlag24.com",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Researchdesignconnections.comRheinZeitung",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Sage Connection",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Schattenblick",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Sciences et avenir.fr",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "ScienceDaily",
+   "topics": "MEG/EEG-Prosopagnosie"
+  },
+  {
+   "medium": "Online",
+   "outlet": "ScienceNews",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "ScienceStage",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Scientas.nl",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Scientific American",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Scienzamente",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Scinexx",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Sevenload.com",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Sky.it",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Softpedia",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Sozial.de",
+   "topics": "Conspiracy Theories"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Spiegel Online",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Standard.at",
+   "topics": "Passbildabgleich"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Studentenportal",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Swaddle",
+   "topics": "perfect photos"
+  },
+  {
+   "medium": "Online",
+   "outlet": "SZ-Online",
+   "topics": "Traumdeutung"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Rechfishnews",
+   "topics": "Renaissance selfies"
+  },
+  {
+   "medium": "Online",
+   "outlet": "RP-Online",
+   "topics": "Zukunft des Restaurants"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Tagesschau",
+   "topics": "Technologie-Ersetzungsprozess im Bereich Mobilität"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Telepolis",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "The Mail",
+   "topics": "Gender & Attractiveness"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Today Health",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "T-Online.de",
+   "topics": "Ästhetik; Spitzenküche"
+  },
+  {
+   "medium": "Online",
+   "outlet": "TurmDerSinne",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Unternehmen-Heute.de",
+   "topics": "eMobilität"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Unternehmensportal",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Vief.be",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Web.de News",
+   "topics": "diverse Themen; Prosopagnosie; Oddly Satisfying videos"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Welt.de",
+   "topics": "Mona Lisa; Super-Recognisers; Alien-Chic"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Die Weltwoche",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Westfälische Nachrichten",
+   "topics": "Passkontrollen; Spitzenküche"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Westline",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Wissen.de",
+   "topics": "Gesichtsmasken"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Wissen rockt",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Wissenschaftler.de",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Wissenschaftliche Vereinigung für Augenoptik und Optometrie",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Wordpress.com",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "WVAO",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Xblogs",
+   "topics": "Renaissance selfies"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Yahoo News",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "Zaro News",
+   "topics": ""
+  },
+  {
+   "medium": "Online",
+   "outlet": "ZDF.de",
+   "topics": "Mona Lisa; Farbloses Straßenbild"
+  },
+  {
+   "medium": "Online",
+   "outlet": "ZDF heute",
+   "topics": "Masken und Mimik"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Zeit.de",
+   "topics": "Passbildabgleich"
+  },
+  {
+   "medium": "Online",
+   "outlet": "Zeit-Online",
+   "topics": "E-Autos-Hass"
+  },
+  {
+   "medium": "Television",
+   "outlet": "1TV, Georgia",
+   "topics": "PhD-Program"
+  },
+  {
+   "medium": "Television",
+   "outlet": "ARD",
+   "topics": "ASMR; Masken"
+  },
+  {
+   "medium": "Television",
+   "outlet": "ARD Mittagsmagazin",
+   "topics": "Glühbirnen vs. Energiesparlampen"
+  },
+  {
+   "medium": "Television",
+   "outlet": "ARD Tagesthemen",
+   "topics": "mangelnde Maskenakzeptanz"
+  },
+  {
+   "medium": "Television",
+   "outlet": "ARD Alpha",
+   "topics": "alpha-thema Gespräch: Wie funktioniert das menschliche Gehirn?"
+  },
+  {
+   "medium": "Television",
+   "outlet": "ARTE",
+   "topics": "42—Die Antwort auf Alles; Licht"
+  },
+  {
+   "medium": "Television",
+   "outlet": "BR 3 Rundschau",
+   "topics": "Maskenakzeptanz; sog. Corona-Spaziergänge"
+  },
+  {
+   "medium": "Television",
+   "outlet": "BR3",
+   "topics": "Autoland Deutschland; ASMR; Zukunftsrat Stadt Bamberg; Akzeptanz von Gesichtsmasken; Verschwörungstheorien in Zeiten von Corona"
+  },
+  {
+   "medium": "Television",
+   "outlet": "BR3 Jetzt red I",
+   "topics": "Verbrenner-Aus"
+  },
+  {
+   "medium": "Television",
+   "outlet": "BR3 Abendschau",
+   "topics": "Gratisbenzin und Nachhaltigkeit; Farbe für Kinder"
+  },
+  {
+   "medium": "Television",
+   "outlet": "BR-Puls",
+   "topics": "Food-ASMR"
+  },
+  {
+   "medium": "Television",
+   "outlet": "BR Schlager",
+   "topics": "Freitag der 13.—Aberglaube; Ticks und Marotten"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Deutsche Welle TV",
+   "topics": "ASMR"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Sat1",
+   "topics": "Sex-Kindermode"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Sat1Bayern",
+   "topics": "#TheDress"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Mona Lisa in 3D",
+   "topics": "Nippon TV—Nationales Japanisches Fernsehen"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Busenwunder",
+   "topics": "arte; ARD"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Faszination Forschung",
+   "topics": "BR3; BR-alpha; Phoenix"
+  },
+  {
+   "medium": "Television",
+   "outlet": "FrankenTV",
+   "topics": ""
+  },
+  {
+   "medium": "Television",
+   "outlet": "City University of London",
+   "topics": "Face masks"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Nano",
+   "topics": "3sat"
+  },
+  {
+   "medium": "Television",
+   "outlet": "N-TV",
+   "topics": "Super-Recognizers"
+  },
+  {
+   "medium": "Television",
+   "outlet": "hiTec",
+   "topics": "3sat"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Jetzt red’ I",
+   "topics": "BR3"
+  },
+  {
+   "medium": "Television",
+   "outlet": "\"Überwacht? Mit Sicherheit!\"",
+   "topics": "3sat"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Lexi-TV",
+   "topics": "MDR"
+  },
+  {
+   "medium": "Television",
+   "outlet": "MDR Radio",
+   "topics": "ASMR—Regen"
+  },
+  {
+   "medium": "Television",
+   "outlet": "MDR TV",
+   "topics": "ASMR; Mondtäuschung"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Mona Lisa in 3D",
+   "topics": "MSNBC"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Mona Lisa in 3D",
+   "topics": "TV Asahi"
+  },
+  {
+   "medium": "Television",
+   "outlet": "N-TV",
+   "topics": "Selfies"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Polylux",
+   "topics": "ARD"
+  },
+  {
+   "medium": "Television",
+   "outlet": "SternTV",
+   "topics": "RTL+: Pretty Privilege"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Sat1",
+   "topics": "TheDress; Selfies"
+  },
+  {
+   "medium": "Television",
+   "outlet": "SWR2",
+   "topics": "Super-Recognizer"
+  },
+  {
+   "medium": "Television",
+   "outlet": "Spitzenforschung Deutschland",
+   "topics": "BR3; BR-alpha"
+  },
+  {
+   "medium": "Television",
+   "outlet": "TV-O",
+   "topics": "Autoland Oberfranken"
+  },
+  {
+   "medium": "Television",
+   "outlet": "HR",
+   "topics": "Hessischer Rundfunk Fernsehen; Verschwörungstheorien"
+  },
+  {
+   "medium": "Television",
+   "outlet": "HR",
+   "topics": "Hessischer Rundfunk Fernsehen; Die Ratgeber: Mukbang"
+  },
+  {
+   "medium": "Television",
+   "outlet": "RTL",
+   "topics": "Farbwahl bei Autos"
+  },
+  {
+   "medium": "Television",
+   "outlet": "WDR",
+   "topics": "Wirkung von Wellen"
+  },
+  {
+   "medium": "Television",
+   "outlet": "ZDF",
+   "topics": "Prosopagnosie im Alltag; Prosopagnosie anhand eines speziellen Falles"
+  },
+  {
+   "medium": "Television",
+   "outlet": "[",
+   "topics": ""
+  }
+ ],
+ "hide": []
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ p.name }}{% endblock %}
+{% block main %}
+<article class="legal wrap">
+  <h1>Not found</h1>
+  <p>This page does not exist (any more). The old pages of this site were replaced in {{ year }}; everything now lives on one page.</p>
+  <p style="margin-top:1.5rem"><a class="btn" href="./">Go to the homepage</a></p>
+</article>
+{% endblock %}

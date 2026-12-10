@@ -1,0 +1,55 @@
+{
+  "site_url": "https://www.experimental-psychology.de",
+  "orcid": "0000-0002-3446-9347",
+  "openalex_authors": [
+    "A5057742743"
+  ],
+  "contact_email_for_apis": "ccc@experimental-psychology.de",
+  "content_workbook": "content/homepage-content.xlsx",
+  "content_workbook_url": "",
+  "publication_list_docx": "content/List_of_publications.docx",
+  "feeds": {
+    "news_rss": "https://www.uni-bamberg.de/allgpsych/news/rss.xml",
+    "podcast_rss": "https://anchor.fm/s/9738a51c/podcast/rss",
+    "podcast_apple_id": "1518294463"
+  },
+  "publications": {
+    "auto_add_from_year": 2025,
+    "auto_add_types": [
+      "journal",
+      "editorial",
+      "book",
+      "chapter"
+    ],
+    "require_orcid_for_new": false,
+    "crossref_lookups": true,
+    "crossref_limit": 60,
+    "show_citations": true,
+    "show_impact_factor": false
+  },
+  "display": {
+    "publications_initial": 40,
+    "talks_initial": 12,
+    "press_initial": 8,
+    "language": "en"
+  },
+  "hosting": "ionos",
+  "redirects": {
+    "ccc.html": "./#profile",
+    "cv_shorttrack.html": "./#profile",
+    "cv_fulltrack.html": "./#profile",
+    "contact.html": "./#contact",
+    "publications-peerreviewed.html": "./#publications",
+    "publications-otherpublication.html": "./#publications",
+    "publications-conferencecontribution.html": "./#publications",
+    "publications-popularmedia.html": "./#press",
+    "projects_overview.html": "./#projects",
+    "ccc_awards.html": "./#recognition",
+    "ccc_editorialwork.html": "./#recognition",
+    "ccc_memberships.html": "./#recognition",
+    "ccc_administrativeduties.html": "./#recognition",
+    "ccc_reviewing.html": "./#recognition",
+    "Impressum.html": "impressum.html"
+  },
+  "_redirects_note": "Old page names from the previous site, replaced by small forwarding pages. material_SOM.html and ccc_psyscope.html are left untouched on purpose (papers may link to them)."
+}

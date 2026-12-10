@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+{% macro pub(x, cls="pub") -%}
+<li class="{{ cls }}" data-cat="{{ x.cat }}" data-themes="{{ x.themes|join(' ') }}">
+  <p class="pub-title">{% if x.href %}<a href="{{ x.href }}">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}{% if x.status %}<span class="tag">{{ x.status }}</span>{% endif %}{% if x.new %}<span class="tag tag-new">New</span>{% endif %}</p>
+  {% if x.authors %}<p class="pub-authors">{{ x.authors_html|safe }}{% if x.year %} ({{ x.year }}){% endif %}</p>{% endif %}
+  {% if x.note %}<p class="pub-note">{{ x.note }}</p>{% endif %}
+  <p class="pub-venue">{{ x.venue_html|safe }}{% if x.links or x.cites %}<span class="pub-links">{% for lab, url in x.links %}<a href="{{ url }}">{{ lab }}</a>{% endfor %}{% if x.cites %}<span class="cites">Cited {{ x.cites }}×</span>{% endif %}</span>{% endif %}</p>
+</li>
+{%- endmacro %}
+
+{% block head %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": p.name,
+  "honorificPrefix": p.academic_title,
+  "jobTitle": "Head of the Department of General Psychology and Methodology",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Bamberg", "url": "https://www.uni-bamberg.de/"},
+  "url": cfg.site_url ~ "/",
+  "image": cfg.site_url ~ "/assets/img/ccc-portrait-900.jpg",
+  "email": "mailto:" ~ p.email,
+  "identifier": "https://orcid.org/" ~ cfg.orcid,
+  "sameAs": links | selectattr("group", "equalto", "Profiles") | map(attribute="url") | list,
+  "knowsAbout": themes | map(attribute="title") | list
+} | tojson }}
+</script>
+{% endblock %}
+
+{% block main %}
+{% set name_parts = p.name.rsplit(' ', 1) %}
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 class="hero-name">{% if p.short_name %}<span class="l">{{ p.short_name }}</span> {% endif %}{% if '-' in name_parts[0] %}<span class="l">{{ name_parts[0].split('-')[0] }}-</span><span class="l">{{ name_parts[0].split('-', 1)[1] }}</span>{% else %}<span class="l">{{ name_parts[0] }}</span>{% endif %} <span class="l">{{ name_parts[1] }}</span></h1>
+      <div class="hero-lede">
+        <p class="hero-intro">{{ p.intro }}</p>
+        {% set pos = p.position.rsplit(', ', 1) %}
+        <p class="hero-role">{{ pos[0] }}{% if pos|length > 1 %}<br>{{ pos[1] }}{% endif %}<span class="hero-tagline">{{ p.tagline }}</span></p>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      {{ kanizsa|safe }}
+      <figcaption class="hero-caption"><b>Fig. 1</b> Kanizsa triangle. No triangle is drawn here; your visual system completes it.<span class="replay-hint" hidden> Click or tap the figure to watch it emerge again.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================ PROFILE -->
+<section class="section" id="profile" aria-labelledby="h-profile">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" id="h-profile">Profile</h2></div>
+    <div class="profile-grid">
+      <figure class="portrait">
+        <picture>
+          <source type="image/webp" srcset="assets/img/ccc-portrait-480.webp 480w, assets/img/ccc-portrait-900.webp 900w, assets/img/ccc-portrait-1206.webp 1206w" sizes="(max-width: 860px) 22rem, 30vw">
+          <img src="assets/img/ccc-portrait-900.jpg" width="1206" height="1656" alt="Portrait of {{ p.name }}" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>{{ p.portrait_credit }}</figcaption>
+      </figure>
+      <div class="profile-main">
+        <div class="prose">{% for para in p.bio.split('\n\n') %}<p>{{ para }}</p>{% endfor %}</div>
+        <dl class="facts">
+          {% for f in facts %}<div class="fact"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+        </dl>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top: clamp(3.5rem, 8vh, 5.5rem)">
+      <h3 class="row-label">Current positions</h3>
+      <div class="row-body">
+        <ul class="lines">
+          {% for x in pos_current %}<li><span class="when">{{ x.period }}</span><span class="what">{{ x.role }}<span class="org">, {{ x.organisation }}</span></span></li>{% endfor %}
+        </ul>
+        <details class="archive">
+          <summary><span class="when-closed">Earlier positions and education</span><span class="when-open">Hide earlier positions</span></summary>
+          <ul class="lines">
+            {% for x in pos_past + pos_edu %}<li><span class="when">{{ x.period }}</span><span class="what">{{ x.role }}<span class="org">, {{ x.organisation }}</span></span></li>{% endfor %}
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="row">
+      <h3 class="row-label">Profiles</h3>
+      <div class="row-body">
+        <p class="linklist">{% for l in link_groups.get('Profiles', []) %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+        <p class="linklist" style="margin-top:1rem">{% for l in link_groups.get('Institutions', []) %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ RESEARCH -->
+<section class="section" id="research" aria-labelledby="h-research">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" id="h-research">Research</h2></div>
+    <div class="row">
+      <div class="row-label"></div>
+      <div class="row-body"><p class="statement">{{ p.statement }}</p></div>
+    </div>
+    <div class="row">
+      <h3 class="row-label">Themes</h3>
+      <div class="row-body">
+        <div class="themes">
+          {% for t in themes %}
+          <article class="theme">
+            <h4>{{ t.title }}</h4>
+            <p>{{ t.text }}</p>
+            {% if theme_counts.get(t.key) %}<p class="theme-link"><button type="button" data-theme="{{ t.key }}">Show {{ theme_counts[t.key] }} publications</button></p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ PUBLICATIONS -->
+<section class="section" id="publications" aria-labelledby="h-pubs">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="h-pubs">Publications</h2>
+      <p class="section-intro">{{ n_total }} publications since 2004, {{ n_journal }} of them peer-reviewed journal articles, and {{ n_conf }} conference contributions.{% if oa.cited_by_count %} Cited {{ "{:,}".format(oa.cited_by_count) }} times according to OpenAlex{% if oa.h_index %} (h-index {{ oa.h_index }}){% endif %}.{% endif %}</p>
+    </div>
+
+    {% if selected %}
+    <div class="row">
+      <h3 class="row-label">Selected</h3>
+      <div class="row-body">
+        <ol class="selected">
+          {% for x in selected %}{{ pub(x, "pub sel") }}{% endfor %}
+        </ol>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="row" id="explorer">
+      <h3 class="row-label sticky">All publications<small>Search and filter</small></h3>
+      <div class="row-body">
+        <div class="explorer-tools" hidden>
+          <div class="search">
+            <label class="vh" for="q">Search publications</label>
+            <input id="q" type="search" placeholder="Search titles, co-authors, journals, years" autocomplete="off" spellcheck="false">
+            <button class="clear" type="button" hidden>Clear</button>
+          </div>
+          <div class="chips" role="group" aria-label="Type">
+            {% for key, label, n in chips %}<button class="chip" type="button" data-cat="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}<span class="n">{{ n }}</span></button>{% endfor %}
+            <button class="chip" type="button" data-cat="all" aria-pressed="false">All<span class="n">{{ n_pubs }}</span></button>
+          </div>
+          <div class="chips" role="group" aria-label="Research theme">
+            <button class="chip" type="button" data-theme="" aria-pressed="true">All themes</button>
+            {% for t in themes %}<button class="chip" type="button" data-theme="{{ t.key }}" aria-pressed="false">{{ t.title }}</button>{% endfor %}
+          </div>
+          <p class="explorer-status" aria-live="polite"></p>
+        </div>
+        <div class="pub-list" data-initial="{{ initial }}">
+          {% for g in groups %}
+          <section class="year-group" aria-label="{{ g.label }}">
+            <h4 class="year-num">{{ g.label }}</h4>
+            <ol class="pubs">
+              {% for x in g['items'] %}{{ pub(x) }}{% endfor %}
+            </ol>
+          </section>
+          {% endfor %}
+        </div>
+        <p class="more" hidden><button class="btn" type="button" id="more-pubs">Show all</button></p>
+        <p class="source-note">The list follows the publication list maintained by {{ p.short_name }}. New papers registered with ORCID or indexed by OpenAlex appear automatically; DOIs, open-access links and citation counts come from OpenAlex and Crossref. Updated {{ updated }}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ PROJECTS -->
+<section class="section" id="projects" aria-labelledby="h-projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="h-projects">Projects</h2>
+      <p class="section-intro">{{ n_projects }} funded projects since 2004, from basic research grants to collaborations with industry and teaching innovation.</p>
+    </div>
+    {% if cur_projects %}
+    <div class="row">
+      <h3 class="row-label">Current</h3>
+      <div class="row-body">
+        <ul class="current-projects">
+          {% for x in cur_projects %}
+          <li>
+            <p class="project-title">{% if x.link %}<a href="{{ x.link }}">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</p>
+            <p class="project-meta"><span>{{ x.years }}</span><span>{{ x.funder }}{% if x.programme %}, {{ x.programme }}{% endif %}</span><span>{{ x.role }}</span>{% if x.partners %}<span>{{ x.partners }}</span>{% endif %}</p>
+            {% if x.description %}<p class="project-desc">{{ x.description }}</p>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+    <div class="row">
+      <h3 class="row-label">Selected completed projects</h3>
+      <div class="row-body">
+        <ul class="plist">
+          {% for x in hi_projects %}<li><span class="when">{{ x.years }}</span><span><span class="t">{{ x.title }}</span><span class="f">{{ x.funder }}{% if x.role != 'Principal investigator' %}, {{ x.role|lower }}{% endif %}</span></span></li>{% endfor %}
+        </ul>
+        <details class="archive">
+          <summary><span class="when-closed">All {{ n_projects }} projects</span><span class="when-open">Hide project archive</span></summary>
+          {% for cat, items in archive %}
+          <div class="archive-group">
+            <h4>{{ cat }} <span class="mute">{{ items|length }}</span></h4>
+            <ul class="plist">
+              {% for x in items %}<li><span class="when">{{ x.years }}</span><span><span class="t">{{ x.title }}</span><span class="f">{{ x.funder }}</span></span></li>{% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ RECOGNITION -->
+<section class="section" id="recognition" aria-labelledby="h-rec">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" id="h-rec">Recognition</h2></div>
+    <div class="row">
+      <h3 class="row-label">Honours</h3>
+      <div class="row-body">
+        {% if rank %}
+        <div class="rank">
+          <div class="rank-text">
+            <p class="t">{{ rank.title }}, {{ rank.first }}–{{ rank.last }}</p>
+            <p class="d">{{ rank.body }}. {{ rank.field }}: rank {{ rank.latest }} in {{ rank.last }}.</p>
+          </div>
+          {% if spark %}
+          <svg class="spark" viewBox="0 0 {{ spark.w }} {{ spark.h }}" role="img" aria-label="Rank by year: {% for x, y, yr, v in spark.pts %}{{ yr }} rank {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}">
+            <path d="{{ spark.d }}"/>
+            {% for x, y, yr, v in spark.pts %}
+            <circle cx="{{ x }}" cy="{{ y }}" r="3.2"{% if loop.last %} class="last"{% endif %}/>
+            <text x="{{ x }}" y="{{ spark.h + 4 }}" text-anchor="middle">{{ yr }}</text>
+            <text class="v" x="{{ x }}" y="{{ y - 8 }}" text-anchor="middle">{{ v }}</text>
+            {% endfor %}
+          </svg>
+          {% endif %}
+        </div>
+        {% endif %}
+        <ul class="honours">
+          {% for h in honours %}<li><span class="when">{{ h.year }}</span><span><span class="t">{% if h.link %}<a href="{{ h.link }}">{{ h.title }}</a>{% else %}{{ h.title }}{% endif %}</span><span class="b">, {{ h.body }}</span>{% if h.detail %}<span class="d">{{ h.detail }}</span>{% endif %}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="row-label">Editorial roles</h3>
+      <div class="row-body">
+        <ul class="cols">
+          {% for e in editorial if not e.until %}<li>{% if e.link %}<a href="{{ e.link }}"><i>{{ e.journal }}</i></a>{% else %}<i>{{ e.journal }}</i>{% endif %}{% if e.since %}<span class="since">since {{ e.since }}</span>{% endif %}<span class="r">{{ e.role }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="row-label">Boards and committees</h3>
+      <div class="row-body">
+        <ul class="cols">
+          {% for b in boards %}<li>{{ b.organisation }}{% if b.since %}<span class="since">since {{ b.since }}</span>{% endif %}<span class="r">{{ b.role }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="row-label">Memberships</h3>
+      <div class="row-body">
+        <ul class="cols">
+          {% for m in memberships %}<li>{{ m.organisation }}{% if m.since %}<span class="since">since {{ m.since }}</span>{% endif %}<span class="r">{{ m.role }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% if beyond %}
+    <div class="row">
+      <h3 class="row-label">Beyond academia</h3>
+      <div class="row-body">
+        <ul class="cols">
+          {% for m in beyond %}<li>{{ m.organisation }}{% if m.since %}<span class="since">since {{ m.since }}</span>{% endif %}<span class="r">{{ m.role }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ================================================================ TALKS -->
+<section class="section" id="talks" aria-labelledby="h-talks">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="h-talks">Talks</h2>
+      <p class="section-intro">{{ n_talks }} invited talks, keynotes and public lectures, from university colloquia to museums and festivals.</p>
+    </div>
+    {% if upcoming %}
+    <div class="row">
+      <h3 class="row-label">Upcoming</h3>
+      <div class="row-body">
+        <ul class="talks upcoming">
+          {% for t in upcoming %}<li><span class="when">{{ t.when }}</span><span><span class="t">{% if t.link %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</span><span class="e">{{ t.event|safe }}</span></span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+    <div class="row">
+      <h3 class="row-label">Recent</h3>
+      <div class="row-body">
+        <ul class="talks">
+          {% for t in recent %}<li><span class="when">{{ t.when }}</span><span><span class="t">{% if t.link %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</span><span class="e">{{ t.event|safe }}</span></span></li>{% endfor %}
+        </ul>
+        <details class="archive">
+          <summary><span class="when-closed">All {{ n_talks }} talks</span><span class="when-open">Hide talk archive</span></summary>
+          {% for y, items in talk_years %}
+          <div class="archive-group">
+            <h4>{{ y }} <span class="mute">{{ items|length }}</span></h4>
+            <ul class="talks">
+              {% for t in items %}<li><span class="when">{{ t.when }}</span><span><span class="t">{{ t.title }}</span><span class="e">{{ t.event|safe }}</span></span></li>{% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ PRESS -->
+<section class="section invert" id="press" aria-labelledby="h-press">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="h-press">Press and media</h2>
+      <p class="section-intro">{{ p.press_note }}</p>
+    </div>
+    {% if press %}
+    <div class="row">
+      <h3 class="row-label">Latest</h3>
+      <div class="row-body">
+        <ul class="press-list">
+          {% for i in press[:press_initial] %}<li><span class="when">{{ i.when }}</span><span><span class="t">{% if i.link %}<a href="{{ i.link }}">{{ i.title }}</a>{% else %}{{ i.title }}{% endif %}</span><span class="s">{{ i.source }}</span></span></li>{% endfor %}
+        </ul>
+        {% if press|length > press_initial %}
+        <details class="archive">
+          <summary><span class="when-closed">All {{ press|length }} items</span><span class="when-open">Show fewer</span></summary>
+          <ul class="press-list">
+            {% for i in press[press_initial:] %}<li><span class="when">{{ i.when }}</span><span><span class="t">{% if i.link %}<a href="{{ i.link }}">{{ i.title }}</a>{% else %}{{ i.title }}{% endif %}</span><span class="s">{{ i.source }}</span></span></li>{% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+    {% if topics %}
+    <div class="row">
+      <h3 class="row-label">Frequent topics</h3>
+      <div class="row-body"><ul class="topics">{% for t in topics %}<li>{{ t.topic }}</li>{% endfor %}</ul></div>
+    </div>
+    {% endif %}
+    <div class="row">
+      <h3 class="row-label">Coverage<small>{{ n_outlets }} outlets so far</small></h3>
+      <div class="row-body">
+        <div class="media-counts">{% for m, n in media_counts %}<div><b>{{ n }}</b><span>{{ m }}</span></div>{% endfor %}</div>
+        <p class="outlets">{% for o in notable %}<span>{{ o }}</span>{{ " " }}{% endfor %}</p>
+        <details class="archive">
+          <summary><span class="when-closed">All {{ n_outlets }} outlets</span><span class="when-open">Hide outlet list</span></summary>
+          {% for m, names in media_groups %}
+          <div class="outlets-medium"><h4>{{ m }}</h4><p class="outlets">{% for o in names %}<span>{{ o }}</span>{{ " " }}{% endfor %}</p></div>
+          {% endfor %}
+        </details>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="row-label">Podcast</h3>
+      <div class="row-body podcast">
+        <p><i>{{ pod.title }}</i>, a science podcast on psychological topics with Niklas Döbler and Marius Raab. {{ pod.count }} episodes in German{% if pod.first and pod.last %}, {{ pod.first }}–{{ pod.last }}{% endif %}.</p>
+        {% if pod.episodes %}
+        <ul class="eps">{% for e in pod.episodes %}<li>{% if e.link %}<a href="{{ e.link }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %} <span class="mute small">{{ e.when }}</span></li>{% endfor %}</ul>
+        {% endif %}
+        <p class="linklist">{% for l in link_groups.get('Media', []) if 'odcast' in l.label %}<a href="{{ l.url }}">{{ l.label.replace('Podcast on ', '').replace('Podcast: ', 'Website: ') }}</a>{% endfor %}</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="row-label">Press kit</h3>
+      <div class="row-body">
+        <div class="kit">
+          <img src="assets/img/ccc-portrait-480.jpg" width="480" height="659" alt="" loading="lazy">
+          <div>
+            <p>Press photo, credit: {{ p.portrait_credit|replace('Portrait: ', '') }}.</p>
+            <div class="actions">
+              <a class="btn" href="assets/press/Claus-Christian-Carbon_Portrait_Val-Thoermer.jpg" download>Download portrait (JPG, 1206 × 1656)</a>
+            </div>
+          </div>
+        </div>
+        <div class="bio-copy">
+          <p id="bio-short">{{ p.bio_short }}</p>
+          <button class="btn copy" type="button" data-copy="bio-short" hidden>Copy short biography</button>
+        </div>
+        <div class="bio-copy">
+          <p id="bio-long">{{ p.bio|replace('\n\n', ' ') }}</p>
+          <button class="btn copy" type="button" data-copy="bio-long" hidden>Copy full biography</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ CONTACT -->
+<section class="section" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" id="h-contact">Contact</h2></div>
+    <a class="contact-mail" href="mailto:{{ p.email }}">{{ p.email }}</a>
+    <div class="contact-grid">
+      <div><h3>Address</h3><address>{{ p.address }}</address></div>
+      <div><h3>Phone</h3><p><a href="tel:{{ p.phone|replace(' ', '')|replace('-', '') }}">{{ p.phone }}</a></p></div>
+      <div><h3>Elsewhere</h3><p class="linklist">{% for l in link_groups.get('Media', []) if 'odcast' not in l.label %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

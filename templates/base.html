@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="{% block lang %}en{% endblock %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ p.name }} | Experimental Psychology, University of Bamberg{% endblock %}</title>
+<meta name="description" content="{{ p.meta_description }}">
+<link rel="canonical" href="{{ cfg.site_url }}/{% if page != 'index.html' %}{{ page }}{% endif %}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ p.name }}">
+<meta property="og:description" content="{{ p.meta_description }}">
+<meta property="og:url" content="{{ cfg.site_url }}/">
+<meta property="og:image" content="{{ cfg.site_url }}/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-brand" href="{% if page != 'index.html' %}./{% else %}#top{% endif %}">{{ p.short_name or 'CCC' }}<span>{{ p.name }}</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      {% set base = '' if page == 'index.html' else './' %}
+      <a href="{{ base }}#profile">Profile</a>
+      <a href="{{ base }}#research">Research</a>
+      <a href="{{ base }}#publications">Publications</a>
+      <a href="{{ base }}#projects">Projects</a>
+      <a href="{{ base }}#recognition">Recognition</a>
+      <a href="{{ base }}#talks">Talks</a>
+      <a href="{{ base }}#press">Press</a>
+      <a href="{{ base }}#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© {{ year }} {{ p.name }}. {{ p.portrait_credit }}.</p>
+    <nav aria-label="Legal">
+      <a href="impressum.html" lang="de">Impressum</a>
+      <a href="datenschutz.html" lang="de">Datenschutz</a>
+      <span>Updated {{ updated }}</span>
+    </nav>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+ "checked_at": "2026-12-10T16:25:31+00:00",
+ "status": {
+  "content": {
+   "ok": true,
+   "at": "2026-12-10T16:25:31+00:00",
+   "tabs": {
+    "profile": 1,
+    "links": 16,
+    "facts": 7,
+    "positions": 20,
+    "research": 6,
+    "selected": 11,
+    "projects": 88,
+    "honours": 16,
+    "editorial": 15,
+    "boards": 11,
+    "memberships": 13,
+    "talks_extra": 0,
+    "press": 0,
+    "media_topics": 10,
+    "media_archive": 401,
+    "hide": 0
+   }
+  },
+  "publist": {
+   "ok": true,
+   "source": "unchanged",
+   "count": 1364
+  },
+  "crossref": {
+   "ok": true,
+   "lookups": 0
+  },
+  "publications": {
+   "total": 1364,
+   "matched": 0,
+   "added": 0,
+   "with_doi": 10
+  }
+ },
+ "seconds": 0.2
+}
