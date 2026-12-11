@@ -1,0 +1,104 @@
+{
+ "citations": {
+  "all": 12523,
+  "since": 6700
+ },
+ "h_index": {
+  "all": 60,
+  "since": 42
+ },
+ "i10_index": {
+  "all": 182,
+  "since": 141
+ },
+ "since_year": 2021,
+ "by_year": [
+  {
+   "year": 2006,
+   "citations": 58
+  },
+  {
+   "year": 2007,
+   "citations": 65
+  },
+  {
+   "year": 2008,
+   "citations": 94
+  },
+  {
+   "year": 2009,
+   "citations": 122
+  },
+  {
+   "year": 2010,
+   "citations": 161
+  },
+  {
+   "year": 2011,
+   "citations": 298
+  },
+  {
+   "year": 2012,
+   "citations": 246
+  },
+  {
+   "year": 2013,
+   "citations": 412
+  },
+  {
+   "year": 2014,
+   "citations": 388
+  },
+  {
+   "year": 2015,
+   "citations": 466
+  },
+  {
+   "year": 2016,
+   "citations": 679
+  },
+  {
+   "year": 2017,
+   "citations": 540
+  },
+  {
+   "year": 2018,
+   "citations": 616
+  },
+  {
+   "year": 2019,
+   "citations": 698
+  },
+  {
+   "year": 2020,
+   "citations": 719
+  },
+  {
+   "year": 2021,
+   "citations": 962
+  },
+  {
+   "year": 2022,
+   "citations": 1068
+  },
+  {
+   "year": 2023,
+   "citations": 1087
+  },
+  {
+   "year": 2024,
+   "citations": 1151
+  },
+  {
+   "year": 2025,
+   "citations": 1160
+  },
+  {
+   "year": 2026,
+   "citations": 1252
+  }
+ ],
+ "fetched": "2026-12-11T18:54:23+00:00",
+ "source": "serpapi",
+ "url": "https://scholar.google.com/citations?user=RfizTekAAAAJ"
+}
