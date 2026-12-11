@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-11T21:56:53+00:00",
+ "checked_at": "2026-12-11T21:58:05+00:00",
  "status": {
   "content": {
    "ok": true,
-   "at": "2026-12-11T21:56:53+00:00",
+   "at": "2026-12-11T21:58:05+00:00",
    "tabs": {
     "profile": 1,
     "links": 88,
@@ -31,13 +31,13 @@
   "orcid": {
    "ok": true,
    "works": 527,
-   "at": "2026-12-11T21:56:53+00:00"
+   "at": "2026-12-11T21:58:05+00:00"
   },
   "openalex": {
    "ok": true,
    "works": 392,
    "keyed": true,
-   "at": "2026-12-11T21:56:53+00:00"
+   "at": "2026-12-11T21:58:05+00:00"
   },
   "scholar": {
    "ok": true,
@@ -64,7 +64,7 @@
    "episodes": 101
   }
  },
- "seconds": 10.0,
+ "seconds": 10.1,
  "last_new_publications": [
   {
    "title": "Is average dominance phase duration a reliable measure of multistable stimuli dynamics?",
