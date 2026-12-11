@@ -13,6 +13,7 @@ to your ALL-INKL web space. You maintain almost nothing by hand.
 | DOIs, open-access links, citation counts per paper | OpenAlex and Crossref | Nothing |
 | Citations, h-index, i10-index, citations per year | Google Scholar profile (once a week) | Nothing (see “Google Scholar” below if it is ever blocked) |
 | Top-1 % / top-10 % papers, co-author countries, open-access share | OpenAlex | Nothing |
+| World map of collaborations (lines from Bamberg to every co-author country) | OpenAlex (countries of all authors' institutions) | Nothing |
 | Journal articles per year, number of co-authors | Your Word list | Nothing |
 | Press and news | The department news feed on uni-bamberg.de (`/allgpsych/news/`) | Nothing, as long as the department posts the item there |
 | Podcast | The Psychokalypse RSS feed | Nothing |

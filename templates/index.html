@@ -113,6 +113,35 @@
         </div>
       </div>
     </div>
+    {% if collab %}
+    <div class="row collab" id="collaborations">
+      <h3 class="row-label">Collaborations<small>OpenAlex, as of {{ collab.as_of }}</small></h3>
+      <div class="row-body">
+        <p class="collab-intro">Joint publications with co-authors at institutions in {{ collab.n_countries }} countries besides {{ collab.home_name }}. The lines start in Bamberg; the size of each circle shows the number of joint publications.</p>
+        <figure class="map-figure map-world" data-map>
+          {{ collab.world_svg|safe }}
+          <div class="map-tip" hidden></div>
+        </figure>
+        <div class="collab-detail">
+          {% if collab.europe_svg %}
+          <figure class="map-figure map-europe" data-map>
+            {{ collab.europe_svg|safe }}
+            <div class="map-tip" hidden></div>
+            <figcaption>Europe in detail</figcaption>
+          </figure>
+          {% endif %}
+          <div class="partner-wrap">
+            <h4 class="partner-head">Joint publications by country</h4>
+            <ol class="partner-list">
+              {% for p in collab.partners %}<li data-c="{{ p.code }}"{% if loop.index > 12 %} class="more"{% endif %}><span class="pn">{{ p.name }}</span><span class="pc">{{ p.n }}</span></li>{% endfor %}
+            </ol>
+            {% if collab.partners|length > 12 %}<button type="button" class="partner-toggle" aria-expanded="false">Show all {{ collab.partners|length }} countries</button>{% endif %}
+            <p class="partner-note">A publication counts for a country if at least one of its authors was at an institution there. Source: OpenAlex, updated every week.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>
 

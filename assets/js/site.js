@@ -230,3 +230,59 @@
     });
   });
 })();
+
+/* ------------------------------------------------------------ collaboration map */
+(function () {
+  var figs = document.querySelectorAll("[data-map]");
+  if (!figs.length) return;
+  var list = document.querySelector(".partner-list");
+
+  // lines grow from Bamberg once the map scrolls into view
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-shown"); io.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    figs.forEach(function (f) { io.observe(f); });
+  } else {
+    figs.forEach(function (f) { f.classList.add("is-shown"); });
+  }
+
+  function focus(code) {
+    document.querySelectorAll(".map").forEach(function (m) {
+      m.classList.toggle("has-focus", !!code);
+      m.querySelectorAll(".arc, .pt").forEach(function (el) { el.classList.toggle("on", !!code && el.getAttribute("data-c") === code); });
+    });
+    if (list) list.querySelectorAll("li").forEach(function (li) { li.classList.toggle("on", !!code && li.getAttribute("data-c") === code); });
+  }
+
+  figs.forEach(function (fig) {
+    var tip = fig.querySelector(".map-tip");
+    fig.querySelectorAll(".hit").forEach(function (h) {
+      var t = h.querySelector("title"); if (t) { h.setAttribute("aria-label", t.textContent); t.remove(); }
+      h.addEventListener("pointerenter", function () {
+        var fr = fig.getBoundingClientRect(), hr = h.getBoundingClientRect();
+        tip.textContent = h.getAttribute("data-tip");
+        tip.hidden = false;
+        var half = tip.offsetWidth / 2, cx = hr.left + hr.width / 2 - fr.left;
+        tip.style.left = Math.max(half, Math.min(fr.width - half, cx)) + "px";
+        tip.style.top = (hr.top + hr.height / 2 - fr.top - 4) + "px";
+        focus(h.getAttribute("data-c"));
+      });
+      h.addEventListener("pointerleave", function () { tip.hidden = true; focus(null); });
+    });
+  });
+
+  if (list) {
+    list.querySelectorAll("li").forEach(function (li) {
+      li.addEventListener("pointerenter", function () { focus(li.getAttribute("data-c")); });
+      li.addEventListener("pointerleave", function () { focus(null); });
+    });
+    var btn = document.querySelector(".partner-toggle");
+    if (btn) btn.addEventListener("click", function () {
+      var open = list.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Show fewer" : btn.getAttribute("data-label") || btn.textContent;
+    });
+    if (btn) btn.setAttribute("data-label", btn.textContent);
+  }
+})();

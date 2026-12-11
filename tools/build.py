@@ -451,6 +451,121 @@ def prepare_impact(scholar: dict, oa: dict, pubs_raw: list, current_year: int):
             "any": bool(kpis or chart_cites or chart_arts or more)}
 
 
+# ------------------------------------------------------------------ collaboration map
+COLLAB_TYPES = {"article", "review", "letter", "editorial", "book-chapter", "book", "conference-paper", "book-review"}
+
+
+def _arc(b, c, bend=0.28):
+    (x1, y1), (x2, y2) = b, c
+    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+    dx, dy = x2 - x1, y2 - y1
+    nx, ny = -dy, dx                      # normal; make it point upwards
+    if ny > 0:
+        nx, ny = -nx, -ny
+    return f"M{x1:g},{y1:g}Q{mx + nx * bend:.1f},{my + ny * bend:.1f} {x2:g},{y2:g}"
+
+
+def _map_svg(world, partners, home, view, scale, ident, label_bamberg=True):
+    """One map view. scale = screen px per map unit (1 for the world view)."""
+    vx, vy, vw, vh = view
+    k = 1 / scale
+    sp, r_land, r_part = 5.2 * k, 1.0 * k, 1.3 * k
+    bx, by = world["bamberg"]
+    out = [f'<svg class="map" viewBox="{vx:g} {vy:g} {vw:g} {vh:g}" role="img" aria-labelledby="{ident}-t" '
+           f'preserveAspectRatio="xMidYMid meet"><title id="{ident}-t">'
+           + ("Map of the world" if scale == 1 else "Map of Europe")
+           + " with lines from Bamberg to the countries of co-authors</title>",
+           f'<defs><pattern id="{ident}-dl" width="{sp:.3f}" height="{sp:.3f}" patternUnits="userSpaceOnUse">'
+           f'<circle class="dot" cx="{sp / 2:.3f}" cy="{sp / 2:.3f}" r="{r_land:.3f}"/></pattern>'
+           f'<pattern id="{ident}-dp" width="{sp:.3f}" height="{sp:.3f}" patternUnits="userSpaceOnUse">'
+           f'<circle class="dot on" cx="{sp / 2:.3f}" cy="{sp / 2:.3f}" r="{r_part:.3f}"/></pattern>'
+           f'<clipPath id="{ident}-clip"><rect x="{vx:g}" y="{vy:g}" width="{vw:g}" height="{vh:g}"/></clipPath></defs>',
+           f'<g clip-path="url(#{ident}-clip)">']
+    if ident == "mw":
+        out.append(f'<g class="land" fill="url(#{ident}-dl)"><path id="map-land" d="{world["land"]}"/></g>')
+    else:
+        out.append(f'<use href="#map-land" fill="url(#{ident}-dl)"/>')
+    out.append(f'<g class="partners" fill="url(#{ident}-dp)">')
+    for code in [home] + [p["code"] for p in partners]:
+        c = world["countries"].get(code)
+        if c:
+            if ident == "mw":
+                out.append(f'<path id="map-c-{code}" d="{c["d"]}"/>')
+            else:
+                out.append(f'<use href="#map-c-{code}"/>')
+    out.append('</g>')
+    out.append('<g class="arcs">')
+    far = max((math.dist((bx, by), p["c"]) for p in partners), default=1)
+    for p in partners:
+        dist = math.dist((bx, by), p["c"])
+        delay = 0.15 + 1.1 * dist / far
+        out.append(f'<path class="arc" data-c="{p["code"]}" pathLength="1" style="--d:{delay:.2f}s" '
+                   f'stroke-width="{1.25 * k:.3f}" d="{_arc((bx, by), p["c"])}"/>')
+    out.append('</g><g class="pts">')
+    for p in partners:
+        x, y = p["c"]
+        r = p["r"] * k
+        delay = 0.15 + 1.1 * math.dist((bx, by), p["c"]) / far + 0.5
+        out.append(f'<circle class="pt" data-c="{p["code"]}" style="--d:{delay:.2f}s" cx="{x:g}" cy="{y:g}" r="{r:.2f}" '
+                   f'stroke-width="{1.5 * k:.3f}"/>')
+    out.append('</g>')
+    # Bamberg: the centre, large, with a vertical leader line to its label at the top
+    top = vy + 7 * k
+    out.append(f'<g class="home" transform="translate({bx:g} {by:g})">'
+               f'<line class="leader" x1="0" y1="{-(46 * k):.2f}" x2="0" y2="{top - by + 5 * k:.2f}" stroke-width="{k:.3f}"/>'
+               f'<circle class="ring r3" r="{46 * k:.2f}" stroke-width="{k:.3f}"/>'
+               f'<circle class="ring r2" r="{29 * k:.2f}" stroke-width="{1.2 * k:.3f}"/>'
+               f'<circle class="core" r="{14 * k:.2f}" stroke-width="{2.5 * k:.3f}"/>')
+    if label_bamberg:
+        out.append(f'<text class="home-label" x="{6 * k:.2f}" y="{top - by + 9 * k:.2f}" '
+                   f'style="font-size:{17 * k:.2f}px">Bamberg</text>')
+    out.append('</g>')
+    # hit areas last, so they sit on top
+    out.append('<g class="hits">')
+    for p in partners:
+        x, y = p["c"]
+        out.append(f'<circle class="hit" data-c="{p["code"]}" data-tip="{p["tip"]}" cx="{x:g}" cy="{y:g}" '
+                   f'r="{max(p["r"] + 6, 12) * k:.2f}"><title>{p["tip"]}</title></circle>')
+    out.append('</g></g></svg>')
+    return "".join(out)
+
+
+def prepare_collab(oa: dict, home="DE"):
+    path = ROOT / "assets" / "map" / "world.json"
+    if not path.exists():
+        return None
+    world = json.loads(path.read_text(encoding="utf-8"))
+    counts: dict[str, int] = {}
+    n_works = 0
+    for w in oa.get("works", []):
+        if (w.get("type") or "") not in COLLAB_TYPES:
+            continue
+        cs = set(w.get("countries") or [])
+        if cs:
+            n_works += 1
+        for c in cs:
+            counts[c] = counts.get(c, 0) + 1
+    foreign = {c: n for c, n in counts.items() if c != home and c in world["countries"]}
+    if len(foreign) < 3:
+        return None
+    top = max(foreign.values())
+    partners = []
+    for code, n in sorted(foreign.items(), key=lambda kv: (-kv[1], world["countries"][kv[0]]["name"])):
+        c = world["countries"][code]
+        partners.append({"code": code, "name": c["name"], "n": n, "c": c["c"],
+                         "r": 2.6 + 9.5 * math.sqrt(n / top),
+                         "tip": f'{c["name"]}: {n} joint publication{"s" if n != 1 else ""}'})
+    eu = world["europe"]
+    in_eu = [p for p in partners if eu[0] <= p["c"][0] <= eu[0] + eu[2] and eu[1] <= p["c"][1] <= eu[1] + eu[3]]
+    world_view = [0, 0, world["width"], world["height"]]
+    return {
+        "world_svg": _map_svg(world, partners, home, world_view, 1.0, "mw"),
+        "europe_svg": _map_svg(world, in_eu, home, eu, world["width"] / eu[2] * 0.5, "me") if len(in_eu) >= 2 else None,
+        "partners": partners, "n_countries": len(partners), "home_n": counts.get(home, 0),
+        "home_name": world["countries"].get(home, {}).get("name", home), "as_of": fmt_date((oa.get("fetched") or "")[:10]),
+    }
+
+
 def kanizsa_svg() -> str:
     """Kanizsa triangle: three 'pac-man' inducers whose 60° cut-outs align to an
     illusory, downward-pointing triangle. Each inducer starts rotated (--from)
@@ -583,6 +698,7 @@ def main():
         topics=content.get("media_topics", []), media_counts=media_counts, notable=notable,
         media_groups=media_groups, n_outlets=n_outlets, pod=pod,
         oa=oa.get("author") or {}, impact=prepare_impact(scholar, oa, pubs_raw, dt.date.today().year),
+        collab=prepare_collab(oa),
         updated=fmt_date(updated[:10]), updated_iso=updated[:10],
         year=dt.date.today().year, today=today, kanizsa=kanizsa_svg(),
     )
@@ -613,7 +729,7 @@ def main():
               "favicon.svg", "favicon.ico", "apple-touch-icon.png", "CNAME"]:
         if (ROOT / f).exists():
             shutil.copy2(ROOT / f, OUT / f)
-    shutil.copytree(ROOT / "assets", OUT / "assets")
+    shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns("map"))
     # forwarding pages for the old site's addresses (never overwrite a real page)
     for old, target in (cfg.get("redirects") or {}).items():
         if (OUT / old).exists() or "/" in old:

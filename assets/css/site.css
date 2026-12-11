@@ -531,3 +531,60 @@ details.archive[open] .when-open { display: inline; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chart .hit:hover { fill: rgba(143, 163, 255, .1); } }
 :root[data-theme="dark"] .chart .hit:hover { fill: rgba(143, 163, 255, .1); }
 @media print { .chart-data, .chart-tip { display: none; } }
+
+/* ---------------------------------------------------------------- collaboration map */
+.collab-intro { margin: 0 0 1.75rem; max-width: 40rem; text-wrap: pretty; }
+.map-figure { position: relative; margin: 0; }
+.map { display: block; width: 100%; height: auto; overflow: visible; }
+.map .dot { fill: var(--mute); opacity: .45; }
+.map .dot.on { opacity: 1; }
+.map .dot.on { fill: var(--ink); }
+.map .arc { fill: none; stroke: var(--accent); stroke-linecap: round; opacity: .6; transition: opacity .2s, stroke-width .2s; }
+.map .pt { fill: var(--accent); stroke: var(--paper); transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+.map .home .core { fill: var(--ink); stroke: var(--paper); }
+.map .home .ring { fill: none; stroke: var(--ink); }
+.map .home .leader { stroke: var(--ink); }
+.map .home .r2 { opacity: .55; }
+.map .home .r3 { opacity: .25; }
+.map .home-label { font-family: var(--display); font-weight: 600; fill: var(--ink); letter-spacing: -.01em;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.map .hit { fill: transparent; cursor: default; }
+.map.has-focus .arc { opacity: .18; }
+.map.has-focus .arc.on { opacity: 1; stroke-width: 2.2px; }
+.map .pt.on { transform: scale(1.25); }
+.map-tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap;
+  background: var(--ink); color: var(--paper); font-family: var(--display); font-size: var(--s-1); padding: .3rem .55rem; border-radius: 3px; z-index: 2; }
+.map-figure figcaption { font-family: var(--display); font-size: var(--s-1); color: var(--mute); margin-top: .5rem; }
+
+/* one orchestrated moment: lines grow out of Bamberg when the map comes into view */
+.js .map-figure .arc { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .map-figure .pt { opacity: 0; }
+.js .map-figure.is-shown .arc { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.16, .84, .2, 1) var(--d), opacity .2s, stroke-width .2s; }
+.js .map-figure.is-shown .pt { opacity: 1; transition: opacity .5s ease var(--d), transform .2s; }
+.js .map-figure .home .ring { transform-box: fill-box; transform-origin: center; }
+.js .map-figure.is-shown .home .ring { animation: ripple 1.6s cubic-bezier(.16, .84, .2, 1) both; }
+.js .map-figure.is-shown .home .r3 { animation-delay: .12s; }
+@keyframes ripple { from { transform: scale(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .map-figure .arc { stroke-dashoffset: 0; }
+  .js .map-figure .pt { opacity: 1; }
+  .js .map-figure.is-shown .arc, .js .map-figure.is-shown .pt { transition: opacity .2s; }
+  .js .map-figure.is-shown .home .ring { animation: none; }
+}
+
+.collab-detail { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem var(--col-gap); margin-top: 2.5rem; align-items: start; }
+.partner-head { font-family: var(--display); font-size: var(--s0); font-weight: 500; margin: 0 0 .6rem; }
+.partner-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; font-family: var(--display); font-size: var(--s-1); }
+.partner-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .32rem 0; border-bottom: 1px solid var(--hair); break-inside: avoid; }
+.partner-list li.on { color: var(--accent); }
+.partner-list .pc { font-variant-numeric: tabular-nums; color: var(--mute); }
+.partner-list li.on .pc { color: inherit; }
+.js .partner-list li.more { display: none; }
+.js .partner-list.is-open li.more { display: flex; }
+.partner-toggle { margin-top: .75rem; font: inherit; font-family: var(--display); font-size: var(--s-1); background: none; border: 0; padding: 0;
+  color: var(--ink); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+html:not(.js) .partner-toggle { display: none; }
+.partner-note { margin: 1rem 0 0; font-family: var(--display); font-size: var(--s-1); color: var(--mute); text-wrap: pretty; }
+@media (max-width: 860px) { .collab-detail { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .map-world .home-label { font-size: 30px !important; } }
+@media print { .map-tip, .partner-toggle { display: none; } .partner-list li.more { display: flex !important; } }
