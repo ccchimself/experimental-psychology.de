@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-11T11:30:37+00:00",
+ "checked_at": "2026-12-11T11:57:23+00:00",
  "status": {
   "content": {
    "ok": true,
-   "at": "2026-12-11T11:30:37+00:00",
+   "at": "2026-12-11T11:57:23+00:00",
    "tabs": {
     "profile": 1,
     "links": 16,
@@ -31,23 +31,23 @@
   "orcid": {
    "ok": true,
    "works": 527,
-   "at": "2026-12-11T11:30:37+00:00"
+   "at": "2026-12-11T11:57:23+00:00"
   },
   "openalex": {
    "ok": true,
-   "works": 394,
+   "works": 392,
    "keyed": true,
-   "at": "2026-12-11T11:30:37+00:00"
+   "at": "2026-12-11T11:57:23+00:00"
   },
   "crossref": {
    "ok": true,
-   "lookups": 0
+   "lookups": 1
   },
   "publications": {
-   "total": 1368,
-   "matched": 439,
-   "added": 4,
-   "with_doi": 286
+   "total": 1365,
+   "matched": 458,
+   "added": 1,
+   "with_doi": 303
   },
   "news": {
    "ok": true,
@@ -59,27 +59,12 @@
    "episodes": 101
   }
  },
- "seconds": 8.4,
+ "seconds": 11.8,
  "last_new_publications": [
-  {
-   "title": "How Inquiry-Based Service-Learning May Support Sustainability-Related Meaning-Making",
-   "year": 2026,
-   "doi": "10.3390/su182111391"
-  },
   {
    "title": "Is average dominance phase duration a reliable measure of multistable stimuli dynamics?",
    "year": 2025,
    "doi": "10.1167/jov.25.9.1833"
-  },
-  {
-   "title": "Exploring the Perceived Social Support (PSS) of ChatGPT among Female Migrants in the Gulf Countries: A Qualitative Analysis",
-   "year": 2025,
-   "doi": "10.2174/0118743501364500250515043823"
-  },
-  {
-   "title": "Leadership and trust in virtual teams",
-   "year": 2025,
-   "doi": "10.1177/01672533251331488"
   }
  ]
 }

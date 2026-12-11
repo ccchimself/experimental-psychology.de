@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T11:30:37+00:00",
+ "generated": "2026-12-11T11:57:23+00:00",
  "records": [
   {
    "id": "J278",
@@ -25,7 +25,12 @@
    "status": "in press",
    "title": "How Inquiry-Based Service-Learning Supports Sustainability-Related Meaning-Making",
    "if": "4.1",
-   "text": "Schobert, A., Carbon, C. C., Enzner, G. & Forrell, A. (2026, in press). How Inquiry-Based Service-Learning Supports Sustainability-Related Meaning-Making. Sustainability."
+   "text": "Schobert, A., Carbon, C. C., Enzner, G. & Forrell, A. (2026, in press). How Inquiry-Based Service-Learning Supports Sustainability-Related Meaning-Making. Sustainability.",
+   "doi": "10.3390/su182111391",
+   "cited_by": 0,
+   "oa_url": "https://www.mdpi.com/2071-1050/18/21/11391/pdf",
+   "openalex": "W7225651114",
+   "in_orcid": true
   },
   {
    "id": "J276",
@@ -583,7 +588,12 @@
    "authors": "Khozaei, F., Carbon, C. C., Ul Islam, Q., & Khozaei Ravari, Z.",
    "year": 2025,
    "title": "I am a woman, I am a migrant—are you there for me? Exploring the perceived social support (PPS)of ChatGPT among female migrants in the Gulf countries",
-   "text": "Khozaei, F., Carbon, C. C., Ul Islam, Q., & Khozaei Ravari, Z. (2025). I am a woman, I am a migrant—are you there for me? Exploring the perceived social support (PPS)of ChatGPT among female migrants in the Gulf countries. The Open Psychology Journal, 18, e18743501364500."
+   "text": "Khozaei, F., Carbon, C. C., Ul Islam, Q., & Khozaei Ravari, Z. (2025). I am a woman, I am a migrant—are you there for me? Exploring the perceived social support (PPS)of ChatGPT among female migrants in the Gulf countries. The Open Psychology Journal, 18, e18743501364500.",
+   "doi": "10.2174/0118743501364500250515043823",
+   "cited_by": 10,
+   "oa_url": "https://openpsychologyjournal.com/VOLUME/18/ELOCATOR/e18743501364500/PDF/",
+   "openalex": "W4411064185",
+   "in_orcid": true
   },
   {
    "id": "J243",
@@ -679,7 +689,12 @@
    "year": 2025,
    "title": "Leadership and Trust in Remote Teams",
    "if": "1.5",
-   "text": "Klöpfer, S., & Carbon, C. C. (2025). Leadership and Trust in Remote Teams. Human Systems Management."
+   "text": "Klöpfer, S., & Carbon, C. C. (2025). Leadership and Trust in Remote Teams. Human Systems Management.",
+   "doi": "10.1177/01672533251331488",
+   "cited_by": 38,
+   "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/01672533251331488",
+   "openalex": "W4409176143",
+   "in_orcid": true
   },
   {
    "id": "J237",
@@ -777,7 +792,11 @@
    "year": 2026,
    "title": "The first impression of the first internal customer: A triad-perspective approach to investigate how and when the salesforce becomes internally aware of innovative new products",
    "if": "4.6",
-   "text": "Englert, C., & Carbon, C. C. (2026). The first impression of the first internal customer: A triad-perspective approach to investigate how and when the salesforce becomes internally aware of innovative new products. Journal of Marketing Communications, 32(5), 483-500."
+   "text": "Englert, C., & Carbon, C. C. (2026). The first impression of the first internal customer: A triad-perspective approach to investigate how and when the salesforce becomes internally aware of innovative new products. Journal of Marketing Communications, 32(5), 483-500.",
+   "doi": "10.1080/13527266.2024.2411519",
+   "cited_by": 1,
+   "openalex": "W4403201815",
+   "in_orcid": true
   },
   {
    "id": "J231",
@@ -1082,10 +1101,8 @@
    "title": "Unveiling destination choices: Uncovering the influence of missing visual information on tourists’ decision-making and visit intention",
    "if": "4.6",
    "text": "Khozaei, F., Ul Islam, Q., Ramayah, T., Ayub, N., & Carbon, C. C. (2024). Unveiling destination choices: Uncovering the influence of missing visual information on tourists’ decision-making and visit intention. Journal of Migration and Health.",
-   "doi": "10.1108/ijtc-06-2023-0107",
-   "cited_by": 14,
-   "openalex": "W4387372934",
-   "in_orcid": true
+   "in_orcid": true,
+   "doi": "10.1108/ijtc-06-2023-0107"
   },
   {
    "id": "J214",
@@ -1154,7 +1171,9 @@
    "year": 2023,
    "title": "Live-gespielte Klänge gegen Schmerz [Live sounds to counter pain]",
    "text": "Metzner, S., Müller-Bohn, J., Steigleder, T., & Carbon, C. C. (2023). Live-gespielte Klänge gegen Schmerz [Live sounds to counter pain]. Musiktherapeutische Umschau, 44(4), 336-351.",
-   "doi": "10.13109/muum.2023.44.4.336"
+   "doi": "10.13109/muum.2023.44.4.336",
+   "cited_by": 1,
+   "openalex": "W4390818120"
   },
   {
    "id": "J210",
@@ -1223,7 +1242,11 @@
    "year": 2023,
    "title": "Unveiling destination choices: Uncovering the influence of missing visual information on tourists’ decision-making and visit intention",
    "if": "0.711",
-   "text": "Khozaei, F., Kim, M. J., Beitelmal, W., Ul Hassan, I., & Carbon, C. C. (2023). Unveiling destination choices: Uncovering the influence of missing visual information on tourists’ decision-making and visit intention. International Journal of Tourism Cities."
+   "text": "Khozaei, F., Kim, M. J., Beitelmal, W., Ul Hassan, I., & Carbon, C. C. (2023). Unveiling destination choices: Uncovering the influence of missing visual information on tourists’ decision-making and visit intention. International Journal of Tourism Cities.",
+   "doi": "10.1108/ijtc-06-2023-0107",
+   "cited_by": 14,
+   "openalex": "W4387372934",
+   "in_orcid": true
   },
   {
    "id": "J206",
@@ -1541,7 +1564,12 @@
    "year": 2022,
    "title": "The unnoticed zoo: lnattentional deafness to animal sounds in music",
    "if": "2.199",
-   "text": "Utz, S., & Carbon, C. C. (2022). The unnoticed zoo: lnattentional deafness to animal sounds in music. Attention, Perception, & Psychophysics."
+   "text": "Utz, S., & Carbon, C. C. (2022). The unnoticed zoo: lnattentional deafness to animal sounds in music. Attention, Perception, & Psychophysics.",
+   "doi": "10.3758/s13414-022-02553-9",
+   "cited_by": 3,
+   "oa_url": "https://link.springer.com/content/pdf/10.3758/s13414-022-02553-9.pdf",
+   "openalex": "W4293072571",
+   "in_orcid": true
   },
   {
    "id": "J188",
@@ -1555,7 +1583,12 @@
    "year": 2022,
    "title": "An Application of the Dual Identity Model and active categorisation to increase intercultural closeness",
    "if": "2.990",
-   "text": "Prasch, J., Neelim, A., Carbon, C. C., Schoormans, J. & Blijlevens, J. (2022). An Application of the Dual Identity Model and active categorisation to increase intercultural closeness. Frontiers in Psychology—Personality and Social Psychology, 13(705858), 1-21."
+   "text": "Prasch, J., Neelim, A., Carbon, C. C., Schoormans, J. & Blijlevens, J. (2022). An Application of the Dual Identity Model and active categorisation to increase intercultural closeness. Frontiers in Psychology—Personality and Social Psychology, 13(705858), 1-21.",
+   "doi": "10.3389/fpsyg.2022.705858",
+   "cited_by": 8,
+   "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2022.705858/pdf",
+   "openalex": "W4296591984",
+   "in_orcid": true
   },
   {
    "id": "J187",
@@ -1757,7 +1790,12 @@
    "year": 2021,
    "title": "Face adaptation: investigating non-configural saturation alterations",
    "if": "1.535",
-   "text": "Mueller, R., Utz, S. Carbon, C. C., & Strobach, T. (2021).Face adaptation: investigating non-configural saturation alterations. I-Perception, 12(6), 1-24."
+   "text": "Mueller, R., Utz, S. Carbon, C. C., & Strobach, T. (2021).Face adaptation: investigating non-configural saturation alterations. I-Perception, 12(6), 1-24.",
+   "doi": "10.1177/20416695211056362",
+   "cited_by": 6,
+   "oa_url": "https://doi.org/10.1177/20416695211056362",
+   "openalex": "W4200272932",
+   "in_orcid": true
   },
   {
    "id": "J176",
@@ -2040,7 +2078,8 @@
    "doi": "10.3389/fpsyg.2020.566886",
    "cited_by": 510,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2020.566886/pdf",
-   "openalex": "W3088933629"
+   "openalex": "W3088933629",
+   "in_orcid": true
   },
   {
    "id": "J161",
@@ -2280,7 +2319,11 @@
    "year": 2019,
    "title": "Empirical approaches to capturing Art Experience",
    "if": "n/a",
-   "text": "Carbon, C. C. (2019). Empirical approaches to capturing Art Experience. Journal of Perceptual Imaging."
+   "text": "Carbon, C. C. (2019). Empirical approaches to capturing Art Experience. Journal of Perceptual Imaging.",
+   "doi": "10.2352/j.percept.imaging.2019.2.1.010501",
+   "cited_by": 53,
+   "openalex": "W2921869335",
+   "in_orcid": true
   },
   {
    "id": "J148",
@@ -2776,7 +2819,11 @@
    "year": 2016,
    "title": "Conspiracy formation is in the detail: On the interaction of conspiratorial predispositions and semantical cues",
    "if": "1.481",
-   "text": "Gebauer, F., Raab, M. H., & Carbon, C. C. (2016). Conspiracy formation is in the detail: On the interaction of conspiratorial predispositions and semantical cues. Applied Cognitive Psychology, 30(6), 917-924."
+   "text": "Gebauer, F., Raab, M. H., & Carbon, C. C. (2016). Conspiracy formation is in the detail: On the interaction of conspiratorial predispositions and semantical cues. Applied Cognitive Psychology, 30(6), 917-924.",
+   "doi": "10.1002/acp.3279",
+   "cited_by": 12,
+   "openalex": "W2521659824",
+   "in_orcid": true
   },
   {
    "id": "J121",
@@ -3031,7 +3078,7 @@
    "if": "3.534",
    "text": "Belke, B., Leder, H., & Carbon, C. C. (2015). When challenging art gets liked: Evidences for a dual preference formation process for fluent and non-fluent portraits. PLoS One, 10(8), e0131796.",
    "doi": "10.1371/journal.pone.0131796",
-   "cited_by": 84,
+   "cited_by": 83,
    "oa_url": "https://doi.org/10.1371/journal.pone.0131796",
    "openalex": "W2138823357",
    "in_orcid": true
@@ -3123,7 +3170,7 @@
    "if": "2.843",
    "text": "Muth, C., Raab, M. H., & Carbon, C. C. (2015). The stream of experience when watching artistic movies. Dynamic aesthetic effects revealed by the Continuous Evaluation Procedure (CEP). Frontiers in Psychology, 6, 365.",
    "doi": "10.3389/fpsyg.2015.00365",
-   "cited_by": 61,
+   "cited_by": 60,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2015.00365/pdf",
    "openalex": "W2059343288",
    "in_orcid": true
@@ -3142,7 +3189,7 @@
    "if": "1.787",
    "text": "Muth, C., Hesslinger, V. M., & Carbon, C. C. (2015). The appeal of challenge in the perception of art: How ambiguity, solvability of ambiguity and the opportunity for insight affect appreciation. Psychology of Aesthetics, Creativity, and the Arts, 9(3), 206-216.",
    "doi": "10.1037/a0038814",
-   "cited_by": 138,
+   "cited_by": 139,
    "openalex": "W2144479418",
    "in_orcid": true
   },
@@ -3285,7 +3332,7 @@
    "if": "2.906",
    "text": "Carbon, C. C. (2014). Understanding human perception by human-made illusions. Frontiers in Human Neuroscience, 8(566), 1-6.",
    "doi": "10.3389/fnhum.2014.00566",
-   "cited_by": 143,
+   "cited_by": 141,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fnhum.2014.00566/pdf",
    "openalex": "W2107176174",
    "in_orcid": true
@@ -3339,7 +3386,12 @@
    "year": 2014,
    "title": "The share price neglect: Inverse exponential relation between stock share price and risk tolerance",
    "if": "n.a.",
-   "text": "Carbon, C. C. & Schwarz, M. E. (2014). The share price neglect: Inverse exponential relation between stock share price and risk tolerance. International Journal of School Psychology and Cognitive Psychology, 1(102), 1-7."
+   "text": "Carbon, C. C. & Schwarz, M. E. (2014). The share price neglect: Inverse exponential relation between stock share price and risk tolerance. International Journal of School Psychology and Cognitive Psychology, 1(102), 1-7.",
+   "doi": "10.4172/2469-9837.1000102",
+   "cited_by": 1,
+   "oa_url": "https://doi.org/10.4172/2469-9837.1000102",
+   "openalex": "W2529509252",
+   "in_orcid": true
   },
   {
    "id": "J90",
@@ -3644,7 +3696,7 @@
    "if": "1.877",
    "text": "Schneider, T. M., Hecht, H., Stevanov, J. & Carbon, C. C. (2013). Cross-ethnic assessment of body weight and height on the basis of faces. Personality and Individual Differences, 55, 356-360.",
    "doi": "10.1016/j.paid.2013.03.022",
-   "cited_by": 21,
+   "cited_by": 20,
    "openalex": "W1971055540",
    "in_orcid": true
   },
@@ -3660,7 +3712,12 @@
    "year": 2013,
    "title": "Strabismic amblyopia affects relational but not featural and holistic processing of faces",
    "if": "2.414",
-   "text": "Cattaneo, Z., Vecchi, T., Monegato, M., Pece, A., Merabet, L. & Carbon, C. C. (2013). Strabismic amblyopia affects relational but not featural and holistic processing of faces. Vision Research, 80, 19-30."
+   "text": "Cattaneo, Z., Vecchi, T., Monegato, M., Pece, A., Merabet, L. & Carbon, C. C. (2013). Strabismic amblyopia affects relational but not featural and holistic processing of faces. Vision Research, 80, 19-30.",
+   "doi": "10.1016/j.visres.2013.01.007",
+   "cited_by": 16,
+   "oa_url": "https://www.sciencedirect.com/science/article/pii/S0042698913000175/pdf",
+   "openalex": "W2130314403",
+   "in_orcid": true
   },
   {
    "id": "J72",
@@ -3724,7 +3781,11 @@
    "year": 2013,
    "title": "Jump on the innovator's train: Cognitive principles for creating appreciation in innovative product design",
    "if": "1.243",
-   "text": "Faerber, S. J., & Carbon, C. C. (2013). Jump on the innovator's train: Cognitive principles for creating appreciation in innovative product design. Research in Engineering Design, 24(3), 313-319."
+   "text": "Faerber, S. J., & Carbon, C. C. (2013). Jump on the innovator's train: Cognitive principles for creating appreciation in innovative product design. Research in Engineering Design, 24(3), 313-319.",
+   "doi": "10.1007/s00163-012-0148-7",
+   "cited_by": 11,
+   "openalex": "W1984327114",
+   "in_orcid": true
   },
   {
    "id": "J68",
@@ -3775,8 +3836,11 @@
    "title": "BiDimRegression: Bidimensional regression modeling using R",
    "if": "4.091",
    "text": "Carbon, C. C. (2013). BiDimRegression: Bidimensional regression modeling using R. Journal of Statistical Software, Code Snippets, 52, 1-11.",
-   "in_orcid": true,
-   "doi": "10.18637/jss.v052.c01"
+   "doi": "10.18637/jss.v052.c01",
+   "cited_by": 25,
+   "oa_url": "https://doi.org/10.18637/jss.v052.c01",
+   "openalex": "W1740354963",
+   "in_orcid": true
   },
   {
    "id": "J65",
@@ -4028,7 +4092,11 @@
    "year": 2011,
    "title": "Long-term adaptation effects of highly familiar faces: The influence of inspection length during prior testing",
    "if": "1.462",
-   "text": "Strobach, T., Ditye, T., & Carbon, C. C. (2011). Long-term adaptation effects of highly familiar faces: The influence of inspection length during prior testing. Perception, 40, 1000-1004."
+   "text": "Strobach, T., Ditye, T., & Carbon, C. C. (2011). Long-term adaptation effects of highly familiar faces: The influence of inspection length during prior testing. Perception, 40, 1000-1004.",
+   "doi": "10.1068/p6986",
+   "cited_by": 17,
+   "openalex": "W2037439349",
+   "in_orcid": true
   },
   {
    "id": "J51",
@@ -4044,7 +4112,7 @@
    "if": "1.024",
    "text": "Carbon, C. C., & Hesslinger, V. M. (2011). Bateson et al.’s (2006) Cues-of-being-watched paradigm revisited. Swiss Journal of Psychology, 70(4), 203-210.",
    "doi": "10.1024/1421-0185/a000058",
-   "cited_by": 52,
+   "cited_by": 51,
    "openalex": "W2105184515",
    "in_orcid": true
   },
@@ -4062,7 +4130,7 @@
    "if": "4.345",
    "text": "Augustin, M. D., Defranceschi, B., Fuchs, H. K., Carbon, C. C. & Hutzler, F. (2011). The neural time course of art perception: An ERP study on the processing of style versus content in art. Neuropsychologia, 49, 2071-2081.",
    "doi": "10.1016/j.neuropsychologia.2011.03.038",
-   "cited_by": 85,
+   "cited_by": 84,
    "openalex": "W2160498041",
    "in_orcid": true
   },
@@ -4168,6 +4236,9 @@
    "title": "The magic knife trick as an outlet for analyzing the perceptual limits of combined motion trajectories",
    "if": "1.462",
    "text": "Hergovich, A., Gröbl, K., & Carbon, C. C. (2011). The magic knife trick as an outlet for analyzing the perceptual limits of combined motion trajectories. Perception, 40(3), 358-366.",
+   "doi": "10.1068/p6866",
+   "cited_by": 20,
+   "openalex": "W2328073605",
    "in_orcid": true
   },
   {
@@ -4202,7 +4273,7 @@
    "if": "4.351",
    "text": "Gattol, V., Sääksjärvi, M. C., & Carbon, C. C. (2011). Extending the Implicit Association Test (IAT): Assessing consumer attitudes based on multi-dimensional implicit associations. PLoS One, 6(1), 1-11.",
    "doi": "10.1371/journal.pone.0015849",
-   "cited_by": 74,
+   "cited_by": 73,
    "oa_url": "https://doi.org/10.1371/journal.pone.0015849",
    "openalex": "W2093530984",
    "in_orcid": true
@@ -4219,7 +4290,11 @@
    "year": 2010,
    "title": "Escaping attention: Why cognitive dysfunctions are overlooked",
    "if": "28.103",
-   "text": "Grüter, T., & Carbon, C. C. (2010). Escaping attention: Why cognitive dysfunctions are overlooked. Science, 328(5977), 435-436."
+   "text": "Grüter, T., & Carbon, C. C. (2010). Escaping attention: Why cognitive dysfunctions are overlooked. Science, 328(5977), 435-436.",
+   "doi": "10.1126/science.1190432",
+   "cited_by": 20,
+   "openalex": "W2414202508",
+   "in_orcid": true
   },
   {
    "id": "J40",
@@ -4270,7 +4345,7 @@
    "if": "2.155",
    "text": "Faerber, S. J., Leder, H., Gerger, G., & Carbon, C. C. (2010). Priming semantic concepts affects the dynamics of aesthetic appreciation. Acta Psychologica, 135(2), 191-200.",
    "doi": "10.1016/j.actpsy.2010.06.006",
-   "cited_by": 79,
+   "cited_by": 80,
    "oa_url": "https://www.sciencedirect.com/science/article/pii/S0001691810001137/pdf",
    "openalex": "W2155630708",
    "in_orcid": true
@@ -4323,7 +4398,11 @@
    "year": 2010,
    "title": "The cycle of preference: Long-term dynamics of design properties",
    "if": "2.155",
-   "text": "Carbon, C. C. (2010). The cycle of preference: Long-term dynamics of design properties. Acta Psychologica, 134(2), 233-244."
+   "text": "Carbon, C. C. (2010). The cycle of preference: Long-term dynamics of design properties. Acta Psychologica, 134(2), 233-244.",
+   "doi": "10.1016/j.actpsy.2010.02.004",
+   "cited_by": 185,
+   "openalex": "W2028006503",
+   "in_orcid": true
   },
   {
    "id": "J34",
@@ -4338,6 +4417,9 @@
    "title": "Laying eyes on headlights: Eye movements reveal facial features in cars",
    "if": "0.631",
    "text": "Windhager, S., Hutzler, F., Carbon, C. C., Oberzaucher, E., Schaefer, K., Thorstensen, T., Leder, H., & Grammer, K. (2010). Laying eyes on headlights: Eye movements reveal facial features in cars. Collegium Antropologicum, 34(3), 1075-1080.",
+   "cited_by": 59,
+   "oa_url": "https://hrcak.srce.hr/file/89539",
+   "openalex": "W2097825440",
    "in_orcid": true
   },
   {
@@ -4475,7 +4557,7 @@
    "if": "2.200",
    "text": "Grüter, T., Grüter, M., Bell, V., & Carbon, C. C. (2009). Visual mental imagery in congenital prosopagnosia. Neuroscience Letters, 453(3), 135-140.",
    "doi": "10.1016/j.neulet.2009.02.021",
-   "cited_by": 107,
+   "cited_by": 105,
    "openalex": "W1997391425",
    "in_orcid": true
   },
@@ -4559,7 +4641,7 @@
    "if": "2.094",
    "text": "Augustin, M. D., Leder, H., Hutzler, F., & Carbon, C. C. (2008). Style follows content. On the microgenesis of art perception. Acta Psychologica, 128(1), 127-138.",
    "doi": "10.1016/j.actpsy.2007.11.006",
-   "cited_by": 116,
+   "cited_by": 115,
    "openalex": "W2057617999",
    "in_orcid": true
   },
@@ -4721,7 +4803,7 @@
    "if": "1.641",
    "text": "Leder, H., & Carbon, C. C. (2006). Face-specific configural processing of relational information. British Journal of Psychology, 97(1), 19-29.",
    "doi": "10.1348/000712605x54794",
-   "cited_by": 157,
+   "cited_by": 155,
    "openalex": "W2133283630",
    "in_orcid": true
   },
@@ -4755,7 +4837,9 @@
    "year": 2006,
    "title": "Innovation in design investigated by eye movements and pupillometry",
    "if": "n.a.",
-   "text": "Carbon, C. C., Hutzler, F., & Minge, M. (2006). Innovation in design investigated by eye movements and pupillometry. Psychology Science, 48(2), 173-186."
+   "text": "Carbon, C. C., Hutzler, F., & Minge, M. (2006). Innovation in design investigated by eye movements and pupillometry. Psychology Science, 48(2), 173-186.",
+   "cited_by": 56,
+   "openalex": "W2158045144"
   },
   {
    "id": "J9",
@@ -4769,7 +4853,11 @@
    "year": 2006,
    "title": "When faces are heads! View-dependent effects of relationally and componentially altered faces",
    "if": "0.239",
-   "text": "Carbon, C. C., & Leder, H. (2006). When faces are heads! View-dependent effects of relationally and componentially altered faces. Swiss Journal of Psychology, 65(4), 245-252."
+   "text": "Carbon, C. C., & Leder, H. (2006). When faces are heads! View-dependent effects of relationally and componentially altered faces. Swiss Journal of Psychology, 65(4), 245-252.",
+   "doi": "10.1024/1421-0185.65.4.245",
+   "cited_by": 20,
+   "openalex": "W2148571625",
+   "in_orcid": true
   },
   {
    "id": "J8",
@@ -4783,7 +4871,11 @@
    "year": 2005,
    "title": "The Repeated Evaluation Technique (RET). A method to measure dynamic effects of innovativeness and attractiveness",
    "if": "1.028",
-   "text": "Carbon, C. C., & Leder, H. (2005). The Repeated Evaluation Technique (RET). A method to measure dynamic effects of innovativeness and attractiveness. Applied Cognitive Psychology, 19(5), 587-601."
+   "text": "Carbon, C. C., & Leder, H. (2005). The Repeated Evaluation Technique (RET). A method to measure dynamic effects of innovativeness and attractiveness. Applied Cognitive Psychology, 19(5), 587-601.",
+   "doi": "10.1002/acp.1098",
+   "cited_by": 150,
+   "openalex": "W2119135689",
+   "in_orcid": true
   },
   {
    "id": "J7b",
@@ -4871,7 +4963,7 @@
    "if": "1.585",
    "text": "Carbon, C. C., & Leder, H. (2005). When feature information comes first! Early processing of inverted faces. Perception, 34(9), 1117-1134.",
    "doi": "10.1068/p5192",
-   "cited_by": 79,
+   "cited_by": 80,
    "openalex": "W2020211117",
    "in_orcid": true
   },
@@ -5551,8 +5643,7 @@
    "authors": "Carbon, C. C.",
    "year": 2019,
    "title": "Ecological art experience: How we can learn from ecologically valid settings and contexts",
-   "text": "Carbon, C. C. (2019). Ecological art experience: How we can learn from ecologically valid settings and contexts. Art & Perception, 7, 332-332.",
-   "in_orcid": true
+   "text": "Carbon, C. C. (2019). Ecological art experience: How we can learn from ecologically valid settings and contexts. Art & Perception, 7, 332-332."
   },
   {
    "id": "A155",
@@ -9168,7 +9259,12 @@
    "authors": "Carbon, C. C.",
    "year": 2014,
    "title": "Carbon on G. Gabrielle Starr’s “Feeling Beauty: The Neuroscience of Aesthetic Experience“",
-   "text": "Carbon, C. C. (2014). Carbon on G. Gabrielle Starr’s “Feeling Beauty: The Neuroscience of Aesthetic Experience“. Perception, 43(2/3), 226-228."
+   "text": "Carbon, C. C. (2014). Carbon on G. Gabrielle Starr’s “Feeling Beauty: The Neuroscience of Aesthetic Experience“. Perception, 43(2/3), 226-228.",
+   "doi": "10.1068/p4302rvw",
+   "cited_by": 1,
+   "oa_url": "https://journals.sagepub.com/doi/pdf/10.1068/p4302rvw",
+   "openalex": "W2576590027",
+   "in_orcid": true
   },
   {
    "id": "R1",
@@ -18494,20 +18590,6 @@
    "text": "Carbon, C. C. (2013). Wahrnehmung—was ist das? KinderUni, Bamberg, Germany. (01.11.2013)."
   },
   {
-   "id": "Xa56ff09b",
-   "type": "journal",
-   "year": 2026,
-   "title": "How Inquiry-Based Service-Learning May Support Sustainability-Related Meaning-Making",
-   "authors": "Schobert, A., Carbon, C., Enzner, G., & Forell, M.",
-   "journal": "Sustainability",
-   "doi": "10.3390/su182111391",
-   "cited_by": 0,
-   "oa_url": "https://www.mdpi.com/2071-1050/18/21/11391/pdf",
-   "source": "openalex",
-   "new": true,
-   "venue": "Sustainability, 18(21), 11391-11391"
-  },
-  {
    "id": "Xda489260",
    "type": "journal",
    "year": 2025,
@@ -18520,34 +18602,6 @@
    "source": "openalex",
    "new": true,
    "venue": "Journal of Vision, 25(9), 1833-1833"
-  },
-  {
-   "id": "X17ede4d9",
-   "type": "journal",
-   "year": 2025,
-   "title": "Exploring the Perceived Social Support (PSS) of ChatGPT among Female Migrants in the Gulf Countries: A Qualitative Analysis",
-   "authors": "Khozaei, F., Carbon, C., Islam, Q. U., & Ravari, Z. K.",
-   "journal": "The Open Psychology Journal",
-   "doi": "10.2174/0118743501364500250515043823",
-   "cited_by": 10,
-   "oa_url": "https://openpsychologyjournal.com/VOLUME/18/ELOCATOR/e18743501364500/PDF/",
-   "source": "openalex",
-   "new": true,
-   "venue": "The Open Psychology Journal, 18(1), e18743501364500"
-  },
-  {
-   "id": "X8f62bdda",
-   "type": "journal",
-   "year": 2025,
-   "title": "Leadership and trust in virtual teams",
-   "authors": "Kloepfer, S., & Carbon, C.",
-   "journal": "Human Systems Management",
-   "doi": "10.1177/01672533251331488",
-   "cited_by": 38,
-   "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/01672533251331488",
-   "source": "openalex",
-   "new": true,
-   "venue": "Human Systems Management, 44(5), 890-900"
   }
  ]
 }

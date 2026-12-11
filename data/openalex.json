@@ -3144,26 +3144,6 @@
    "retracted": false
   },
   {
-   "openalex": "W4255254403",
-   "doi": "10.31234/osf.io/x3uh6",
-   "title": "Wearing face masks strongly confuses counterparts in reading emotions",
-   "year": 2020,
-   "date": "2020-06-10",
-   "type": "preprint",
-   "venue": "PsyArXiv (OSF Preprints)",
-   "venue_type": "repository",
-   "volume": null,
-   "issue": null,
-   "pages": null,
-   "cited_by": 5,
-   "oa_url": "https://doi.org/10.31234/osf.io/x3uh6",
-   "is_oa": true,
-   "authors": [
-    "Claus‐Christian Carbon"
-   ],
-   "retracted": false
-  },
-  {
    "openalex": "W3032585603",
    "doi": "10.1163/22134913-bja10010",
    "title": "Creativity and Complexity: Creative Solutions are Complex and Need Time",
@@ -3181,26 +3161,6 @@
    "authors": [
     "Sarah A. Heiligensetzer",
     "Thorsten H. Schmittlutz",
-    "Claus‐Christian Carbon"
-   ],
-   "retracted": false
-  },
-  {
-   "openalex": "W4233669947",
-   "doi": "10.31234/osf.io/sd5mj",
-   "title": "Wearing face masks strongly confuses counterparts in reading emotions",
-   "year": 2020,
-   "date": "2020-05-24",
-   "type": "preprint",
-   "venue": "PsyArXiv (OSF Preprints)",
-   "venue_type": "repository",
-   "volume": null,
-   "issue": null,
-   "pages": null,
-   "cited_by": 4,
-   "oa_url": "https://doi.org/10.31234/osf.io/sd5mj",
-   "is_oa": true,
-   "authors": [
     "Claus‐Christian Carbon"
    ],
    "retracted": false
@@ -5067,7 +5027,7 @@
    "volume": "10",
    "issue": "8",
    "pages": "e0131796-e0131796",
-   "cited_by": 84,
+   "cited_by": 83,
    "oa_url": "https://doi.org/10.1371/journal.pone.0131796",
    "is_oa": true,
    "authors": [
@@ -5110,7 +5070,7 @@
    "volume": "9",
    "issue": "3",
    "pages": "206-216",
-   "cited_by": 138,
+   "cited_by": 139,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -5268,7 +5228,7 @@
    "volume": "6",
    "issue": null,
    "pages": "365-365",
-   "cited_by": 61,
+   "cited_by": 60,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2015.00365/pdf",
    "is_oa": true,
    "authors": [
@@ -5353,7 +5313,7 @@
    "volume": "8",
    "issue": null,
    "pages": "566-566",
-   "cited_by": 143,
+   "cited_by": 141,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fnhum.2014.00566/pdf",
    "is_oa": true,
    "authors": [
@@ -5621,7 +5581,7 @@
    "issue": "2-3",
    "pages": "226-228",
    "cited_by": 1,
-   "oa_url": "https://doi.org/10.1068/p4302rvw",
+   "oa_url": "https://journals.sagepub.com/doi/pdf/10.1068/p4302rvw",
    "is_oa": true,
    "authors": [
     "Claus‐Christian Carbon"
@@ -6082,7 +6042,7 @@
    "volume": "55",
    "issue": "4",
    "pages": "356-360",
-   "cited_by": 21,
+   "cited_by": 20,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -6814,7 +6774,7 @@
    "volume": "70",
    "issue": "4",
    "pages": "203-210",
-   "cited_by": 52,
+   "cited_by": 51,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -6946,7 +6906,7 @@
    "volume": "49",
    "issue": "7",
    "pages": "2071-2081",
-   "cited_by": 85,
+   "cited_by": 84,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -6994,7 +6954,7 @@
    "volume": "6",
    "issue": "1",
    "pages": "e15849-e15849",
-   "cited_by": 74,
+   "cited_by": 73,
    "oa_url": "https://doi.org/10.1371/journal.pone.0015849",
    "is_oa": true,
    "authors": [
@@ -7326,7 +7286,7 @@
    "volume": "135",
    "issue": "2",
    "pages": "191-200",
-   "cited_by": 79,
+   "cited_by": 80,
    "oa_url": "https://www.sciencedirect.com/science/article/pii/S0001691810001137/pdf",
    "is_oa": true,
    "authors": [
@@ -7369,7 +7329,7 @@
    "volume": "328",
    "issue": "5977",
    "pages": "435-436",
-   "cited_by": 22,
+   "cited_by": 20,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -7757,7 +7717,7 @@
    "volume": "453",
    "issue": "3",
    "pages": "135-140",
-   "cited_by": 107,
+   "cited_by": 105,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -7889,7 +7849,7 @@
    "volume": "128",
    "issue": "1",
    "pages": "127-138",
-   "cited_by": 116,
+   "cited_by": 115,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -8210,7 +8170,7 @@
    "volume": "48",
    "issue": "2",
    "pages": "173",
-   "cited_by": 55,
+   "cited_by": 56,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -8281,7 +8241,7 @@
    "volume": "97",
    "issue": "1",
    "pages": "19-29",
-   "cited_by": 157,
+   "cited_by": 155,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -8369,7 +8329,7 @@
    "volume": "34",
    "issue": "9",
    "pages": "1117-1134",
-   "cited_by": 79,
+   "cited_by": 80,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -9029,5 +8989,5 @@
   ]
  },
  "complete": true,
- "fetched": "2026-12-11T11:30:37+00:00"
+ "fetched": "2026-12-11T11:57:23+00:00"
 }
