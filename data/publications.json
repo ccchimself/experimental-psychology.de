@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T09:35:29+00:00",
+ "generated": "2026-12-11T10:26:46+00:00",
  "records": [
   {
    "id": "J278",
@@ -694,7 +694,7 @@
    "text": "Döbler, N. A., & Carbon, C. C. (2025). Does creating the perfect child mean enforcing or dismantling normative gender stereotypes? Evidence from an interactive virtual genetic engineering exhibit. Acta Psychologica.",
    "doi": "10.1016/j.actpsy.2025.104748",
    "cited_by": 2,
-   "oa_url": "https://doi.org/10.1016/j.actpsy.2025.104748",
+   "oa_url": "https://www.sciencedirect.com/science/article/pii/S0001691825000617/pdf",
    "openalex": "W4407948007",
    "in_orcid": true
   },
@@ -1120,7 +1120,7 @@
    "if": "1.5",
    "text": "Styrnal, M., Carbon, C. C., & Pastukhov, A. (2023). When a bank becomes a bank, and a bank is the bank but not the bank: Multistability of homonyms’ meaning. i-Perception, 14(4), 1-6.",
    "doi": "10.1177/20416695231194210",
-   "cited_by": 3,
+   "cited_by": 2,
    "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/20416695231194210",
    "openalex": "W4386227558",
    "in_orcid": true
@@ -1366,7 +1366,7 @@
    "title": "Leadership for successful digitalization: A literature review on companies’ internal and external aspects of digitalization",
    "text": "Tagscherer, F., & Carbon, C. C. (2023). Leadership for successful digitalization: A literature review on companies’ internal and external aspects of digitalization. Sustainable Technology and Entrepreneurship, 2(2), 100039.",
    "doi": "10.1016/j.stae.2023.100039",
-   "cited_by": 314,
+   "cited_by": 315,
    "oa_url": "https://doi.org/10.1016/j.stae.2023.100039",
    "openalex": "W4372337933",
    "in_orcid": true
@@ -1514,7 +1514,7 @@
    "text": "Leder, J., Koßmann, L., & Carbon, C. C. (2022). Perceptions of persons who wear face coverings are modulated by the perceivers' attitude. Frontiers in Neuoscience—Perception Science, 16, 1-16.",
    "doi": "10.3389/fnins.2022.988546",
    "cited_by": 10,
-   "oa_url": "https://doi.org/10.3389/fnins.2022.988546",
+   "oa_url": "https://www.frontiersin.org/articles/10.3389/fnins.2022.988546/pdf",
    "openalex": "W4308631043",
    "in_orcid": true
   },
@@ -1647,7 +1647,7 @@
    "if": "2.990",
    "text": "Carbon, C. C., Held, M. J., & Schütz, A. (2022). Reading emotions in faces with and without masks is relatively independent of extended exposure and individual difference variables. Frontiers in Psychology—Perception Science, 13(856971), 1-11.",
    "doi": "10.3389/fpsyg.2022.856971",
-   "cited_by": 40,
+   "cited_by": 39,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2022.856971/pdf",
    "openalex": "W4221071736",
    "in_orcid": true
@@ -1925,7 +1925,7 @@
    "if": "1.535",
    "text": "Carbon, C. C. (2021). About the acceptance of wearing face masks in times of a pandemic.I-Perception, 12(3), 1-14.",
    "doi": "10.1177/20416695211021114",
-   "cited_by": 56,
+   "cited_by": 55,
    "oa_url": "https://doi.org/10.1177/20416695211021114",
    "openalex": "W4226210227",
    "in_orcid": true
@@ -2372,7 +2372,7 @@
    "if": "2.159",
    "text": "Carbon, C. C., Faerber, S. J., Augustin, M. D., Mitterer, B., & Hutzler, F. (2018). First gender, then attractiveness: Indications of gender-specific attractiveness processing via ERP onsets. Neuroscience Letters, 686, 186-192.",
    "doi": "10.1016/j.neulet.2018.09.009",
-   "cited_by": 30,
+   "cited_by": 28,
    "openalex": "W2890781807",
    "in_orcid": true
   },
@@ -5190,7 +5190,7 @@
    "title": "The design mindset inventory (D-Mindset0): A preliminary instrument for measuring design mindset",
    "text": "Lavrsen, J., Daalhuizen, J., & Carbon, C. C. (2023). The design mindset inventory (D-Mindset0): A preliminary instrument for measuring design mindset. Proceedings of the Design Society, 3, 3355-3364.",
    "doi": "10.1017/pds.2023.336",
-   "cited_by": 4,
+   "cited_by": 5,
    "oa_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CD8815C50A5EC9FE97EFF27B8C0BEAF7/S2732527X2300336Xa.pdf/div-class-title-the-design-mindset-inventory-d-mindset0-a-preliminary-instrument-for-measuring-design-mindset-div.pdf",
    "openalex": "W4381165123"
   },
@@ -18543,7 +18543,7 @@
    "authors": "Kloepfer, S., & Carbon, C.",
    "journal": "Human Systems Management",
    "doi": "10.1177/01672533251331488",
-   "cited_by": 37,
+   "cited_by": 38,
    "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/01672533251331488",
    "source": "openalex",
    "new": true,

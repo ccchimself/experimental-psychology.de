@@ -477,7 +477,7 @@
    "oa_url": "https://doi.org/10.2139/ssrn.6891398",
    "is_oa": true,
    "authors": [
-    "Naseer  Ahmad Chardhiwal",
+    "Naseer Ahmad Chardhiwal",
     "Claus‐Christian Carbon"
    ],
    "retracted": false
@@ -917,7 +917,7 @@
    "volume": "44",
    "issue": "5",
    "pages": "890-900",
-   "cited_by": 37,
+   "cited_by": 38,
    "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/01672533251331488",
    "is_oa": true,
    "authors": [
@@ -1083,7 +1083,7 @@
    "issue": null,
    "pages": "104748-104748",
    "cited_by": 2,
-   "oa_url": "https://doi.org/10.1016/j.actpsy.2025.104748",
+   "oa_url": "https://www.sciencedirect.com/science/article/pii/S0001691825000617/pdf",
    "is_oa": true,
    "authors": [
     "Niklas Alexander Döbler",
@@ -1867,13 +1867,35 @@
    "volume": "14",
    "issue": "4",
    "pages": "20416695231194210-20416695231194210",
-   "cited_by": 3,
+   "cited_by": 2,
    "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/20416695231194210",
    "is_oa": true,
    "authors": [
     "Malin Styrnal",
     "Claus‐Christian Carbon",
     "Alexander Pastukhov"
+   ],
+   "retracted": false
+  },
+  {
+   "openalex": "W4381165123",
+   "doi": "10.1017/pds.2023.336",
+   "title": "THE DESIGN MINDSET INVENTORY (D-MINDSET0): A PRELIMINARY INSTRUMENT FOR MEASURING DESIGN MINDSET",
+   "year": 2023,
+   "date": "2023-06-19",
+   "type": "article",
+   "venue": "Proceedings of the Design Society",
+   "venue_type": "journal",
+   "volume": "3",
+   "issue": null,
+   "pages": "3355-3364",
+   "cited_by": 5,
+   "oa_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CD8815C50A5EC9FE97EFF27B8C0BEAF7/S2732527X2300336Xa.pdf/div-class-title-the-design-mindset-inventory-d-mindset0-a-preliminary-instrument-for-measuring-design-mindset-div.pdf",
+   "is_oa": true,
+   "authors": [
+    "Jakob Clemen Lavrsen",
+    "Jaap Daalhuizen",
+    "Claus‐Christian Carbon"
    ],
    "retracted": false
   },
@@ -1895,28 +1917,6 @@
    "authors": [
     "Katharina Kohllöffel",
     "Martin Luccarelli",
-    "Claus‐Christian Carbon"
-   ],
-   "retracted": false
-  },
-  {
-   "openalex": "W4381165123",
-   "doi": "10.1017/pds.2023.336",
-   "title": "THE DESIGN MINDSET INVENTORY (D-MINDSET0): A PRELIMINARY INSTRUMENT FOR MEASURING DESIGN MINDSET",
-   "year": 2023,
-   "date": "2023-06-19",
-   "type": "article",
-   "venue": "Proceedings of the Design Society",
-   "venue_type": "journal",
-   "volume": "3",
-   "issue": null,
-   "pages": "3355-3364",
-   "cited_by": 4,
-   "oa_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CD8815C50A5EC9FE97EFF27B8C0BEAF7/S2732527X2300336Xa.pdf/div-class-title-the-design-mindset-inventory-d-mindset0-a-preliminary-instrument-for-measuring-design-mindset-div.pdf",
-   "is_oa": true,
-   "authors": [
-    "Jakob Clemen Lavrsen",
-    "Jaap Daalhuizen",
     "Claus‐Christian Carbon"
    ],
    "retracted": false
@@ -1975,7 +1975,7 @@
    "volume": "2",
    "issue": "2",
    "pages": "100039-100039",
-   "cited_by": 314,
+   "cited_by": 315,
    "oa_url": "https://doi.org/10.1016/j.stae.2023.100039",
    "is_oa": true,
    "authors": [
@@ -2282,7 +2282,7 @@
    "issue": null,
    "pages": "988546-988546",
    "cited_by": 10,
-   "oa_url": "https://doi.org/10.3389/fnins.2022.988546",
+   "oa_url": "https://www.frontiersin.org/articles/10.3389/fnins.2022.988546/pdf",
    "is_oa": true,
    "authors": [
     "Johannes Leder",
@@ -2552,7 +2552,7 @@
    "volume": "13",
    "issue": null,
    "pages": "856971-856971",
-   "cited_by": 40,
+   "cited_by": 39,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2022.856971/pdf",
    "is_oa": true,
    "authors": [
@@ -2964,7 +2964,7 @@
    "volume": "12",
    "issue": "3",
    "pages": "20416695211021114-20416695211021114",
-   "cited_by": 56,
+   "cited_by": 55,
    "oa_url": "https://doi.org/10.1177/20416695211021114",
    "is_oa": true,
    "authors": [
@@ -3626,7 +3626,7 @@
    "volume": "686",
    "issue": null,
    "pages": "186-192",
-   "cited_by": 30,
+   "cited_by": 28,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -9029,5 +9029,5 @@
   ]
  },
  "complete": true,
- "fetched": "2026-12-11T09:35:29+00:00"
+ "fetched": "2026-12-11T10:26:46+00:00"
 }
