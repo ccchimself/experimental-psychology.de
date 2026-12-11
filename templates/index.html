@@ -121,8 +121,61 @@
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title" id="h-pubs">Publications</h2>
-      <p class="section-intro">{{ n_total }} publications since 2004, {{ n_journal }} of them peer-reviewed journal articles, and {{ n_conf }} conference contributions.{% if oa.cited_by_count %} Cited {{ "{:,}".format(oa.cited_by_count) }} times according to OpenAlex{% if oa.h_index %} (h-index {{ oa.h_index }}){% endif %}.{% endif %}</p>
+      <p class="section-intro">{{ n_total }} publications since 2004, {{ n_journal }} of them peer-reviewed journal articles, and {{ n_conf }} conference contributions.</p>
     </div>
+
+    {% if impact.any %}
+    {% macro chart(c, title, src, id) %}
+    <figure class="chart" aria-labelledby="{{ id }}-t">
+      <figcaption id="{{ id }}-t">{{ title }}</figcaption>
+      <div class="chart-plot">
+        <svg viewBox="0 0 {{ c.w }} {{ c.h }}" role="img" aria-label="{{ c.summary }}" focusable="false">
+          {% for y, lab in c.ticks %}
+          <line class="grid{% if loop.first %} base{% endif %}" x1="{{ c.l }}" x2="{{ c.r }}" y1="{{ y }}" y2="{{ y }}"/>
+          <text class="tick" x="{{ c.l - 8 }}" y="{{ y + 4 }}" text-anchor="end">{{ lab }}</text>
+          {% endfor %}
+          {% for b in c.bars %}
+          {% if b.d %}<path class="bar{% if b.partial %} partial{% endif %}" d="{{ b.d }}"/>{% endif %}
+          {% if b.show_val and b.v %}<text class="val" x="{{ b.cx }}" y="{{ b.y - 6 }}" text-anchor="middle">{{ b.vtxt }}</text>{% endif %}
+          {% if b.show_year %}<text class="yr" x="{{ b.cx }}" y="{{ c.base + 16 }}" text-anchor="middle">{{ b.yr }}</text>{% endif %}
+          <rect class="hit" x="{{ b.hx }}" y="{{ c.t - 14 }}" width="{{ b.hw }}" height="{{ c.base - c.t + 14 }}" data-tip="{{ b.tip }}"><title>{{ b.tip }}</title></rect>
+          {% endfor %}
+        </svg>
+        <div class="chart-tip" hidden></div>
+      </div>
+      <p class="chart-note">Source: {{ src }}.{% if c.has_partial %} The outlined bar is {{ c.current_year }} so far.{% endif %}</p>
+      <details class="chart-data">
+        <summary>Show as table</summary>
+        <table><thead><tr><th scope="col">Year</th><th scope="col">{{ title }}</th></tr></thead>
+          <tbody>{% for y, v in c.rows|reverse %}<tr><td>{{ y }}</td><td>{{ "{:,}".format(v) }}</td></tr>{% endfor %}</tbody></table>
+      </details>
+    </figure>
+    {% endmacro %}
+    <div class="row impact">
+      <h3 class="row-label">In numbers{% if impact.kpis %}<small>{{ impact.kpis.source }}, as of {{ impact.kpis.as_of }}</small>{% endif %}</h3>
+      <div class="row-body">
+        {% if impact.kpis and impact.kpis["items"] %}
+        <dl class="kpis">
+          {% for lab, d in impact.kpis["items"] %}
+          <div class="kpi"><dt>{{ lab }}</dt><dd>{{ "{:,}".format(d.all) }}</dd>{% if d.since and impact.kpis.since_year %}<dd class="since">{{ "{:,}".format(d.since) }} since {{ impact.kpis.since_year }}</dd>{% endif %}</div>
+          {% endfor %}
+        </dl>
+        <p class="kpi-src"><a href="{{ impact.kpis.url }}">{{ impact.kpis.source }} profile</a>, updated automatically every week.</p>
+        {% endif %}
+        {% if impact.cites or impact.arts %}
+        <div class="charts">
+          {% if impact.cites %}{{ chart(impact.cites, "Citations per year", impact.cites_src, "ch-cites") }}{% endif %}
+          {% if impact.arts %}{{ chart(impact.arts, "Journal articles per year", "publication list", "ch-arts") }}{% endif %}
+        </div>
+        {% endif %}
+        {% if impact.more %}
+        <dl class="more-stats">
+          {% for v, lab, src in impact.more %}<div class="stat"><dt>{{ lab }} <span class="src">({{ src }})</span></dt><dd>{{ v }}</dd></div>{% endfor %}
+        </dl>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
 
     {% if selected %}
     <div class="row">

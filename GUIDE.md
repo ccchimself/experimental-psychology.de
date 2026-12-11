@@ -1,8 +1,8 @@
 # How the new experimental-psychology.de runs itself
 
-The homepage is one static page, rebuilt automatically every Monday (and within
-minutes after you upload a change) and uploaded to your IONOS web space.
-You maintain almost nothing by hand.
+The homepage is one static page. It is rebuilt automatically every Monday night,
+and within minutes after you upload a change to the repository, and then uploaded
+to your ALL-INKL web space. You maintain almost nothing by hand.
 
 ## What updates automatically
 
@@ -10,7 +10,10 @@ You maintain almost nothing by hand.
 |---|---|---|
 | Publications list | Your Word publication list (`content/List_of_publications.docx`) | Nothing; or upload a newer Word file when you like |
 | New papers not yet in the Word list | ORCID and OpenAlex (added with a small “New” tag) | Nothing |
-| DOIs, open-access links, citation counts | OpenAlex and Crossref | Nothing |
+| DOIs, open-access links, citation counts per paper | OpenAlex and Crossref | Nothing |
+| Citations, h-index, i10-index, citations per year | Google Scholar profile (once a week) | Nothing (see “Google Scholar” below if it is ever blocked) |
+| Top-1 % / top-10 % papers, co-author countries, open-access share | OpenAlex | Nothing |
+| Journal articles per year, number of co-authors | Your Word list | Nothing |
 | Press and news | The department news feed on uni-bamberg.de (`/allgpsych/news/`) | Nothing, as long as the department posts the item there |
 | Podcast | The Psychokalypse RSS feed | Nothing |
 | Talks | “Invited presentations” and “Public symposiums” in the Word list | Nothing |
@@ -18,132 +21,85 @@ You maintain almost nothing by hand.
 
 If a source is down, the site keeps the last good data. Nothing is ever emptied.
 
-## One-time setup (about 30 minutes)
+## How it is set up
 
-The weekly job runs on GitHub. The finished page is uploaded to your IONOS web
-space, so the site stays at www.experimental-psychology.de and nothing changes
-at your domain or your email.
+The weekly job runs on GitHub (repository `ccchimself/experimental-psychology.de`).
+The finished page is uploaded by encrypted FTP (FTPS) to ALL-INKL.
 
-**1. GitHub repository.** A free GitHub account and a repository, for example
-`experimental-psychology.de`. It can be private. Upload the folder with GitHub
-Desktop, or let Claude do it once GitHub is connected to Claude. (Finder and
-Explorer hide the folder `.github`, which holds the weekly job; a plain browser
-upload can miss it.)
-
-**2. OpenAlex key** (for DOIs and citation counts). Free account at openalex.org,
-then in the repository: *Settings › Secrets and variables › Actions › Secrets ›
-New repository secret*, name `OPENALEX_API_KEY`.
-
-Optional: an ORCID public API client (orcid.org › your name › Developer tools)
-gives a higher quota. Store its two values as `ORCID_CLIENT_ID` and
-`ORCID_CLIENT_SECRET`.
-
-**3. IONOS access for the upload.** In your IONOS account open *Hosting*, then
-the tile *SFTP & SSH › Verwalten*. Note the **server** (for example
-`access123456789.webspace-data.io`) and the **user name** (for example
-`u12345678`). Use that account's password, or better create a separate SFTP user
-for GitHub with its own password, so you can revoke it independently.
-
-**4. Tell GitHub where to upload.** In the repository: *Settings › Secrets and
-variables › Actions*.
+Repository *Settings › Secrets and variables › Actions*:
 
 | Tab | Name | Value |
 |---|---|---|
-| Secrets | `SFTP_HOST` | the IONOS server |
-| Secrets | `SFTP_USER` | the IONOS SFTP user name |
-| Secrets | `SFTP_PASSWORD` | its password |
-| Variables | `DEPLOY_TARGET` | `sftp` |
-| Variables | `SFTP_DIR` | `neu` (a test folder for the first run) |
+| Secrets | `OPENALEX_API_KEY` | your free OpenAlex key |
+| Secrets | `SFTP_HOST` | the ALL-INKL FTP server, e.g. `w013341f.kasserver.com` |
+| Secrets | `SFTP_USER` | the FTP login |
+| Secrets | `SFTP_PASSWORD` | the password of that FTP login |
+| Secrets | `SERPAPI_KEY` | optional, see “Google Scholar” |
+| Variables | `DEPLOY_TARGET` | `ftps` |
+| Variables | `SFTP_DIR` | `.` for the live site (`neu` for a test folder) |
 
-**5. First run.** It starts with the upload of the code, or via *Actions ›
-Update and publish homepage › Run workflow*. After two to three minutes the
-test version is at www.experimental-psychology.de/neu/ (if your domain points
-to the main folder of the web space; otherwise below that folder).
+The names say “SFTP” for historical reasons; they are used for FTPS as well.
+Your FTP login starts inside the domain folder `/experimental-psychology.de/`,
+so `.` means the domain's main folder.
 
-**6. Go live.** Change the variable `SFTP_DIR` to `.` (a single dot: the start
-folder of the SFTP user, which is the main folder of the web space; if your
-domain points to a sub-folder, enter that folder's name instead) and press
-*Run workflow* again. The new
-`index.html` replaces the old one. The old pages (ccc.html, cv_fulltrack.html,
-publications-…html, Impressum.html and so on) are replaced by small forwarding
-pages, so old links and search results land in the right section.
-`material_SOM.html` and `ccc_psyscope.html` stay exactly as they are, because
-published papers may link to them. Nothing on the server is ever deleted;
-afterwards you can remove the test folder `neu` with an SFTP program.
+To run the job by hand: *Actions › Update and publish homepage › Run workflow*.
 
-**7. Data protection.** The privacy page says that a contract for commissioned
-data processing (Art. 28 GDPR) exists with IONOS. IONOS provides it online in
-your customer account; please make sure it is concluded.
+Old page names (ccc.html, cv_fulltrack.html, publications-…html, Impressum.html
+and so on) are replaced by small forwarding pages. The upload never deletes
+anything on the server, so `material_SOM.html`, `ccc_psyscope.html` and any
+other old files you copy there stay untouched.
 
-**Alternative: GitHub hosts the page.** Leave `DEPLOY_TARGET` unset, choose
-*Settings › Pages › Source: GitHub Actions*, make the repository public, point
-the domain to GitHub (A records 185.199.108.153, .109.153, .110.153,
-.111.153; CNAME `www` to *your-name*.github.io) and set `"hosting": "github"` in
-`config.json` so the privacy page names GitHub instead of IONOS.
+## Google Scholar
 
-## Let ORCID fill itself
+Google Scholar has no official interface. The job reads your public profile page
+(`google_scholar_id` in `config.json`) once a week, which Google's rules for
+automated access allow. Google sometimes blocks requests from cloud servers
+such as GitHub. Then the job keeps the last numbers and the run summary says
+“scholar: failed”.
 
-The more complete your ORCID record, the less you ever touch the publication list.
+If that happens regularly, add the free SerpApi service as a fallback:
 
-1. **Crossref auto-update.** When a paper with a DOI lists your ORCID iD,
-   Crossref asks for permission to add it. Accept the request in your ORCID
-   inbox (bell icon) once and choose “allow auto-updates”. Most publishers
-   now collect ORCID iDs at submission, so new papers then arrive by themselves.
-2. **DataCite** does the same for OSF/Zenodo datasets and preprints: accept its
-   inbox request too.
-3. **Fill the gaps once.** ORCID › Works › *Add* › *Search & link*:
-   run the **Scopus to ORCID** and **Crossref Metadata Search** wizards. For
-   German book chapters without DOI, *Add manually* or import a BibTeX file
-   exported from EndNote.
-4. **Funding and distinctions** (optional). Grants and honours you add in ORCID
-   (*Funding*, *Distinctions*) are fetched too. They are stored in `data/orcid.json`;
-   tell me if you want them shown automatically on the site.
+1. Create a free account at serpapi.com (250 look-ups a month; the homepage
+   needs about five).
+2. Copy your API key from serpapi.com/manage-api-key.
+3. In the repository add the secret `SERPAPI_KEY` with that key.
 
-OpenAlex also finds new papers without ORCID, from Crossref and repositories.
-Anything it attributes to you wrongly can be hidden (see below).
+Until the first successful read, the “In numbers” block shows OpenAlex figures,
+and the two Google Scholar facts in the profile show the values from the
+workbook.
 
-## Everyday tasks
+## OpenAlex profile
 
-| You want to… | Do this |
-|---|---|
-| Add a paper | Nothing. It appears once ORCID or OpenAlex knows it. When you next update your Word list, upload it to `content/` under the same file name |
-| Add a press item | If the department posts it on the uni news page, nothing. Otherwise add a row in the **Press** tab |
-| Add a talk | It comes with the Word list. For a talk not yet in the list, use **Talks extra** |
-| Add a project, honour, editorial role or board | One row in **Projects**, **Honours**, **Editorial** or **Boards** |
-| Change the biography or statement | **Profile** tab (`bio`, `statement`, `intro`); a blank line in `bio` starts a new paragraph |
-| Hide a wrong paper or press item | Put its DOI, its URL or part of its title into the **Hide** tab |
-| Change the key publications | **Selected** tab (part of the title is enough) |
-
-To upload a changed workbook or Word file: open the repository, go to the
-`content` folder, choose *Add file › Upload files*, drop the file (same name)
-and press *Commit changes*. The site updates a few minutes later.
-
-**Working in Google Sheets instead of Excel?** Import the workbook into Google
-Sheets (File › Import). Then use Share › “Anyone with the link: Viewer”. Put
-`https://docs.google.com/spreadsheets/d/YOUR-SHEET-ID/export?format=xlsx`
-into `config.json` as `content_workbook_url`. From then on edits in the sheet
-appear after the next weekly run, or right away if you press *Run workflow*.
-
-Everything in the repository and in a shared sheet is public. Keep internal
-figures (for example grant amounts) out of it.
+Citation counts per paper and the top-1 % figures come from your OpenAlex
+author profile (A5057742743). If a paper is missing there, claim the profile
+at openalex.org and add the paper's DOI (*Add works*). The next run picks it up.
 
 ## Settings (`config.json`)
 
+- `google_scholar_id`: the `user=` part of your Google Scholar profile address.
 - `auto_add_from_year`: papers found by ORCID/OpenAlex are only added
   automatically from this year on, to avoid importing old, wrongly attributed records.
 - `require_orcid_for_new`: set to `true` to add only papers that are also in your
   ORCID record (stricter).
 - `show_citations`: show or hide citation counts.
 - `crossref_limit`: Crossref look-ups per run.
+- `hosting`: which host the privacy page names (`allinkl`, `ionos` or `github`).
+
+## Data protection
+
+The privacy page says that a contract for commissioned data processing
+(Art. 28 GDPR) exists with ALL-INKL (Members Area › Stammdaten ›
+Auftragsverarbeitung).
 
 ## If something goes wrong
 
 A red cross in the *Actions* tab means one run failed. The site stays as it
-was. “Login failed” in the upload step means the IONOS server, user name or
-password in the secrets does not match. Open the run to see which step failed. Most often the cause is a
-temporarily unavailable API, and the next run fixes itself. If the Word list
-cannot be read (for example after a big layout change), the previous version
-is kept and the summary says so.
+was. Open the run to see which step failed. The upload step ends with one
+clear line, for example “Cannot reach the server” or “Login failed”, which
+names the secret to check. Otherwise the cause is usually a temporarily
+unavailable API, and the next run fixes itself. If the Word list cannot be read
+(for example after a big layout change), the previous version is kept and the
+summary says so.
 
 ## Local preview (optional)
 

@@ -205,3 +205,28 @@
     });
   }
 })();
+
+/* ------------------------------------------------------------ chart tooltips */
+(function () {
+  document.querySelectorAll(".chart-plot").forEach(function (plot) {
+    var tip = plot.querySelector(".chart-tip");
+    var svg = plot.querySelector("svg");
+    if (!tip || !svg) return;
+    function show(hit) {
+      var pr = plot.getBoundingClientRect(), hr = hit.getBoundingClientRect();
+      var bar = hit.previousElementSibling;
+      while (bar && !(bar.classList && bar.classList.contains("bar")) && bar.tagName.toLowerCase() !== "rect") bar = bar.previousElementSibling;
+      var top = (bar && bar.classList && bar.classList.contains("bar")) ? bar.getBoundingClientRect().top : hr.bottom - 20;
+      tip.textContent = hit.getAttribute("data-tip");
+      tip.hidden = false;
+      var half = tip.offsetWidth / 2, cx = hr.left + hr.width / 2 - pr.left;
+      tip.style.left = Math.max(half, Math.min(pr.width - half, cx)) + "px";
+      tip.style.top = (Math.min(top, hr.bottom - 20) - pr.top) + "px";
+    }
+    svg.querySelectorAll(".hit").forEach(function (h) {
+      var t = h.querySelector("title"); if (t) { h.setAttribute("aria-label", t.textContent); t.remove(); }
+      h.addEventListener("pointerenter", function () { show(h); });
+      h.addEventListener("pointerleave", function () { tip.hidden = true; });
+    });
+  });
+})();

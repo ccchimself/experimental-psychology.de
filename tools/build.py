@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import math
 import re
 import shutil
 import sys
@@ -310,6 +311,146 @@ def prepare_media(rows):
     return counts, notable, groups, len(rows)
 
 
+# ------------------------------------------------------------------ impact / numbers
+def _nice_step(maxv: float, target=3) -> int:
+    raw = max(maxv, 1) / target
+    mag = 10 ** int(math.floor(math.log10(raw)))
+    for m in (1, 2, 2.5, 5, 10):
+        if m * mag >= raw:
+            return int(max(1, m * mag))
+    return int(10 * mag)
+
+
+def _fmt_n(v) -> str:
+    v = int(v or 0)
+    if v >= 10000:
+        return f"{v / 1000:.0f}K"
+    return f"{v:,}"
+
+
+def column_chart(points, current_year: int, unit: str, W=440, H=180):
+    """Single-series column chart as SVG geometry (rendered by the template).
+    points: [(year, value)], ordered. The current, unfinished year is drawn as an outline."""
+    if len(points) < 3:
+        return None
+    L, R, T, B = 38, 4, 18, 22
+    pw, ph = W - L - R, H - T - B
+    n = len(points)
+    slot = pw / n
+    gap = max(2.0, slot * 0.22)
+    bw = min(24.0, slot - gap)
+    vmax = max(v for _, v in points) or 1
+    step = _nice_step(vmax)
+    top = math.ceil(vmax / step) * step
+    ticks = [(round(T + ph - t / top * ph, 1), _fmt_n(t)) for t in range(0, top + 1, step)]
+    full = [(y, v) for y, v in points if y < current_year]
+    peak = max(full or points, key=lambda p: p[1])
+    last_full = full[-1] if full else None
+    label_every = max(1, math.ceil(36 / slot))
+    bars = []
+    for i, (yr, v) in enumerate(points):
+        x = L + i * slot + (slot - bw) / 2
+        h = v / top * ph
+        y = T + ph - h
+        r = min(4.0, h, bw / 2)
+        d = (f"M{x:.1f},{T + ph:.1f}V{y + r:.1f}Q{x:.1f},{y:.1f} {x + r:.1f},{y:.1f}"
+             f"H{x + bw - r:.1f}Q{x + bw:.1f},{y:.1f} {x + bw:.1f},{y + r:.1f}V{T + ph:.1f}Z") if h > 0 else ""
+        partial = yr >= current_year
+        tip = f"{yr}: {v:,} {unit}" + (" so far" if partial else "")
+        show_year = (len(points) - 1 - i) % label_every == 0
+        show_val = (yr, v) == peak or (last_full and (yr, v) == last_full)
+        bars.append({"d": d, "x": round(x, 1), "cx": round(x + bw / 2, 1), "y": round(y, 1), "yr": yr, "v": v,
+                     "vtxt": _fmt_n(v), "partial": partial, "tip": tip, "show_year": show_year,
+                     "show_val": bool(show_val), "hx": round(L + i * slot, 1), "hw": round(slot, 1)})
+    summary = (f"{unit.capitalize()} per year from {points[0][0]} to {points[-1][0]}; "
+               f"highest {peak[1]:,} in {peak[0]}.")
+    return {"w": W, "h": H, "l": L, "r": W - R, "t": T, "base": T + ph, "ticks": ticks, "bars": bars,
+            "summary": summary, "rows": points, "has_partial": any(b["partial"] for b in bars),
+            "current_year": current_year}
+
+
+def _coauthor_count(records) -> int:
+    tr = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "é": "e", "á": "a", "ć": "c"})
+    seen = set()
+    for r in records:
+        for sur, ini in re.findall(r"([A-ZÄÖÜ][\w'’\- ]+?),\s*((?:[A-ZÄÖÜ]\.\s*-?\s*)+)", r.get("authors") or ""):
+            key = (sur.strip().lower().translate(tr).replace(" ", ""), ini.strip()[:1])
+            if key[0] not in ("carbon",):
+                seen.add(key)
+    return len(seen)
+
+
+def prepare_impact(scholar: dict, oa: dict, pubs_raw: list, current_year: int):
+    gs = scholar if (scholar.get("citations") or {}).get("all") else None
+    author = oa.get("author") or {}
+    if gs:
+        kpis = {"source": "Google Scholar", "url": gs.get("url"), "as_of": fmt_date((gs.get("fetched") or "")[:10]),
+                "since_year": gs.get("since_year"),
+                "items": [("Citations", gs["citations"]), ("h-index", gs.get("h_index")),
+                          ("i10-index", gs.get("i10_index"))]}
+    elif author.get("cited_by_count"):
+        kpis = {"source": "OpenAlex", "url": "https://openalex.org/authors/" + ((CFG_GLOBAL.get("openalex_authors") or [""])[0]),
+                "as_of": fmt_date((oa.get("fetched") or "")[:10]), "since_year": None,
+                "items": [("Citations", {"all": author.get("cited_by_count")}),
+                          ("h-index", {"all": author.get("h_index")}), ("i10-index", {"all": author.get("i10_index")})]}
+    else:
+        kpis = None
+    if kpis:
+        kpis["items"] = [(lab, d) for lab, d in kpis["items"] if d and d.get("all")]
+
+    # citations per year: Google Scholar, else OpenAlex
+    cites, cites_src = [], None
+    if gs and len(gs.get("by_year") or []) >= 3:
+        cites = [(int(x["year"]), int(x.get("citations") or 0)) for x in gs["by_year"]]
+        cites_src = "Google Scholar"
+    elif author.get("counts_by_year"):
+        cites = sorted((int(x["year"]), int(x.get("cited_by_count") or 0)) for x in author["counts_by_year"])
+        cites_src = "OpenAlex"
+    if cites:
+        first = next((i for i, (_, v) in enumerate(cites) if v > 0), 0)
+        cites = cites[first:]
+        have = dict(cites)
+        cites = [(y, have.get(y, 0)) for y in range(cites[0][0], max(cites[-1][0], current_year) + 1)]
+        if cites and cites[-1][0] == current_year and cites[-1][1] == 0:
+            cites = cites[:-1]
+    chart_cites = column_chart(cites, current_year, "citations") if cites else None
+
+    per_year = {}
+    for r in pubs_raw:
+        if r["type"] == "journal" and str(r.get("year") or "").isdigit():
+            per_year[int(r["year"])] = per_year.get(int(r["year"]), 0) + 1
+    arts = []
+    if per_year:
+        y0 = min(per_year)
+        arts = [(y, per_year.get(y, 0)) for y in range(y0, max(max(per_year), current_year) + 1)]
+        if arts[-1][0] == current_year and arts[-1][1] == 0:
+            arts = arts[:-1]
+    chart_arts = column_chart(arts, current_year, "journal articles") if arts else None
+
+    works = [w for w in oa.get("works", []) if (w.get("type") or "") in ("article", "review", "letter", "book-chapter", "book")]
+    more = []
+    top1 = sum(1 for w in works if w.get("top1"))
+    top10 = sum(1 for w in works if w.get("top10"))
+    if top1:
+        more.append((f"{top1}", "papers among the 1% most cited of their field and year", "OpenAlex"))
+    if top10:
+        more.append((f"{top10}", "papers among the 10% most cited of their field and year", "OpenAlex"))
+    countries = set()
+    for w in oa.get("works", []):
+        countries.update(w.get("countries") or [])
+    if len(countries) >= 3:
+        more.append((f"{len(countries)}", "countries in which co-authors' institutions are based", "OpenAlex"))
+    n_co = _coauthor_count(pubs_raw)
+    if n_co >= 20:
+        more.append((f"{n_co // 10 * 10}+", "co-authors across all publications and conference contributions", "publication list"))
+    arts_oa = [w for w in works if (w.get("type") or "") in ("article", "review")]
+    if len(arts_oa) >= 20 and any("is_oa" in w for w in arts_oa):
+        share = round(100 * sum(1 for w in arts_oa if w.get("is_oa")) / len(arts_oa))
+        more.append((f"{share}%", "of journal articles are openly accessible", "OpenAlex"))
+    return {"kpis": kpis, "cites": chart_cites, "cites_src": cites_src, "arts": chart_arts, "more": more,
+            "any": bool(kpis or chart_cites or chart_arts or more)}
+
+
 def kanizsa_svg() -> str:
     """Kanizsa triangle: three 'pac-man' inducers whose 60° cut-outs align to an
     illusory, downward-pointing triangle. Each inducer starts rotated (--from)
@@ -334,14 +475,20 @@ def kanizsa_svg() -> str:
 
 
 # ----------------------------------------------------------------------------
+CFG_GLOBAL: dict = {}
+
+
 def main():
+    global CFG_GLOBAL
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    CFG_GLOBAL = cfg
     content = load("content.json", {})
     prof = content.get("profile", {})
     pubs_raw = load("publications.json", {"records": []})["records"]
     feed = load("press_feed.json", {"items": []})
     podcast = load("podcast.json", {"episodes": []})
     oa = load("openalex.json", {"author": {}})
+    scholar = load("scholar.json", {})
     meta = load("meta.json", {})
     today = dt.date.today().isoformat()
 
@@ -384,8 +531,17 @@ def main():
     for f in content.get("facts", []):
         v = f.get("value", "")
         v = v.replace("{journal_count}", str(n_journal)).replace("{invited_count}", str(n_invited))
-        if f.get("label", "").lower() == "publications" and n_total >= 500:
+        lab = f.get("label", "").lower()
+        if lab == "publications" and n_total >= 500:
             v = f"{n_total // 50 * 50}+"
+        gs = scholar if (scholar.get("citations") or {}).get("all") else None
+        if gs and "scholar" in lab:
+            if "h-index" in lab and (gs.get("h_index") or {}).get("all"):
+                v = str(gs["h_index"]["all"])
+            elif "i10" in lab and (gs.get("i10_index") or {}).get("all"):
+                v = str(gs["i10_index"]["all"])
+            elif "citation" in lab:
+                v = f"{gs['citations']['all']:,}"
         facts.append({"label": f.get("label", ""), "value": v, "note": f.get("note", "")})
 
     positions = content.get("positions", [])
@@ -426,7 +582,8 @@ def main():
         press=press, press_initial=(cfg.get("display") or {}).get("press_initial", 8),
         topics=content.get("media_topics", []), media_counts=media_counts, notable=notable,
         media_groups=media_groups, n_outlets=n_outlets, pod=pod,
-        oa=oa.get("author") or {}, updated=fmt_date(updated[:10]), updated_iso=updated[:10],
+        oa=oa.get("author") or {}, impact=prepare_impact(scholar, oa, pubs_raw, dt.date.today().year),
+        updated=fmt_date(updated[:10]), updated_iso=updated[:10],
         year=dt.date.today().year, today=today, kanizsa=kanizsa_svg(),
     )
 

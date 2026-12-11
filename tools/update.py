@@ -187,7 +187,9 @@ class Http:
                  ("api.openalex.org/works", "", "openalex_works.json"),
                  ("api.crossref.org", "", "crossref.json"),
                  ("allgpsych/news", "", "news.xml"),
-                 ("anchor.fm", "", "podcast.xml")]
+                 ("anchor.fm", "", "podcast.xml"),
+                 ("scholar.google.com", "citations", "scholar.html"),
+                 ("serpapi.com", "", "serpapi.json")]
         for host, part, fname in rules:
             if host in url and part in url:
                 p = self.fixtures / fname
@@ -422,7 +424,8 @@ def orcid_details(http: Http, put_codes: list[int]):
 # 4. OpenAlex
 # ----------------------------------------------------------------------------
 OA_SELECT = ("id,doi,title,display_name,publication_year,publication_date,type,"
-             "primary_location,best_oa_location,open_access,cited_by_count,authorships,biblio,is_retracted")
+             "primary_location,best_oa_location,open_access,cited_by_count,authorships,biblio,is_retracted,"
+             "fwci,citation_normalized_percentile")
 
 
 def _oa_work(w):
@@ -430,11 +433,13 @@ def _oa_work(w):
     src = loc.get("source") or {}
     best = w.get("best_oa_location") or {}
     oa = w.get("open_access") or {}
-    authors = []
+    authors, countries = [], set()
     for a in w.get("authorships") or []:
         n = _v(a, "author", "display_name") or a.get("raw_author_name")
         if n:
             authors.append(n)
+        countries.update(c for c in (a.get("countries") or []) if c)
+    pct = w.get("citation_normalized_percentile") or {}
     b = w.get("biblio") or {}
     pages = "-".join(x for x in (b.get("first_page"), b.get("last_page")) if x)
     return {
@@ -448,7 +453,9 @@ def _oa_work(w):
         "cited_by": w.get("cited_by_count") or 0,
         "oa_url": oa.get("oa_url") or best.get("pdf_url") or best.get("landing_page_url"),
         "is_oa": bool(oa.get("is_oa")),
-        "authors": authors, "retracted": bool(w.get("is_retracted"))}
+        "authors": authors, "retracted": bool(w.get("is_retracted")),
+        "countries": sorted(countries), "fwci": w.get("fwci"),
+        "top1": bool(pct.get("is_in_top_1_percent")), "top10": bool(pct.get("is_in_top_10_percent"))}
 
 
 def update_openalex(http: Http):
@@ -524,6 +531,140 @@ def update_openalex(http: Http):
         log(f"openalex: failed ({exc}); keeping previous copy")
         STATUS["openalex"] = {"ok": False, "error": str(exc), "last_ok": prev.get("fetched")}
         return prev
+
+
+# ----------------------------------------------------------------------------
+# 4b. Google Scholar (citations, h-index, i10-index, citations per year)
+# ----------------------------------------------------------------------------
+# Google Scholar has no API. The public profile page is allowed for robots
+# (robots.txt: "Allow: /citations?user="), so the updater reads it once a week.
+# Google sometimes blocks requests from cloud servers; then SerpApi is used if a
+# SERPAPI_KEY secret exists (free plan: 250 look-ups a month, we need ~5).
+# If both fail, the last good numbers stay.
+_SCHOLAR_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+               "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+
+def _int(s) -> int | None:
+    s = re.sub(r"[^0-9]", "", str(s or ""))
+    return int(s) if s else None
+
+
+def parse_scholar_html(page: str) -> dict:
+    if re.search(r"gs_captcha|unusual traffic|/sorry/|recaptcha", page, re.I) and "gsc_rsb_st" not in page:
+        raise IOError("Google Scholar asked for a captcha (request blocked)")
+    m = re.search(r'<table id="gsc_rsb_st".*?</table>', page, re.S)
+    if not m:
+        raise IOError("Google Scholar page without citation table (layout changed or blocked)")
+    tbl = m.group(0)
+    heads = [strip_html(h) for h in re.findall(r'<th[^>]*class="[^"]*gsc_rsb_sth[^"]*"[^>]*>(.*?)</th>', tbl, re.S)]
+    since = next((_int(h) for h in heads if re.search(r"\d{4}", h)), None)
+    rows = {}
+    for tr in re.findall(r"<tr>(.*?)</tr>", tbl, re.S):
+        label = strip_html((re.findall(r'class="gsc_rsb_sc1"[^>]*>(.*?)</td>', tr, re.S) or [""])[0]).lower()
+        vals = [_int(strip_html(v)) for v in re.findall(r'class="gsc_rsb_std"[^>]*>(.*?)</td>', tr, re.S)]
+        if label and vals:
+            rows[label] = vals
+    def row(key):
+        for k, v in rows.items():
+            if k.startswith(key):
+                return {"all": v[0], "since": v[1] if len(v) > 1 else None}
+        return None
+    out = {"citations": row("citations"), "h_index": row("h-index"), "i10_index": row("i10-index"),
+           "since_year": since}
+    if not out["citations"] or not out["h_index"]:
+        raise IOError("Google Scholar citation table incomplete")
+    # citations per year: <span class="gsc_g_t">2015</span> … <a class="gsc_g_a" style="…z-index:N">
+    # (bars count from the right; years without citations have no bar). The page
+    # may hold the chart twice (sidebar and "view all"); take the longest one.
+    years, counts = [], []
+    chunks = page.split("gsc_md_hist_b")
+    for chunk in (chunks[1:] if len(chunks) > 1 else chunks):
+        ys = [_int(y) for y in re.findall(r'class="gsc_g_t"[^>]*>\s*(\d{4})\s*<', chunk)]
+        if len(ys) <= len(years):
+            continue
+        cs = [0] * len(ys)
+        for tag, val in re.findall(r'(<a\b[^>]*gsc_g_a[^>]*>)\s*<span[^>]*class="gsc_g_al"[^>]*>([\d,.]+)</span>', chunk):
+            z = re.search(r"z-index:\s*(\d+)", tag)
+            if z and 1 <= int(z.group(1)) <= len(ys):
+                cs[-int(z.group(1))] = _int(val) or 0
+        years, counts = ys, cs
+    out["by_year"] = [{"year": y, "citations": c} for y, c in zip(years, counts) if y]
+    return out
+
+
+def parse_serpapi(d: dict) -> dict:
+    if d.get("error"):
+        raise IOError(f"SerpApi: {d['error']}")
+    cb = d.get("cited_by") or {}
+    out, since = {}, None
+    for item in cb.get("table") or []:
+        for k, v in item.items():
+            key = {"citations": "citations", "h_index": "h_index", "i10_index": "i10_index"}.get(k)
+            if not key or not isinstance(v, dict):
+                continue
+            sk = next((x for x in v if x.startswith("since_")), None)
+            if sk:
+                since = _int(sk)
+            out[key] = {"all": _int(v.get("all")), "since": _int(v.get(sk)) if sk else None}
+    if not out.get("citations") or not out.get("h_index"):
+        raise IOError("SerpApi: no citation table in the answer")
+    out["since_year"] = since
+    out["by_year"] = [{"year": _int(g.get("year")), "citations": _int(g.get("citations")) or 0}
+                      for g in cb.get("graph") or [] if g.get("year")]
+    return out
+
+
+def update_scholar(http: Http):
+    prev = load_json(DATA / "scholar.json", {})
+    sid = (CONFIG.get("google_scholar_id") or "").strip()
+    if not sid:
+        STATUS["scholar"] = {"ok": True, "skipped": "no google_scholar_id in config.json"}
+        return prev
+    # once a week is plenty (the workflow also runs on every upload)
+    if prev.get("fetched") and not os.environ.get("SCHOLAR_FORCE") and not http.fixtures:
+        age = NOW - dt.datetime.fromisoformat(prev["fetched"])
+        if age < dt.timedelta(days=5):
+            STATUS["scholar"] = {"ok": True, "source": prev.get("source"), "reused_from": prev["fetched"]}
+            return prev
+    errors = []
+    data, source = None, None
+    try:
+        page = http.get("https://scholar.google.com/citations",
+                        params={"user": sid, "hl": "en"},
+                        headers={"User-Agent": _SCHOLAR_UA, "Accept-Language": "en-US,en;q=0.8"},
+                        retries=1).decode("utf-8", "replace")
+        data, source = parse_scholar_html(page), "scholar"
+    except Exception as exc:
+        errors.append(f"direct: {exc}")
+    key = os.environ.get("SERPAPI_KEY", "").strip()
+    if data is None and key:
+        try:
+            d = http.get_json("https://serpapi.com/search.json",
+                              params={"engine": "google_scholar_author", "author_id": sid,
+                                      "hl": "en", "num": 1, "api_key": key})
+            data, source = parse_serpapi(d), "serpapi"
+        except Exception as exc:
+            errors.append(f"serpapi: {str(exc).replace(key, '***')}")
+    if data is None:
+        hint = "" if key else " (tip: add a free SERPAPI_KEY secret, see GUIDE.md)"
+        log(f"scholar: failed, keeping previous numbers{hint}: {'; '.join(errors)}")
+        STATUS["scholar"] = {"ok": False, "error": "; ".join(errors)[:300], "last_ok": prev.get("fetched")}
+        return prev
+    # sanity check: citation counts do not drop sharply
+    old = (prev.get("citations") or {}).get("all")
+    new = data["citations"]["all"] or 0
+    if old and new < 0.8 * old:
+        log(f"scholar: citations fell from {old} to {new}; keeping previous numbers")
+        STATUS["scholar"] = {"ok": False, "error": f"implausible drop {old} -> {new}", "last_ok": prev.get("fetched")}
+        return prev
+    data.update({"fetched": NOW.isoformat(timespec="seconds"), "source": source,
+                 "url": f"https://scholar.google.com/citations?user={sid}"})
+    save_json(DATA / "scholar.json", data)
+    STATUS["scholar"] = {"ok": True, "source": source, "citations": new,
+                         "h_index": data["h_index"]["all"], "i10_index": (data.get("i10_index") or {}).get("all")}
+    log(f"scholar: {new} citations, h-index {data['h_index']['all']} (via {source})")
+    return data
 
 
 # ----------------------------------------------------------------------------
@@ -911,6 +1052,8 @@ def main(argv=None):
     base = update_publist()
     orcid = update_orcid(http) if not args.offline else load_json(DATA / "orcid.json", {"works": []})
     openalex = update_openalex(http) if not args.offline else load_json(DATA / "openalex.json", {"works": []})
+    if not args.offline:
+        update_scholar(http)
     pubs, added = merge_publications(http, base, orcid, openalex, content)
     save_json(DATA / "publications.json", {"generated": NOW.isoformat(timespec="seconds"),
                                            "records": pubs})
