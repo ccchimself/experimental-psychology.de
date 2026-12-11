@@ -1,0 +1,45 @@
+{% extends "print/base.html" %}
+{% block body %}
+{% if p.bio %}<p class="lead">{{ (p.bio.split("\n\n")[0]) }}</p>{% endif %}
+
+{% if figures %}
+<div class="figures">
+  {% for v, lab in figures %}<div><b>{{ v }}</b><span>{{ lab }}</span></div>{% endfor %}
+</div>
+{% endif %}
+
+<h2>Current positions</h2>
+<ul class="rows">{% for x in pos_current %}<li><span class="when">{{ x.period }}</span><span>{{ x.role }}<span class="org">, {{ x.organisation|orgs }}</span></span></li>{% endfor %}</ul>
+
+{% if pos_past %}<h2>Previous positions</h2>
+<ul class="rows">{% for x in pos_past %}<li><span class="when">{{ x.period }}</span><span>{{ x.role }}<span class="org">, {{ x.organisation|orgs }}</span></span></li>{% endfor %}</ul>{% endif %}
+
+{% if pos_edu %}<h2>Education</h2>
+<ul class="rows">{% for x in pos_edu %}<li><span class="when">{{ x.period }}</span><span>{{ x.role }}<span class="org">, {{ x.organisation|orgs }}</span></span></li>{% endfor %}</ul>{% endif %}
+
+{% if honours or rank %}<h2>Honours and awards</h2>
+<ul class="rows">
+  {% if rank %}<li><span class="when">{{ rank.first }}–{{ rank.last }}</span><span>{{ rank.title }}, {{ rank.body|orgs }}<span class="sub">. {{ rank.field }}: rank {{ rank.latest }} in {{ rank.last }}{% if rank.best != rank.latest %} (best: {{ rank.best }}){% endif %}</span></span></li>{% endif %}
+  {% for h in honours %}<li><span class="when">{{ h.year }}</span><span>{{ h.title }}, {{ h.body|orgs }}{% if h.detail %}<span class="sub">. {{ h.detail }}</span>{% endif %}</span></li>{% endfor %}
+</ul>{% endif %}
+
+{% if editorial %}<h2>Editorial roles</h2>
+<ul class="rows">{% for e in editorial %}<li><span class="when">{% if e.since and e.until %}{{ e.since }}–{{ e.until }}{% elif e.since %}since {{ e.since }}{% endif %}</span><span>{{ e.role }}, {% if e.link %}<a href="{{ e.link }}"><i>{{ e.journal }}</i></a>{% else %}<i>{{ e.journal }}</i>{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+
+{% if boards %}<h2>Boards and committees</h2>
+<ul class="rows">{% for b in boards %}<li><span class="when">{% if b.since and b.until %}{{ b.since }}–{{ b.until }}{% elif b.since %}since {{ b.since }}{% endif %}</span><span>{{ b.role }}, {{ b.organisation|orgs }}</span></li>{% endfor %}</ul>{% endif %}
+
+{% if memberships %}<h2>Memberships</h2>
+<ul class="rows">{% for m in memberships %}<li><span class="when">{% if m.since %}since {{ m.since }}{% endif %}</span><span>{{ m.role }}, {{ m.organisation|orgs }}</span></li>{% endfor %}</ul>{% endif %}
+
+{% if projects %}<h2>Funded projects <span class="n">({{ projects|length }})</span></h2>
+{% for cat, items in projects %}
+<h3>{{ cat }}</h3>
+<ul class="rows">{% for x in items %}<li><span class="when">{{ x.years }}</span><span>{{ x.title }}<span class="sub">. {{ x.funder|orgs }}{% if x.programme %}, {{ x.programme }}{% endif %}{% if x.role %}; {{ x.role|lower }}{% endif %}{% if x.partners %}; {{ x.partners }}{% endif %}</span></span></li>{% endfor %}</ul>
+{% endfor %}{% endif %}
+
+{% if selected %}<h2>Selected publications</h2>
+<ol class="pubs">{% for x in selected %}<li><span class="num">{{ loop.index }}</span><span>{{ x.authors_html|safe }} ({{ x.year_label }}). {{ x.title }}. {{ x.venue_html|safe }}.{% if x.doi %} <span class="doi"><a href="https://doi.org/{{ x.doi }}">doi.org/{{ x.doi }}</a></span>{% endif %}</span></li>{% endfor %}</ol>{% endif %}
+
+<p class="endnote">The complete list of publications and talks is available at {{ cfg.site_url|replace("https://", "") }}/{{ pubs_file }}. This CV is generated automatically from the data behind {{ cfg.site_url|replace("https://", "") }}.</p>
+{% endblock %}

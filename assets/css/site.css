@@ -588,3 +588,8 @@ html:not(.js) .partner-toggle { display: none; }
 @media (max-width: 860px) { .collab-detail { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .map-world .home-label { font-size: 30px !important; } }
 @media print { .map-tip, .partner-toggle { display: none; } .partner-list li.more { display: flex !important; } }
+
+/* ---------------------------------------------------------------- organisation links */
+a.org-link { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 28%, transparent); text-underline-offset: .2em; }
+a.org-link:hover { color: var(--accent); text-decoration-color: currentColor; }

@@ -16,6 +16,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from markupsafe import Markup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -566,6 +567,65 @@ def prepare_collab(oa: dict, home="DE"):
     }
 
 
+def make_org_linker(links):
+    """Jinja filter: wrap every known organisation name in a link (names from the
+    Links tab, group 'Organisations'). Longest names win; text is escaped first."""
+    pairs = [(esc(l["label"].strip()), l["url"].strip()) for l in links
+             if (l.get("group") or "").strip().lower() in ("organisations", "organizations", "institutions")
+             and l.get("label") and l.get("url")]
+    pairs.sort(key=lambda p: len(p[0]), reverse=True)
+    if not pairs:
+        return lambda s: Markup(esc(s or ""))
+    urls = dict(pairs)
+    rx = re.compile("|".join(re.escape(n) for n, _ in pairs))
+
+    def link(s):
+        t = esc(s or "")
+        return Markup(rx.sub(lambda m: f'<a class="org-link" href="{html.escape(urls[m.group(0)])}">{m.group(0)}</a>', t))
+    return link
+
+
+def print_context(ctx, pubs, talks, content, scholar, n_projects):
+    """Extra data for the PDF documents."""
+    gs = scholar if (scholar.get("citations") or {}).get("all") else None
+    figures = [(f"{ctx['n_total']:,}", "publications"), (f"{ctx['n_journal']}", "peer-reviewed journal articles")]
+    if gs:
+        figures.append((f"{gs['citations']['all']:,}", "citations (Google Scholar)"))
+        if (gs.get("h_index") or {}).get("all"):
+            figures.append((str(gs["h_index"]["all"]), "h-index (Google Scholar)"))
+    else:
+        figures += [(f"{ctx['n_talks']}", "invited talks"), (f"{n_projects}", "funded projects")]
+    cats = []
+    for key, label, _ in CATS:
+        items = [dict(p) for p in pubs if p["cat"] == key]
+        if not items:
+            continue
+        for i, p in enumerate(items):
+            p["num"] = len(items) - i
+        years, cur = [], None
+        for p in items:
+            if cur is None or cur[0] != p["year_label"]:
+                cur = (p["year_label"], [])
+                years.append(cur)
+            cur[1].append(p)
+        cats.append({"label": label, "entries": items, "years": years})
+    tk = [dict(t) for t in talks]
+    for i, t in enumerate(tk):
+        t["num"] = len(tk) - i
+    talk_years, cur = [], None
+    for t in tk:
+        y = (t["date"] or "")[:4] or "Undated"
+        if cur is None or cur[0] != y:
+            cur = (y, [])
+            talk_years.append(cur)
+        cur[1].append(t)
+    projects = [(k, v) for k, v in ctx["archive"]]
+    return {"figures": figures, "cats": cats, "talks": tk, "talk_years": talk_years,
+            "projects": projects, "memberships": content.get("memberships", []),
+            "as_of": fmt_date(dt.date.today().isoformat()),
+            "pubs_file": "publications-CCC.pdf"}
+
+
 def kanizsa_svg() -> str:
     """Kanizsa triangle: three 'pac-man' inducers whose 60° cut-outs align to an
     illusory, downward-pointing triangle. Each inducer starts rotated (--from)
@@ -707,6 +767,23 @@ def main():
                       autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
     env.filters["fmt_date"] = fmt_date
     env.filters["nl2br"] = lambda s: (esc(s).replace("\n", "<br>"))
+    env.filters["orgs"] = make_org_linker(links)
+
+    # deployable folder (assets first: the PDF step needs the fonts)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns("map"))
+
+    # PDF downloads (CV, publication list)
+    ctx["downloads"] = {}
+    try:
+        import pdfs
+        ctx["downloads"] = pdfs.make_pdfs(env, dict(ctx, **print_context(ctx, pubs, talks, content, scholar,
+                                                                           n_projects)),
+                                          OUT, ROOT / "content")
+    except Exception as exc:          # never let the PDFs break the site
+        print(f"pdf: skipped ({exc})")
 
     pages = {"index.html": "index.html", "impressum.html": "impressum.html",
              "datenschutz.html": "datenschutz.html", "404.html": "404.html"}
@@ -721,15 +798,10 @@ def main():
         encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site}/sitemap.xml\n", encoding="utf-8")
 
-    # deployable folder
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
     for f in ["index.html", "impressum.html", "datenschutz.html", "404.html", "sitemap.xml", "robots.txt",
               "favicon.svg", "favicon.ico", "apple-touch-icon.png", "CNAME"]:
         if (ROOT / f).exists():
             shutil.copy2(ROOT / f, OUT / f)
-    shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns("map"))
     # forwarding pages for the old site's addresses (never overwrite a real page)
     for old, target in (cfg.get("redirects") or {}).items():
         if (OUT / old).exists() or "/" in old:

@@ -19,6 +19,9 @@ to your ALL-INKL web space. You maintain almost nothing by hand.
 | Podcast | The Psychokalypse RSS feed | Nothing |
 | Talks | “Invited presentations” and “Public symposiums” in the Word list | Nothing |
 | Profile, projects, honours, roles, press kit | `content/homepage-content.xlsx` | Edit a row when something changes |
+| Links on organisations, companies and journals | Tab *Links* (group `Organisations`) and the *link* column in *Editorial* | Add a row when a new organisation appears |
+| `cv-CCC.pdf` (download) | Your own `content/cv-CCC.pdf` if present, else generated from the workbook | Optional: upload your own PDF |
+| `publications-CCC.pdf` (download) | Generated from the publication data, always current | Nothing |
 
 If a source is down, the site keeps the last good data. Nothing is ever emptied.
 
@@ -49,6 +52,21 @@ Old page names (ccc.html, cv_fulltrack.html, publications-…html, Impressum.htm
 and so on) are replaced by small forwarding pages. The upload never deletes
 anything on the server, so `material_SOM.html`, `ccc_psyscope.html` and any
 other old files you copy there stay untouched.
+
+## PDF downloads
+
+The site offers two PDFs, rebuilt on every run:
+
+- **cv-CCC.pdf**: if `content/cv-CCC.pdf` exists, exactly that file is offered.
+  Otherwise the CV is generated from the workbook (positions, education,
+  honours, editorial roles, boards, memberships, projects, selected papers).
+  A Word file `content/cv-CCC.docx` is also accepted and converted, but the
+  layout and images of the Word file are not kept, so a PDF is the better choice.
+  The repository is public: put only a CV there that may be public
+  (no date of birth, no private details).
+- **publications-CCC.pdf**: all publications, conference contributions and
+  invited talks, numbered by category, with DOIs. To offer your own file
+  instead, upload `content/publications-CCC.pdf`.
 
 ## Google Scholar
 

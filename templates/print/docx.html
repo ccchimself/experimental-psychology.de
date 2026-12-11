@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ doc_title }}</title>
+<link rel="stylesheet" href="/assets/css/print-doc.css">
+<style>
+@page {
+  size: A4; margin: 19mm 17mm 19mm 22mm;
+  @bottom-left { content: "{{ footer_label }}"; font-family: "Jost", sans-serif; font-size: 7.4pt; color: #6b6b6b; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-family: "Jost", sans-serif; font-size: 7.4pt; color: #6b6b6b; }
+}
+</style>
+</head>
+<body class="docx">
+{{ body|safe }}
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ doc_title }}</title>
+<link rel="stylesheet" href="/assets/css/print-doc.css">
+<style>
+@page {
+  size: A4; margin: 19mm 17mm 19mm 22mm;
+  @bottom-left { content: "{{ footer_label }}"; font-family: "Jost", sans-serif; font-size: 7.4pt; color: #6b6b6b; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-family: "Jost", sans-serif; font-size: 7.4pt; color: #6b6b6b; }
+}
+</style>
+</head>
+<body>
+<header class="doc-head">
+  <div>
+    <span class="mark">{{ p.short_name or "CCC" }}</span>
+    <h1 class="doc-name">{{ p.academic_title ~ " " if p.academic_title }}{{ p.name }}</h1>
+    <p class="doc-kind">{{ doc_kind }}</p>
+  </div>
+  <div class="doc-meta">
+    {% if p.position %}{{ p.position }}<br>{% endif %}
+    {% if p.address %}{{ p.address|replace("\n", ", ") }}<br>{% endif %}
+    {% if p.email %}<a href="mailto:{{ p.email }}">{{ p.email }}</a><br>{% endif %}
+    <a href="{{ cfg.site_url }}">{{ cfg.site_url|replace("https://", "") }}</a>{% if cfg.orcid %}<br>ORCID <a href="https://orcid.org/{{ cfg.orcid }}">{{ cfg.orcid }}</a>{% endif %}<br>
+    As of {{ as_of }}
+  </div>
+</header>
+{% block body %}{% endblock %}
+</body>
+</html>

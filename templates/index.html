@@ -70,17 +70,28 @@
       <h3 class="row-label">Current positions</h3>
       <div class="row-body">
         <ul class="lines">
-          {% for x in pos_current %}<li><span class="when">{{ x.period }}</span><span class="what">{{ x.role }}<span class="org">, {{ x.organisation }}</span></span></li>{% endfor %}
+          {% for x in pos_current %}<li><span class="when">{{ x.period }}</span><span class="what">{{ x.role }}<span class="org">, {{ x.organisation|orgs }}</span></span></li>{% endfor %}
         </ul>
         <details class="archive">
           <summary><span class="when-closed">Earlier positions and education</span><span class="when-open">Hide earlier positions</span></summary>
           <ul class="lines">
-            {% for x in pos_past + pos_edu %}<li><span class="when">{{ x.period }}</span><span class="what">{{ x.role }}<span class="org">, {{ x.organisation }}</span></span></li>{% endfor %}
+            {% for x in pos_past + pos_edu %}<li><span class="when">{{ x.period }}</span><span class="what">{{ x.role }}<span class="org">, {{ x.organisation|orgs }}</span></span></li>{% endfor %}
           </ul>
         </details>
       </div>
     </div>
 
+    {% if downloads %}
+    <div class="row">
+      <h3 class="row-label">Downloads</h3>
+      <div class="row-body">
+        <div class="actions">
+          {% if downloads.cv %}<a class="btn" href="{{ downloads.cv.file }}">CV (PDF{% if downloads.cv.pages %}, {{ downloads.cv.pages }} pages{% endif %})</a>{% endif %}
+          {% if downloads.pubs %}<a class="btn" href="{{ downloads.pubs.file }}">Publications and talks (PDF{% if downloads.pubs.pages %}, {{ downloads.pubs.pages }} pages{% endif %})</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
     <div class="row">
       <h3 class="row-label">Profiles</h3>
       <div class="row-body">
@@ -150,7 +161,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title" id="h-pubs">Publications</h2>
-      <p class="section-intro">{{ n_total }} publications since 2004, {{ n_journal }} of them peer-reviewed journal articles, and {{ n_conf }} conference contributions.</p>
+      <p class="section-intro">{{ n_total }} publications since 2004, {{ n_journal }} of them peer-reviewed journal articles, and {{ n_conf }} conference contributions.{% if downloads.pubs %} <a href="{{ downloads.pubs.file }}">Complete list as PDF</a>.{% endif %}</p>
     </div>
 
     {% if impact.any %}
@@ -268,7 +279,7 @@
           {% for x in cur_projects %}
           <li>
             <p class="project-title">{% if x.link %}<a href="{{ x.link }}">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</p>
-            <p class="project-meta"><span>{{ x.years }}</span><span>{{ x.funder }}{% if x.programme %}, {{ x.programme }}{% endif %}</span><span>{{ x.role }}</span>{% if x.partners %}<span>{{ x.partners }}</span>{% endif %}</p>
+            <p class="project-meta"><span>{{ x.years }}</span><span>{{ x.funder|orgs }}{% if x.programme %}, {{ x.programme }}{% endif %}</span><span>{{ x.role }}</span>{% if x.partners %}<span>{{ x.partners }}</span>{% endif %}</p>
             {% if x.description %}<p class="project-desc">{{ x.description }}</p>{% endif %}
           </li>
           {% endfor %}
@@ -280,7 +291,7 @@
       <h3 class="row-label">Selected completed projects</h3>
       <div class="row-body">
         <ul class="plist">
-          {% for x in hi_projects %}<li><span class="when">{{ x.years }}</span><span><span class="t">{{ x.title }}</span><span class="f">{{ x.funder }}{% if x.role != 'Principal investigator' %}, {{ x.role|lower }}{% endif %}</span></span></li>{% endfor %}
+          {% for x in hi_projects %}<li><span class="when">{{ x.years }}</span><span><span class="t">{{ x.title }}</span><span class="f">{{ x.funder|orgs }}{% if x.role != 'Principal investigator' %}, {{ x.role|lower }}{% endif %}</span></span></li>{% endfor %}
         </ul>
         <details class="archive">
           <summary><span class="when-closed">All {{ n_projects }} projects</span><span class="when-open">Hide project archive</span></summary>
@@ -288,7 +299,7 @@
           <div class="archive-group">
             <h4>{{ cat }} <span class="mute">{{ items|length }}</span></h4>
             <ul class="plist">
-              {% for x in items %}<li><span class="when">{{ x.years }}</span><span><span class="t">{{ x.title }}</span><span class="f">{{ x.funder }}</span></span></li>{% endfor %}
+              {% for x in items %}<li><span class="when">{{ x.years }}</span><span><span class="t">{{ x.title }}</span><span class="f">{{ x.funder|orgs }}</span></span></li>{% endfor %}
             </ul>
           </div>
           {% endfor %}
@@ -309,7 +320,7 @@
         <div class="rank">
           <div class="rank-text">
             <p class="t">{{ rank.title }}, {{ rank.first }}–{{ rank.last }}</p>
-            <p class="d">{{ rank.body }}. {{ rank.field }}: rank {{ rank.latest }} in {{ rank.last }}.</p>
+            <p class="d">{{ rank.body|orgs }}. {{ rank.field }}: rank {{ rank.latest }} in {{ rank.last }}.</p>
           </div>
           {% if spark %}
           <svg class="spark" viewBox="0 0 {{ spark.w }} {{ spark.h }}" role="img" aria-label="Rank by year: {% for x, y, yr, v in spark.pts %}{{ yr }} rank {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}">
@@ -324,7 +335,7 @@
         </div>
         {% endif %}
         <ul class="honours">
-          {% for h in honours %}<li><span class="when">{{ h.year }}</span><span><span class="t">{% if h.link %}<a href="{{ h.link }}">{{ h.title }}</a>{% else %}{{ h.title }}{% endif %}</span><span class="b">, {{ h.body }}</span>{% if h.detail %}<span class="d">{{ h.detail }}</span>{% endif %}</span></li>{% endfor %}
+          {% for h in honours %}<li><span class="when">{{ h.year }}</span><span><span class="t">{% if h.link %}<a href="{{ h.link }}">{{ h.title }}</a>{% else %}{{ h.title }}{% endif %}</span><span class="b">, {{ h.body|orgs }}</span>{% if h.detail %}<span class="d">{{ h.detail }}</span>{% endif %}</span></li>{% endfor %}
         </ul>
       </div>
     </div>
@@ -332,7 +343,7 @@
       <h3 class="row-label">Editorial roles</h3>
       <div class="row-body">
         <ul class="cols">
-          {% for e in editorial if not e.until %}<li>{% if e.link %}<a href="{{ e.link }}"><i>{{ e.journal }}</i></a>{% else %}<i>{{ e.journal }}</i>{% endif %}{% if e.since %}<span class="since">since {{ e.since }}</span>{% endif %}<span class="r">{{ e.role }}</span></li>{% endfor %}
+          {% for e in editorial if not e.until %}<li>{% if e.link %}<a class="org-link" href="{{ e.link }}"><i>{{ e.journal }}</i></a>{% else %}<i>{{ e.journal }}</i>{% endif %}{% if e.since %}<span class="since">since {{ e.since }}</span>{% endif %}<span class="r">{{ e.role }}</span></li>{% endfor %}
         </ul>
       </div>
     </div>
@@ -340,7 +351,7 @@
       <h3 class="row-label">Boards and committees</h3>
       <div class="row-body">
         <ul class="cols">
-          {% for b in boards %}<li>{{ b.organisation }}{% if b.since %}<span class="since">since {{ b.since }}</span>{% endif %}<span class="r">{{ b.role }}</span></li>{% endfor %}
+          {% for b in boards %}<li>{{ b.organisation|orgs }}{% if b.since %}<span class="since">since {{ b.since }}</span>{% endif %}<span class="r">{{ b.role }}</span></li>{% endfor %}
         </ul>
       </div>
     </div>
@@ -348,7 +359,7 @@
       <h3 class="row-label">Memberships</h3>
       <div class="row-body">
         <ul class="cols">
-          {% for m in memberships %}<li>{{ m.organisation }}{% if m.since %}<span class="since">since {{ m.since }}</span>{% endif %}<span class="r">{{ m.role }}</span></li>{% endfor %}
+          {% for m in memberships %}<li>{{ m.organisation|orgs }}{% if m.since %}<span class="since">since {{ m.since }}</span>{% endif %}<span class="r">{{ m.role }}</span></li>{% endfor %}
         </ul>
       </div>
     </div>
@@ -357,7 +368,7 @@
       <h3 class="row-label">Beyond academia</h3>
       <div class="row-body">
         <ul class="cols">
-          {% for m in beyond %}<li>{{ m.organisation }}{% if m.since %}<span class="since">since {{ m.since }}</span>{% endif %}<span class="r">{{ m.role }}</span></li>{% endfor %}
+          {% for m in beyond %}<li>{{ m.organisation|orgs }}{% if m.since %}<span class="since">since {{ m.since }}</span>{% endif %}<span class="r">{{ m.role }}</span></li>{% endfor %}
         </ul>
       </div>
     </div>

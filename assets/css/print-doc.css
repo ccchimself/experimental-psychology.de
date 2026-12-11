@@ -1,0 +1,70 @@
+/* Print documents (CV, publication list), rendered to PDF by tools/pdfs.py */
+@font-face { font-family: "Jost"; font-weight: 100 900; src: url(../fonts/jost-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Jost"; font-weight: 100 900; src: url(../fonts/jost-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; src: url(../fonts/newsreader-latin-opsz-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; src: url(../fonts/newsreader-latin-ext-opsz-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; src: url(../fonts/newsreader-latin-opsz-italic.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; src: url(../fonts/newsreader-latin-ext-opsz-italic.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+:root { --ink: #000; --mute: #5c5c5c; --hair: #c9c9c9; --accent: #002fa7;
+  --display: "Jost", "Helvetica Neue", Arial, sans-serif; --text: "Newsreader", Georgia, serif; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--text); font-size: 9.6pt; line-height: 1.42; color: var(--ink);
+  font-optical-sizing: auto; font-variant-numeric: lining-nums; hyphens: auto; }
+a { color: var(--accent); text-decoration: none; }
+i, em { font-style: italic; }
+
+/* header on page 1 */
+.doc-head { display: grid; grid-template-columns: 1fr 68mm; gap: 8mm; align-items: end;
+  padding-bottom: 6mm; margin-bottom: 7mm; border-bottom: .6pt solid var(--ink); }
+.mark { font-family: var(--display); font-weight: 600; font-size: 12pt; letter-spacing: -.01em; display: inline-block; }
+.mark::after { content: ""; display: block; height: .6pt; background: var(--ink); margin: 1.2mm 0 2.2mm; }
+.doc-name { font-family: var(--display); font-weight: 300; font-size: 24pt; line-height: 1.02; letter-spacing: -.02em; margin: 0; }
+.doc-kind { font-family: var(--display); font-size: 11pt; margin: 2.5mm 0 0; }
+.doc-meta { font-family: var(--display); font-size: 8.2pt; line-height: 1.5; color: var(--mute); text-align: right; }
+.doc-meta a { color: inherit; }
+.lead { font-size: 10.2pt; line-height: 1.45; max-width: 150mm; margin: 0 0 4mm; }
+
+/* sections */
+h2 { font-family: var(--display); font-weight: 500; font-size: 11.5pt; letter-spacing: -.005em;
+  margin: 7mm 0 2.6mm; padding-top: 2.2mm; border-top: .4pt solid var(--hair); break-after: avoid; }
+h2 .n { font-weight: 400; color: var(--mute); }
+h3 { font-family: var(--display); font-weight: 500; font-size: 8.6pt; color: var(--mute);
+  margin: 3.6mm 0 1.4mm; break-after: avoid; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows > li { display: grid; grid-template-columns: 24mm 1fr; column-gap: 5mm; margin: 0 0 1.5mm; break-inside: avoid; }
+.when { font-family: var(--display); font-size: 8.4pt; color: var(--mute); font-variant-numeric: tabular-nums; padding-top: .3mm; }
+.sub { color: var(--mute); }
+.org { color: var(--mute); }
+
+/* key figures */
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm 5mm; margin: 0 0 2mm; }
+.figures div { border-top: .6pt solid var(--ink); padding-top: 1.6mm; }
+.figures b { display: block; font-family: var(--display); font-weight: 300; font-size: 17pt; line-height: 1.05; letter-spacing: -.02em; }
+.figures span { font-family: var(--display); font-size: 7.8pt; color: var(--mute); }
+
+/* publication entries */
+.pubs { margin: 0; padding: 0; list-style: none; }
+.pubs > li { display: grid; grid-template-columns: 9mm 1fr; column-gap: 3mm; margin: 0 0 1.3mm; break-inside: avoid; }
+.pubs .num { font-family: var(--display); font-size: 7.8pt; color: var(--mute); text-align: right; padding-top: .45mm; font-variant-numeric: tabular-nums; }
+.me { font-weight: 600; }
+.doi { font-family: var(--display); font-size: 7.6pt; color: var(--mute); word-break: break-all; }
+.doi a { color: var(--accent); }
+.note { font-family: var(--display); font-size: 7.6pt; color: var(--mute); }
+.endnote { margin-top: 8mm; padding-top: 2.5mm; border-top: .4pt solid var(--hair); font-family: var(--display); font-size: 8pt; color: var(--mute); }
+
+/* converted Word document (content/cv-CCC.docx) */
+.docx h1 { font-family: var(--display); font-weight: 300; font-size: 22pt; margin: 0 0 4mm; }
+.docx h2, .docx h3, .docx h4 { break-after: avoid; }
+.docx p { margin: 0 0 1.6mm; }
+.docx table { border-collapse: collapse; width: 100%; margin: 0 0 3mm; }
+.docx td, .docx th { vertical-align: top; padding: .6mm 3mm .6mm 0; text-align: left; }
+.docx img { max-width: 100%; }
+.docx blockquote { margin: 0 0 1.6mm 6mm; }

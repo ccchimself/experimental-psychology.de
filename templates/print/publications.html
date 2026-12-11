@@ -1,0 +1,22 @@
+{% extends "print/base.html" %}
+{% block body %}
+<p class="lead">{{ n_total }} publications since 2004, {{ n_journal }} of them peer-reviewed journal articles, plus {{ n_conf }} conference contributions and {{ n_talks }} invited talks. Names in bold: {{ p.name }}.</p>
+
+{% for cat in cats %}
+<h2>{{ cat.label }} <span class="n">({{ cat.entries|length }})</span></h2>
+{% for label, items in cat.years %}
+<h3>{{ label }}</h3>
+<ol class="pubs">{% for x in items %}<li><span class="num">{{ x.num }}</span><span>{{ x.authors_html|safe }} ({{ x.year_label }}). {{ x.title }}{% if not x.title.endswith(('.', '?', '!')) %}.{% endif %} {% if x.venue_html %}{{ x.venue_html|safe }}.{% endif %}{% if x.doi %} <span class="doi"><a href="https://doi.org/{{ x.doi }}">doi.org/{{ x.doi }}</a></span>{% endif %}</span></li>{% endfor %}</ol>
+{% endfor %}
+{% endfor %}
+
+{% if talks %}
+<h2>Invited talks and public lectures <span class="n">({{ talks|length }})</span></h2>
+{% for label, items in talk_years %}
+<h3>{{ label }}</h3>
+<ol class="pubs">{% for t in items %}<li><span class="num">{{ t.num }}</span><span>{{ t.title }}{% if not t.title.endswith(('.', '?', '!')) %}.{% endif %} {% if t.event %}{{ t.event|safe }}.{% endif %}{% if t.when and t.when|length > 4 %} <span class="note">{{ t.when }}</span>{% endif %}</span></li>{% endfor %}</ol>
+{% endfor %}
+{% endif %}
+
+<p class="endnote">Generated automatically on {{ as_of }} from the publication list and from ORCID, OpenAlex and Crossref. The current version is always at {{ cfg.site_url|replace("https://", "") }}/{{ pubs_file }}.</p>
+{% endblock %}
