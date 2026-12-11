@@ -21,7 +21,13 @@
     "Gerald Enzner",
     "Matthias Forell"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7234149940",
@@ -42,7 +48,14 @@
     "Songyang Liao",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "CN",
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7225829617",
@@ -65,7 +78,14 @@
     "Claus‐Christian Carbon",
     "Alexander Pastukhov"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IS"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7225016779",
@@ -86,7 +106,11 @@
     "Christian Seida",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7208826175",
@@ -108,7 +132,13 @@
     "Manfred Krug",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7248873893",
@@ -128,7 +158,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7211908968",
@@ -149,7 +185,13 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4380303734",
@@ -171,7 +213,13 @@
     "Manfred Krug",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7167065668",
@@ -191,7 +239,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7165545326",
@@ -216,7 +270,13 @@
     "Heiko Kellner",
     "Miriam Kunz"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7166566976",
@@ -238,7 +298,13 @@
     "Alexander Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7161293523",
@@ -260,7 +326,15 @@
     "Claus‐Christian Carbon",
     "Fatemeh Khozaei"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IR",
+    "OM"
+   ],
+   "fwci": 22.9304,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W7213649116",
@@ -282,7 +356,13 @@
     "Claus‐Christian Carbon",
     "Thomas Grüter"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7154588478",
@@ -304,7 +384,13 @@
     "Werner G. Faix",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.6632,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7154604008",
@@ -325,7 +411,13 @@
     "Christoph Englert",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7134275495",
@@ -345,7 +437,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 6.6107,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W7153219613",
@@ -368,7 +466,14 @@
     "Christian Greis",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "CH",
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7125376457",
@@ -392,7 +497,14 @@
     "Tilo Strobach",
     "Peter Hancock"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "GB"
+   ],
+   "fwci": 2.9337,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7118168609",
@@ -413,7 +525,13 @@
     "Benjamin Bahmann",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7131261872",
@@ -435,7 +553,13 @@
     "Boris Dreyer",
     "Marcus Speck"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7134916142",
@@ -459,7 +583,13 @@
     "Isabelle Lindner",
     "Miriam Kunz"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7163751430",
@@ -480,7 +610,13 @@
     "Naseer Ahmad Chardhiwal",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7166195247",
@@ -502,7 +638,13 @@
     "Jennifer Tesch",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7168828091",
@@ -523,7 +665,11 @@
     "Niklas Alexander Döbler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7117354232",
@@ -548,7 +694,16 @@
     "Qamar Ul Islam",
     "Atikah Fukaihah Amir"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IR",
+    "MY",
+    "OM"
+   ],
+   "fwci": 1.0674,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4417416687",
@@ -572,7 +727,13 @@
     "Alexander (Sasha) Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2843,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4417328344",
@@ -595,7 +756,14 @@
     "Claus‐Christian Carbon",
     "Arni Kjalar Kristjansson"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IS"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4417076361",
@@ -621,7 +789,17 @@
     "Qamar Ul Islam",
     "Zohreh Tadayon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AE",
+    "DE",
+    "IR",
+    "MY",
+    "OM"
+   ],
+   "fwci": 0.6264,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4416928980",
@@ -645,7 +823,13 @@
     "Claus‐Christian Carbon",
     "Tilo Strobach"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.8529,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4415736776",
@@ -666,7 +850,13 @@
     "Christoph Englert",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4416557259",
@@ -694,7 +884,11 @@
     "Claus‐Christian Carbon",
     "Ian Gold"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4416088058",
@@ -719,7 +913,13 @@
     "Julia Franz",
     "Ute Schmid"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.386,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4414717302",
@@ -742,7 +942,14 @@
     "Rob Marc Orr",
     "Elisa F. D. Canetti"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AU",
+    "DE"
+   ],
+   "fwci": 0.1918,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4412460790",
@@ -766,7 +973,13 @@
     "Lea Voss",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4412067841",
@@ -794,7 +1007,14 @@
     "Frederik KAMPE",
     "Leonard Simon Brandenburg"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "CH",
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4411823776",
@@ -815,7 +1035,13 @@
     "Yana Subbotina-Dubinski",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.5989,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4411634780",
@@ -837,7 +1063,13 @@
     "Alexander Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.3096,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4411064185",
@@ -860,7 +1092,15 @@
     "Qamar Ul Islam",
     "Zahra Khozaei Ravari"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IR",
+    "OM"
+   ],
+   "fwci": 4.2304,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4410247731",
@@ -882,7 +1122,13 @@
     "Renzo Vitale",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.6919,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4411701650",
@@ -903,7 +1149,13 @@
     "Benjamin Bahmann",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.9913,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4409176143",
@@ -924,7 +1176,13 @@
     "Stefan Kloepfer",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 15.6525,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W4387372934",
@@ -949,7 +1207,15 @@
     "Wesam Hassan Beitelmal",
     "Israr U. Hassan"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "KR",
+    "OM"
+   ],
+   "fwci": 5.8625,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4409017365",
@@ -972,7 +1238,15 @@
     "Tias Guns",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "BE",
+    "DE",
+    "NL"
+   ],
+   "fwci": 1.6832,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4408765565",
@@ -995,7 +1269,13 @@
     "Jens Mergenthaler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.9465,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4408667059",
@@ -1018,7 +1298,13 @@
     "Jens Mergenthaler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.7887,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4408543649",
@@ -1044,7 +1330,13 @@
     "Kolja Schiltz",
     "Ralf Bergner-Köther"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.2571,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4408168401",
@@ -1068,7 +1360,13 @@
     "Göran Hajak",
     "Ralf Bergner-Köther"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.9762,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4407948007",
@@ -1089,7 +1387,13 @@
     "Niklas Alexander Döbler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.3053,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4407758239",
@@ -1113,7 +1417,15 @@
     "Maurizio Patrignani",
     "Alessandra Tappini"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE",
+    "IT"
+   ],
+   "fwci": 0.3132,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4406821936",
@@ -1134,7 +1446,13 @@
     "Florian Tagscherer",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 16.3615,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W4403538179",
@@ -1160,7 +1478,16 @@
     "Thurasamy Ramayah",
     "Abbas Mahmoud Hassan"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IR",
+    "MY",
+    "OM"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4405694150",
@@ -1182,7 +1509,15 @@
     "Claus‐Christian Carbon",
     "Jaap Daalhuizen"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "DK",
+    "NL"
+   ],
+   "fwci": 1.0608,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4405209477",
@@ -1203,7 +1538,13 @@
     "Niklas Alexander Döbler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2418,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4404094260",
@@ -1226,7 +1567,14 @@
     "Rainer Heribert Meffert",
     "Lars Eden"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "CH",
+    "DE"
+   ],
+   "fwci": 2.7665,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4403791279",
@@ -1248,7 +1596,15 @@
     "Claus‐Christian Carbon",
     "Jaap Daalhuizen"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "DK",
+    "NL"
+   ],
+   "fwci": 1.1787,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4403201815",
@@ -1269,7 +1625,13 @@
     "Christoph Englert",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.1684,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4401372760",
@@ -1295,7 +1657,13 @@
     "Göran Hajak",
     "Martin Rettenberger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.9565,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4401091643",
@@ -1316,7 +1684,13 @@
     "Sabrina Hoessler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 9.6849,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4400944061",
@@ -1338,7 +1712,14 @@
     "Yuri Borgianni",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT"
+   ],
+   "fwci": 0.7176,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4401177165",
@@ -1358,7 +1739,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2829,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4400425976",
@@ -1381,7 +1768,13 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0891,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4205977838",
@@ -1402,7 +1795,11 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.1414,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4394866918",
@@ -1423,7 +1820,11 @@
     "Claus‐Christian Carbon",
     "Christoph Englert"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4390547099",
@@ -1443,7 +1844,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4395113211",
@@ -1464,7 +1871,13 @@
     "Lukas Schramm",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.0985,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4391493499",
@@ -1488,7 +1901,20 @@
     "Nadia Ayub",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "BD",
+    "DE",
+    "ID",
+    "IN",
+    "JO",
+    "MY",
+    "OM",
+    "PK"
+   ],
+   "fwci": 5.3754,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4405151997",
@@ -1509,7 +1935,13 @@
     "Florian Tagscherer",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.7375,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4405151996",
@@ -1530,7 +1962,13 @@
     "Sabrina Hoessler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.4957,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4404699165",
@@ -1550,7 +1988,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4389861191",
@@ -1571,7 +2013,13 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3636,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4390818120",
@@ -1594,7 +2042,13 @@
     "Tobias Steigleder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2203,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4389273561",
@@ -1616,7 +2070,13 @@
     "Claus‐Christian Carbon",
     "Harald Schaub"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.6072,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4388408380",
@@ -1636,7 +2096,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.1487,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4388102363",
@@ -1657,7 +2123,13 @@
     "Tobias Matthias Schneider",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.7066,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4387820651",
@@ -1678,7 +2150,15 @@
     "Sadia Sadia",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AU",
+    "DE",
+    "ES"
+   ],
+   "fwci": 2.3155,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4387058478",
@@ -1699,7 +2179,13 @@
     "Christina Elisabeth Knossalla",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.283,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4386825810",
@@ -1720,7 +2206,13 @@
     "Niklas Alexander Döbler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.9554,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4386743699",
@@ -1744,7 +2236,13 @@
     "Andreas Jochen Fallgatter",
     "Alexander N. Sokolov"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.053,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4386803434",
@@ -1767,7 +2265,13 @@
     "Tilo Strobach",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2872,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4386001007",
@@ -1788,7 +2292,13 @@
     "Niklas Alexander Döbler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 9.1251,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4385517230",
@@ -1810,7 +2320,14 @@
     "Yuri Borgianni",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4385212470",
@@ -1832,7 +2349,13 @@
     "Yassin El Amri",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3427,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4383341713",
@@ -1853,7 +2376,13 @@
     "Patricia Ganske",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.3961,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4386227558",
@@ -1875,7 +2404,13 @@
     "Claus‐Christian Carbon",
     "Alexander Pastukhov"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.1914,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4381165123",
@@ -1897,7 +2432,14 @@
     "Jaap Daalhuizen",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "DK"
+   ],
+   "fwci": 0.4491,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4381164996",
@@ -1919,7 +2461,13 @@
     "Martin Luccarelli",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.4039,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4377990507",
@@ -1940,7 +2488,13 @@
     "Niklas Alexander Döbler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3998,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4376113695",
@@ -1961,7 +2515,13 @@
     "Patricia Ganske",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.1349,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4372337933",
@@ -1982,7 +2542,13 @@
     "Florian Tagscherer",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 47.7208,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W4367331162",
@@ -2005,7 +2571,14 @@
     "Demis Basso",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT"
+   ],
+   "fwci": 3.5536,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4362523150",
@@ -2028,7 +2601,13 @@
     "Tilo Strobach",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3829,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4361221248",
@@ -2050,7 +2629,13 @@
     "Malin Styrnal",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2884,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4327682547",
@@ -2072,7 +2657,13 @@
     "Lisa Koßmann",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4324383236",
@@ -2094,7 +2685,13 @@
     "Claus‐Christian Carbon",
     "Susanne Metzner"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.661,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4323857181",
@@ -2114,7 +2711,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3829,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4321457992",
@@ -2138,7 +2741,16 @@
     "Arseny A. Sokolov",
     "Alice Mado Proverbio"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "CH",
+    "DE",
+    "FR",
+    "IT"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4318038609",
@@ -2160,7 +2772,11 @@
     "Claus‐Christian Carbon",
     "Astrid Schütz"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4390680406",
@@ -2181,7 +2797,13 @@
     "Itay Goetz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.5774,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4390713714",
@@ -2227,7 +2849,11 @@
     "Eißing, Thomas",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4391139630",
@@ -2247,7 +2873,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4313255058",
@@ -2267,7 +2897,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4308631043",
@@ -2289,7 +2925,13 @@
     "Lisa Koßmann",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.6633,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4308021243",
@@ -2311,7 +2953,15 @@
     "Claus‐Christian Carbon",
     "Nordin bin Abd. Razak"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "MY",
+    "OM"
+   ],
+   "fwci": 0.6201,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4327953584",
@@ -2332,7 +2982,13 @@
     "Sabrina Hoessler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.4408,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4380482332",
@@ -2407,7 +3063,11 @@
     "Judith Meinert",
     "Ute Schmid"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.5664,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4296591984",
@@ -2431,7 +3091,15 @@
     "Jan P. L. Schoormans",
     "Janneke Blijlevens"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AU",
+    "DE",
+    "NL"
+   ],
+   "fwci": 1.0396,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4293072571",
@@ -2453,7 +3121,13 @@
     "Friedericke Knauss",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2911,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4292452107",
@@ -2474,7 +3148,13 @@
     "Mara Münder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.1647,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4226031702",
@@ -2497,7 +3177,16 @@
     "Mahdieh Hosseini Nia",
     "Mi Jeong Kim"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IR",
+    "KR",
+    "OM"
+   ],
+   "fwci": 5.0357,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4286321154",
@@ -2517,7 +3206,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4226157474",
@@ -2538,7 +3233,14 @@
     "Fatemeh Khozaei",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "OM"
+   ],
+   "fwci": 1.8714,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4221071736",
@@ -2560,7 +3262,13 @@
     "Marco J. Held",
     "Astrid Schütz"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.2935,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4223548268",
@@ -2582,7 +3290,13 @@
     "Sandra Utz",
     "Vera M. Hesslinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2906,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4213319447",
@@ -2604,7 +3318,13 @@
     "Manfred Krug",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.0672,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4388953744",
@@ -2625,7 +3345,14 @@
     "Sabine Albrecht",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4200508315",
@@ -2646,7 +3373,13 @@
     "Niklas Alexander Döbler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.1275,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4200272932",
@@ -2669,7 +3402,13 @@
     "Claus‐Christian Carbon",
     "Tilo Strobach"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3043,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3205780898",
@@ -2691,7 +3430,13 @@
     "Lisa Koßmann",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.1017,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3157782913",
@@ -2711,7 +3456,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3199791685",
@@ -2732,7 +3481,13 @@
     "Mara Münder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.3817,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3198296325",
@@ -2753,7 +3508,13 @@
     "Udo Meißner",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3209214405",
@@ -2774,7 +3535,13 @@
     "Tobias Matthias Schneider",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.5072,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3190028343",
@@ -2795,7 +3562,13 @@
     "Alexander Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2034,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3193966482",
@@ -2820,7 +3593,16 @@
     "Sabrina Guillen Fabi",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AU",
+    "DE",
+    "GB",
+    "US"
+   ],
+   "fwci": 1.0772,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2990150991",
@@ -2842,7 +3624,11 @@
     "Gesche Westphal‐Fitch",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.8136,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3184247871",
@@ -2863,7 +3649,13 @@
     "Stefan Josef Breitschaft",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.2172,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3193638373",
@@ -2884,7 +3676,14 @@
     "Claus‐Christian Carbon",
     "Martin Serrano"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "US"
+   ],
+   "fwci": 6.2891,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W3174391954",
@@ -2906,7 +3705,13 @@
     "Niklas Alexander Döbler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.0055,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3186833051",
@@ -2929,7 +3734,13 @@
     "Claus‐Christian Carbon",
     "Tilo Strobach"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.5072,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4399581137",
@@ -2950,7 +3761,11 @@
     "Alexander Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4226210227",
@@ -2970,7 +3785,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 9.9076,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W3131848111",
@@ -2991,7 +3812,13 @@
     "Alexander Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3043,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3161593777",
@@ -3011,7 +3838,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3735,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3096901612",
@@ -3032,7 +3865,13 @@
     "Alexander Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3088933629",
@@ -3052,7 +3891,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 38.0447,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W3092467120",
@@ -3076,7 +3921,15 @@
     "Joshua T. Loong",
     "Ian Gold"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "CA",
+    "DE",
+    "GB"
+   ],
+   "fwci": 2.7175,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4240828224",
@@ -3098,7 +3951,13 @@
     "Malin Styrnal",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3046935326",
@@ -3120,7 +3979,13 @@
     "Malin Styrnal",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3044295936",
@@ -3141,7 +4006,13 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.209,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3032585603",
@@ -3163,7 +4034,14 @@
     "Thorsten H. Schmittlutz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "GE"
+   ],
+   "fwci": 0.3144,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3014718383",
@@ -3183,7 +4061,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.7768,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3027859421",
@@ -3205,7 +4089,13 @@
     "Werner A. Kügel",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.4491,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W3004559053",
@@ -3228,7 +4118,13 @@
     "Claus‐Christian Carbon",
     "Tilo Strobach"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.4841,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2998169650",
@@ -3250,7 +4146,13 @@
     "Kristina Burkel",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.1046,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2993321052",
@@ -3270,7 +4172,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 42.0025,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W2993361238",
@@ -3291,7 +4199,13 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.6706,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2984172063",
@@ -3313,7 +4227,13 @@
     "Jochen Briesen",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.4478,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2970779934",
@@ -3333,7 +4253,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2953078782",
@@ -3355,7 +4281,13 @@
     "Stella M. Clarke",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.1345,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2953677530",
@@ -3377,7 +4309,13 @@
     "Fabian Gebauer",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2948220397",
@@ -3400,7 +4338,13 @@
     "Isabel Friederike Abs",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.4471,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2921772154",
@@ -3421,7 +4365,13 @@
     "Stefan A. Ortlieb",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.0058,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2912892473",
@@ -3442,7 +4392,13 @@
     "Stefan A. Ortlieb",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.6792,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3049324004",
@@ -3463,7 +4419,11 @@
     "Alexander (Sasha) Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2921869335",
@@ -3483,7 +4443,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.2389,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3048427987",
@@ -3505,7 +4471,11 @@
     "Kristina Burkel",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2906565093",
@@ -3528,7 +4498,14 @@
     "Slobodan Marković",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "RS"
+   ],
+   "fwci": 0.7958,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3044511843",
@@ -3550,7 +4527,11 @@
     "Nils Brandenstein",
     "Fabian Gebauer"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2894719015",
@@ -3572,7 +4553,14 @@
     "Theresa Wehrle",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "NL"
+   ],
+   "fwci": 9.4936,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W2890781807",
@@ -3596,7 +4584,15 @@
     "Bernhard Mitterer",
     "Florian Hutzler"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "BE",
+    "DE"
+   ],
+   "fwci": 1.4779,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2889600065",
@@ -3619,7 +4615,13 @@
     "Marius Hans Raab",
     "Hannes Wächter"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.6821,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2893992249",
@@ -3641,7 +4643,13 @@
     "Sabrina Weigand",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2888603043",
@@ -3661,7 +4669,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 5.2001,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2795140041",
@@ -3682,7 +4696,13 @@
     "Claus‐Christian Carbon",
     "Alexander Pastukhov"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.7958,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2802121643",
@@ -3706,7 +4726,13 @@
     "Jochen Braun",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.451,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2789632407",
@@ -3728,7 +4754,13 @@
     "Johanna Prasch",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2274,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2954412550",
@@ -3749,7 +4781,11 @@
     "Alexander Pastukhov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2734330012",
@@ -3771,7 +4807,13 @@
     "Vera M. Hesslinger",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.0294,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2791691716",
@@ -3796,7 +4838,14 @@
     "Astrid Schütz",
     "Katrin Wanninger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "US"
+   ],
+   "fwci": 1.2533,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2904504155",
@@ -3816,7 +4865,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2783622673",
@@ -3836,7 +4889,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2799382742",
@@ -3858,7 +4915,11 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2772456774",
@@ -3880,7 +4941,13 @@
     "Claus‐Christian Carbon",
     "Heiko Hecht"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3643,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2769254261",
@@ -3902,7 +4969,13 @@
     "Claus‐Christian Carbon",
     "Heiko Hecht"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3643,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2772628967",
@@ -3923,7 +4996,11 @@
     "Claus‐Christian Carbon",
     "Joerg Fingerhut"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2750614137",
@@ -3945,7 +5022,13 @@
     "Friedericke Knauss",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2744077008",
@@ -3966,7 +5049,13 @@
     "Claus‐Christian Carbon",
     "Fabian Gebauer"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2624102849",
@@ -3987,7 +5076,13 @@
     "Tobias Matthias Schneider",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.4571,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2623721041",
@@ -4012,7 +5107,16 @@
     "Marjan Hagenzieker",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "ES",
+    "ET",
+    "NL"
+   ],
+   "fwci": 1.2161,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2604387740",
@@ -4033,7 +5137,13 @@
     "Benedikt Emanuel Wirth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.2785,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2617409533",
@@ -4055,7 +5165,13 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.8453,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2610321742",
@@ -4077,7 +5193,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2610806045",
@@ -4099,7 +5221,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.6091,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2611187552",
@@ -4121,7 +5249,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 4.7091,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2610288203",
@@ -4143,7 +5277,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2610393853",
@@ -4165,7 +5305,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2610422369",
@@ -4187,7 +5333,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2610494829",
@@ -4209,7 +5361,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2610503239",
@@ -4231,7 +5389,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2610504755",
@@ -4253,7 +5417,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2611445011",
@@ -4275,7 +5445,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2611525117",
@@ -4297,7 +5473,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2611663318",
@@ -4319,7 +5501,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2611767462",
@@ -4341,7 +5529,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2611936625",
@@ -4363,7 +5557,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2612685478",
@@ -4384,7 +5584,13 @@
     "Claus‐Christian Carbon",
     "Fabian Gebauer"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.6679,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2589503495",
@@ -4404,7 +5610,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 49.8359,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W2724551327",
@@ -4424,7 +5636,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.3921,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4253653188",
@@ -4446,7 +5662,13 @@
     "Claus‐Christian Carbon",
     "Claudia Muth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 16.2419,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W2589688792",
@@ -4466,7 +5688,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 5.5855,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2766949133",
@@ -4490,7 +5718,15 @@
     "Uwe C. Fischer",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "GB",
+    "RS"
+   ],
+   "fwci": 0.2428,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2766168721",
@@ -4512,7 +5748,13 @@
     "Sabine Albrecht",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3643,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2550678554",
@@ -4534,7 +5776,13 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2534498557",
@@ -4555,7 +5803,13 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.1246,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2521659824",
@@ -4577,7 +5831,13 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.9431,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2569672245",
@@ -4601,7 +5861,14 @@
     "Claus‐Christian Carbon",
     "Ulrich Ansorge"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.1255,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2567969663",
@@ -4622,7 +5889,13 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2474744747",
@@ -4643,7 +5916,13 @@
     "Casey Mongoven",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.249,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2470368112",
@@ -4663,7 +5942,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.1246,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2402974912",
@@ -4688,7 +5973,15 @@
     "Bettina Weege",
     "Bernhard Fink"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "PL",
+    "US"
+   ],
+   "fwci": 1.4755,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2501360959",
@@ -4708,7 +6001,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2337280276",
@@ -4730,7 +6029,13 @@
     "Uwe C. Fischer",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.6232,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2377689459",
@@ -4752,7 +6057,13 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.7878,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2343756823",
@@ -4773,7 +6084,13 @@
     "Vera M. Hesslinger",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.9942,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2282055488",
@@ -4796,7 +6113,13 @@
     "Andreas Keinath",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.552,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2574081647",
@@ -4816,7 +6139,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.9402,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2266461370",
@@ -4838,7 +6165,13 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.1217,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2369139903",
@@ -4858,7 +6191,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.5022,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2585367961",
@@ -4879,7 +6218,13 @@
     "Claus‐Christian Carbon",
     "Sabine Albrecht"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.249,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2175150168",
@@ -4900,7 +6245,13 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.5395,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2263420939",
@@ -4920,7 +6271,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.5369,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2313152224",
@@ -4942,7 +6299,14 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.6682,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2340472011",
@@ -4970,7 +6334,13 @@
     "Lutz Trahms",
     "Gabriel Curio"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.7697,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4210352284",
@@ -4992,7 +6362,11 @@
     "Helmut Leder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1411245485",
@@ -5013,7 +6387,13 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3849,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2138823357",
@@ -5035,7 +6415,14 @@
     "Helmut Leder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 3.0789,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2219900800",
@@ -5056,7 +6443,13 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.6447,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2144479418",
@@ -5078,7 +6471,13 @@
     "Vera M. Hesslinger",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.7204,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2414832527",
@@ -5098,7 +6497,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W759174175",
@@ -5122,7 +6527,14 @@
     "Todd K. Shackelford",
     "Bernhard Fink"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "US"
+   ],
+   "fwci": 0.6957,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1831057289",
@@ -5144,7 +6556,13 @@
     "Lisa Goldbach",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.4785,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W4380484708",
@@ -5214,7 +6632,11 @@
     "Jörg R. Wolstein",
     "Peter Wühr"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2059343288",
@@ -5236,7 +6658,13 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.6941,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2139121973",
@@ -5257,7 +6685,13 @@
     "Claus‐Christian Carbon",
     "Vera M. Hesslinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 8.1962,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2314586117",
@@ -5278,7 +6712,13 @@
     "Géza Harsányi",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2037262798",
@@ -5299,7 +6739,13 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2107176174",
@@ -5319,7 +6765,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.9791,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4249002832",
@@ -5340,7 +6792,11 @@
     "Claus‐Christian Carbon",
     "Vera M. Hesslinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1979190831",
@@ -5361,7 +6817,13 @@
     "Stefanie H. Wolz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.7231,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1895623028",
@@ -5381,7 +6843,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2095650297",
@@ -5408,7 +6874,14 @@
     "Claus‐Christian Carbon",
     "Tomaso Vecchi"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2159448314",
@@ -5429,7 +6902,13 @@
     "Sabine Albrecht",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 5.5474,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2012060208",
@@ -5457,7 +6936,14 @@
     "Rolf Ewers",
     "Franz Watzinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 2.436,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2183325812",
@@ -5482,7 +6968,11 @@
     "Claus‐Christian Carbon",
     "Alfred Schabmann"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 29.6308,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W2027730184",
@@ -5503,7 +6993,13 @@
     "Manuela Haertel",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3671,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2035460887",
@@ -5524,7 +7020,13 @@
     "Claus‐Christian Carbon",
     "Benedikt Emanuel Wirth"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3671,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1963620736",
@@ -5545,7 +7047,13 @@
     "Claus‐Christian Carbon",
     "Vera M. Hesslinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3671,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2529509252",
@@ -5566,7 +7074,11 @@
     "Claus‐Christian Carbon",
     "Schwarz ME"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.1896,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2576590027",
@@ -5586,7 +7098,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2281913885",
@@ -5607,7 +7125,11 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3165964623",
@@ -5627,7 +7149,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4388658364",
@@ -5648,7 +7174,11 @@
     "Sabine Albrecht",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W560284599",
@@ -5671,7 +7201,11 @@
     "Claus‐Christian Carbon",
     "Martin Kampel"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.5127,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2156000846",
@@ -5694,7 +7228,14 @@
     "Claus‐Christian Carbon",
     "Vincent Walsh"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "GB"
+   ],
+   "fwci": 0.9553,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2168801136",
@@ -5716,7 +7257,13 @@
     "Martina Grüter",
     "Thomas Grüter"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.3582,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2147179984",
@@ -5737,7 +7284,13 @@
     "Claus‐Christian Carbon",
     "Vera M. Hesslinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.211,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4249456692",
@@ -5758,7 +7311,13 @@
     "Claus‐Christian Carbon",
     "Vera M. Hesslinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.211,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1971591366",
@@ -5783,7 +7342,15 @@
     "Juha Silvanto",
     "Zaira Cattaneo"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "FI",
+    "IT"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2133720884",
@@ -5808,7 +7375,14 @@
     "Luisa Girelli",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT"
+   ],
+   "fwci": 1.0747,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2492175834",
@@ -5830,7 +7404,11 @@
     "Gaby Streffing",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 2.9378,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2193727316",
@@ -5852,7 +7430,11 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.2455,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2293761595",
@@ -5875,7 +7457,11 @@
     "Peter Kraemer",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 4.4821,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2197617630",
@@ -5895,7 +7481,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2164262306",
@@ -5919,7 +7509,11 @@
     "Michael Forster",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 1.0821,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2058790371",
@@ -5939,7 +7533,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2388,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2043618018",
@@ -5964,7 +7564,16 @@
     "Claus‐Christian Carbon",
     "Tomaso Vecchi"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "FI",
+    "IT",
+    "US"
+   ],
+   "fwci": 1.1941,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2039829460",
@@ -5985,7 +7594,13 @@
     "Sandra Utz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2123428564",
@@ -6007,7 +7622,14 @@
     "Robert Pepperell",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "GB"
+   ],
+   "fwci": 1.5523,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2004749791",
@@ -6028,7 +7650,13 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 6.3287,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W1971055540",
@@ -6051,7 +7679,15 @@
     "Jasmina Stevanov",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT",
+    "JP"
+   ],
+   "fwci": 0.4776,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2163157759",
@@ -6076,7 +7712,15 @@
     "Juha Silvanto",
     "Zaira Cattaneo"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "FI",
+    "IT"
+   ],
+   "fwci": 3.9405,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2130314403",
@@ -6101,7 +7745,15 @@
     "Lotfi B. Merabet",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT",
+    "US"
+   ],
+   "fwci": 0.3582,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4399592462",
@@ -6122,7 +7774,11 @@
     "Claus‐Christian Carbon",
     "Alexander Pastukhov"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1974358087",
@@ -6149,7 +7805,13 @@
     "Claus‐Christian Carbon",
     "Stella J. Faerber"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.1194,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2096595004",
@@ -6173,7 +7835,13 @@
     "Klara Guthmann",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 4.6811,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2132077757",
@@ -6196,7 +7864,13 @@
     "Stefan A. Ortlieb",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.3406,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1999200948",
@@ -6217,7 +7891,13 @@
     "Tilo Strobach",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.2688,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1996666183",
@@ -6238,7 +7918,13 @@
     "Claus‐Christian Carbon",
     "Pia Deininger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.1194,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1740354963",
@@ -6258,7 +7944,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.9498,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1987651061",
@@ -6279,7 +7969,13 @@
     "Claus‐Christian Carbon",
     "Vera M. Hesslinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 27.1818,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W2295261388",
@@ -6301,7 +7997,11 @@
     "Gaby Streffing",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4234791914",
@@ -6322,7 +8022,11 @@
     "Ramona A. Luedtke",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4237431318",
@@ -6343,7 +8047,11 @@
     "Géza Harsányi",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4252269261",
@@ -6365,7 +8073,11 @@
     "Milvia Cottini",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2141036107",
@@ -6386,7 +8098,14 @@
     "Claus‐Christian Carbon",
     "Martina Jakesch"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.6472,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2169134266",
@@ -6407,7 +8126,13 @@
     "Claus‐Christian Carbon",
     "Sabine Albrecht"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.5403,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1984327114",
@@ -6428,7 +8153,14 @@
     "Stella J. Faerber",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1743178597",
@@ -6449,7 +8181,11 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.1177,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2039596763",
@@ -6470,7 +8206,14 @@
     "Martina Jakesch",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.5295,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1979771283",
@@ -6490,7 +8233,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.7114,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2126203865",
@@ -6511,7 +8260,13 @@
     "Claus‐Christian Carbon",
     "Thomas Ditye"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.8825,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2025816753",
@@ -6533,7 +8288,15 @@
     "Claus‐Christian Carbon",
     "Johan P. Wagemans"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "BE",
+    "DE",
+    "IT"
+   ],
+   "fwci": 1.1766,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2067443446",
@@ -6555,7 +8318,13 @@
     "Heiko Hecht",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.3673,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2113046775",
@@ -6576,7 +8345,14 @@
     "Stella J. Faerber",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IT"
+   ],
+   "fwci": 0.353,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2219327386",
@@ -6601,7 +8377,11 @@
     "James K. Zink",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3188835006",
@@ -6628,7 +8408,11 @@
     "Claus‐Christian Carbon",
     "Stella J. Faerber"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2192846925",
@@ -6650,7 +8434,11 @@
     "Claus‐Christian Carbon",
     "Heiko Hecht"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2288074745",
@@ -6671,7 +8459,11 @@
     "Maximilian Johannes Hartel",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4299520334",
@@ -6698,7 +8490,11 @@
     "Claus‐Christian Carbon",
     "Stella J. Faerber"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2056316789",
@@ -6718,7 +8514,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 7.3398,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2128745071",
@@ -6740,7 +8542,14 @@
     "Johan P. Wagemans",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "BE",
+    "DE"
+   ],
+   "fwci": 3.0001,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W1982624936",
@@ -6760,7 +8569,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.72,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2105184515",
@@ -6781,7 +8596,13 @@
     "Claus‐Christian Carbon",
     "Vera M. Hesslinger"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 4.5826,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2213869365",
@@ -6802,7 +8623,11 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2130933323",
@@ -6826,7 +8651,14 @@
     "Christiane Spiel",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 25.505,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W1930399876",
@@ -6849,7 +8681,14 @@
     "Ruth Mugge",
     "Jan P. L. Schoormans"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "NL"
+   ],
+   "fwci": 3.6001,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2111741245",
@@ -6870,7 +8709,14 @@
     "Claus‐Christian Carbon",
     "Thomas Ditye"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "GB"
+   ],
+   "fwci": 3.2401,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2152955456",
@@ -6892,7 +8738,13 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2160498041",
@@ -6916,7 +8768,15 @@
     "Claus‐Christian Carbon",
     "Florian Hutzler"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "BE",
+    "DE"
+   ],
+   "fwci": 1.44,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2022769268",
@@ -6940,7 +8800,14 @@
     "Mark Spingler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.9679,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2093530984",
@@ -6962,7 +8829,14 @@
     "Maria Sääksjärvi",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "NL"
+   ],
+   "fwci": 6.1577,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2076083914",
@@ -6982,7 +8856,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.6401,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2328073605",
@@ -7004,7 +8884,14 @@
     "Kristian Gröbl",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.48,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2037439349",
@@ -7026,7 +8913,14 @@
     "Thomas Ditye",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "GB"
+   ],
+   "fwci": 0.242,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2164211233",
@@ -7049,7 +8943,14 @@
     "Stella J. Faerber",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 33.2307,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W2524002529",
@@ -7071,7 +8972,13 @@
     "Claus‐Christian Carbon",
     "Johan P. Wagemans"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "BE"
+   ],
+   "fwci": 0.12,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1988002940",
@@ -7093,7 +9000,14 @@
     "Claus‐Christian Carbon",
     "Valentin Gattol"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "NL"
+   ],
+   "fwci": 1.0289,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2274237084",
@@ -7116,7 +9030,11 @@
     "Marius Hans Raab",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2192366080",
@@ -7137,7 +9055,11 @@
     "Géza Harsányi",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2283280983",
@@ -7159,7 +9081,11 @@
     "Heiko Hecht",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3214704007",
@@ -7180,7 +9106,11 @@
     "Claudia Muth",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4240825212",
@@ -7200,7 +9130,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2119858582",
@@ -7223,7 +9157,14 @@
     "Tilo Strobach",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 2.5226,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2042846895",
@@ -7245,7 +9186,13 @@
     "Martina Grüter",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.507,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2097825440",
@@ -7272,7 +9219,13 @@
     "Helmut Leder",
     "Karl Grammer"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 1.3875,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2155630708",
@@ -7295,7 +9248,14 @@
     "Gernot Gerger",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 2.901,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W1991643528",
@@ -7315,7 +9275,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 3.1646,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2414202508",
@@ -7336,7 +9302,13 @@
     "Thomas Grüter",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2169643792",
@@ -7356,7 +9328,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.6609,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2160736267",
@@ -7380,7 +9358,13 @@
     "Joachim E. Weber",
     "Andreas Lueschow"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.1442,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2031775362",
@@ -7400,7 +9384,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 0.2535,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2059438107",
@@ -7424,7 +9414,15 @@
     "Claus‐Christian Carbon",
     "Florian Hutzler"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "BE",
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2028006503",
@@ -7444,7 +9442,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 4.9192,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2120263893",
@@ -7464,7 +9468,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.8823,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2118972349",
@@ -7486,7 +9496,14 @@
     "Claus‐Christian Carbon",
     "Florian Hutzler"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.27,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2191274340",
@@ -7508,7 +9525,13 @@
     "Johan P. Wagemans",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "BE"
+   ],
+   "fwci": 0.254,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2233164832",
@@ -7531,7 +9554,11 @@
     "Clara Stein",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2464205885",
@@ -7552,7 +9579,11 @@
     "Claus‐Christian Carbon",
     "Jan P. L. Schoormans"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2518773196",
@@ -7574,7 +9605,11 @@
     "Johan P. Wagemans",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2518851868",
@@ -7596,7 +9631,11 @@
     "Claus‐Christian Carbon",
     "Johan P. Wagemans"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1995454977",
@@ -7619,7 +9658,14 @@
     "Géza Harsányi",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.5749,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2597566241",
@@ -7660,7 +9706,11 @@
     "Jiménez de Anta",
     "G. Hedin"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2117599835",
@@ -7680,7 +9730,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 2.1879,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2145380570",
@@ -7703,7 +9757,11 @@
     "Alfred Schabmann",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 4.1284,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W1997391425",
@@ -7726,7 +9784,14 @@
     "Vaughan Bell",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "GB"
+   ],
+   "fwci": 1.3799,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2092034265",
@@ -7749,7 +9814,14 @@
     "Elisabeth Kainz",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.345,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2522893572",
@@ -7771,7 +9843,11 @@
     "Claus‐Christian Carbon",
     "Johan P. Wagemans"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2163717345",
@@ -7793,7 +9869,15 @@
     "Lars Michael",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE",
+    "NL"
+   ],
+   "fwci": 59.3664,
+   "top1": true,
+   "top10": true
   },
   {
    "openalex": "W2089606779",
@@ -7813,7 +9897,14 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "NL"
+   ],
+   "fwci": 2.1624,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2151891353",
@@ -7835,7 +9926,14 @@
     "Martina Grüter",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.5972,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2057617999",
@@ -7858,7 +9956,13 @@
     "Florian Hutzler",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 0.9059,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2092599559",
@@ -7878,7 +9982,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 1.8202,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2031967726",
@@ -7903,7 +10013,16 @@
     "Helmut Leder",
     "Gyula Kovács"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE",
+    "GB",
+    "HU"
+   ],
+   "fwci": 1.822,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2038077412",
@@ -7926,7 +10045,14 @@
     "Joachim E. Weber",
     "Andreas Lueschow"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.1713,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2315943978",
@@ -7947,7 +10073,13 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 18.4573,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2094585671",
@@ -7969,7 +10101,14 @@
     "Claus‐Christian Carbon",
     "Robert Kreuzbauer"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "US"
+   ],
+   "fwci": 6.1112,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2046219593",
@@ -7997,7 +10136,14 @@
     "Lutz Trahms",
     "Gabriel Curio"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1564380076",
@@ -8017,7 +10163,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 1.8374,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W831813239",
@@ -8039,7 +10191,11 @@
     "Helmut Leder",
     "Thomas Ditye"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2247200864",
@@ -8062,7 +10218,11 @@
     "Alfred Schabmann",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2185546582",
@@ -8083,7 +10243,11 @@
     "Thomas Ditye",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2148571625",
@@ -8104,7 +10268,13 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 0.7973,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2085379496",
@@ -8129,7 +10299,14 @@
     "Joachim E. Weber",
     "Andreas Lueschow"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2092934900",
@@ -8156,7 +10333,14 @@
     "Lutz Trahms",
     "Andreas Lueschow"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2158045144",
@@ -8178,7 +10362,11 @@
     "Florian Hutzler",
     "Michael Minge"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.7901,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W1965218073",
@@ -8199,7 +10387,13 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 1.3289,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2334865479",
@@ -8227,7 +10421,14 @@
     "Lutz Trahms",
     "Gabriel Curio"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2133283630",
@@ -8248,7 +10449,14 @@
     "Helmut Leder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 4.7405,
+   "top1": false,
+   "top10": true
   },
   {
    "openalex": "W2165280349",
@@ -8273,7 +10481,13 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 0.871,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4237000901",
@@ -8293,7 +10507,11 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2138881701",
@@ -8315,7 +10533,14 @@
     "Claus‐Christian Carbon",
     "Ai-Leen Ripsas"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.9222,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2020211117",
@@ -8336,7 +10561,14 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.9761,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2098781294",
@@ -8357,7 +10589,14 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.1981,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2121141250",
@@ -8378,7 +10617,14 @@
     "Helmut Leder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.8444,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2119135689",
@@ -8399,7 +10645,14 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 1.1857,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2136728820",
@@ -8422,7 +10675,15 @@
     "Jürgen M. Kaufmann",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE",
+    "GB"
+   ],
+   "fwci": 2.5031,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2056548115",
@@ -8443,7 +10704,13 @@
     "Helmut Leder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 2.2506,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2150719460",
@@ -8464,7 +10731,14 @@
     "Claus‐Christian Carbon",
     "Helmut Leder"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT",
+    "DE"
+   ],
+   "fwci": 0.6587,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2279992429",
@@ -8485,7 +10759,13 @@
     "Helmut Leder",
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "AT"
+   ],
+   "fwci": 0.5299,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W381914578",
@@ -8513,7 +10793,11 @@
     "Björn Brembs",
     "Andreas Lueschow"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4233160094",
@@ -8538,7 +10822,11 @@
     "Martina Grüter",
     "Andreas Lueschow"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2954918743",
@@ -8558,7 +10846,13 @@
    "authors": [
     "Claus‐Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W2902748635",
@@ -8627,7 +10921,11 @@
     "Timo Heydasch",
     "Udo Rudolph"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7167860656",
@@ -8650,7 +10948,14 @@
     "Claus-Christian Carbon (CCC)",
     "Alexander Pastukhov"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "IS"
+   ],
+   "fwci": 0.0,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7225013769",
@@ -8671,7 +10976,11 @@
     "Christian Seida",
     "Claus-Christian Carbon (CCC)"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7172524958",
@@ -8694,7 +11003,11 @@
     "Claus-Christian Carbon (CCC)",
     "Christian Wallraven"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7130926424",
@@ -8715,7 +11028,11 @@
     "Christian Seida",
     "Claus-Christian Carbon (CCC)"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7117639562",
@@ -8736,7 +11053,11 @@
     "Lasse Peschka",
     "Claus-Christian Carbon (CCC)"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W4212763203",
@@ -8761,7 +11082,14 @@
     "P. Vink",
     "Claus-Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE",
+    "NL"
+   ],
+   "fwci": 1.7436,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W3217130077",
@@ -8783,7 +11111,13 @@
     "Alexander Pastukhov",
     "Claus-Christian Carbon"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [
+    "DE"
+   ],
+   "fwci": 1.5252,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7160460441",
@@ -8805,7 +11139,11 @@
     "Claus-Christian Carbon (CCC)",
     "Gesche Westphal‐Fitch"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   },
   {
    "openalex": "W7160470578",
@@ -8827,7 +11165,11 @@
     "Claude",
     "Claus-Christian Carbon (CCC)"
    ],
-   "retracted": false
+   "retracted": false,
+   "countries": [],
+   "fwci": null,
+   "top1": false,
+   "top10": false
   }
  ],
  "author": {
@@ -8989,5 +11331,5 @@
   ]
  },
  "complete": true,
- "fetched": "2026-12-11T12:26:10+00:00"
+ "fetched": "2026-12-11T18:40:12+00:00"
 }
