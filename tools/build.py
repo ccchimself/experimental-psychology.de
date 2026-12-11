@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "_site"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import netgraph  # noqa: E402
 import publist  # noqa: E402
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -439,11 +440,9 @@ def prepare_impact(scholar: dict, oa: dict, pubs_raw: list, current_year: int):
     countries = set()
     for w in oa.get("works", []):
         countries.update(w.get("countries") or [])
+    countries.discard("DE")
     if len(countries) >= 3:
-        more.append((f"{len(countries)}", "countries in which co-authors' institutions are based", "OpenAlex"))
-    n_co = _coauthor_count(pubs_raw)
-    if n_co >= 20:
-        more.append((f"{n_co // 10 * 10}+", "co-authors across all publications and conference contributions", "publication list"))
+        more.append((f"{len(countries)}", "countries besides Germany in which co-authors' institutions are based", "OpenAlex"))
     arts_oa = [w for w in works if (w.get("type") or "") in ("article", "review")]
     if len(arts_oa) >= 20 and any("is_oa" in w for w in arts_oa):
         share = round(100 * sum(1 for w in arts_oa if w.get("is_oa")) / len(arts_oa))
@@ -626,6 +625,21 @@ def print_context(ctx, pubs, talks, content, scholar, n_projects):
             "pubs_file": "publications-CCC.pdf"}
 
 
+def _with_date(g, oa):
+    if g:
+        g["as_of"] = fmt_date((oa.get("fetched") or "")[:10])
+    return g
+
+
+def _safe(fn, what):
+    """Build an optional figure; a failure must never break the site."""
+    try:
+        return fn()
+    except Exception as exc:
+        print(f"{what}: skipped ({exc})")
+        return None
+
+
 def kanizsa_svg() -> str:
     """Kanizsa triangle: three 'pac-man' inducers whose 60° cut-outs align to an
     illusory, downward-pointing triangle. Each inducer starts rotated (--from)
@@ -759,6 +773,8 @@ def main():
         media_groups=media_groups, n_outlets=n_outlets, pod=pod,
         oa=oa.get("author") or {}, impact=prepare_impact(scholar, oa, pubs_raw, dt.date.today().year),
         collab=prepare_collab(oa),
+        topicnet=_safe(lambda: _with_date(netgraph.topic_graph(oa), oa), "topic network"),
+        peoplenet=_safe(lambda: netgraph.coauthor_graph(pubs_raw), "co-author network"),
         updated=fmt_date(updated[:10]), updated_iso=updated[:10],
         year=dt.date.today().year, today=today, kanizsa=kanizsa_svg(),
     )

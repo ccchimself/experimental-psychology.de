@@ -37,8 +37,8 @@
   "hosting": "allinkl",
   "redirects": {
     "ccc.html": "./#profile",
-    "cv_shorttrack.html": "./#profile",
-    "cv_fulltrack.html": "./#profile",
+    "cv_shorttrack.html": "cv-short-CCC.pdf",
+    "cv_fulltrack.html": "cv-CCC.pdf",
     "contact.html": "./#contact",
     "publications-peerreviewed.html": "./#publications",
     "publications-otherpublication.html": "./#publications",

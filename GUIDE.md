@@ -13,13 +13,14 @@ to your ALL-INKL web space. You maintain almost nothing by hand.
 | DOIs, open-access links, citation counts per paper | OpenAlex and Crossref | Nothing |
 | Citations, h-index, i10-index, citations per year | Google Scholar profile (once a week) | Nothing (see “Google Scholar” below if it is ever blocked) |
 | Top-1 % / top-10 % papers, co-author countries, open-access share | OpenAlex | Nothing |
-| World map of collaborations (lines from Bamberg to every co-author country) | OpenAlex (countries of all authors' institutions) | Nothing |
+| Scientometrics section: citations, topic network, co-author network, world map | Google Scholar, OpenAlex (topics, countries) and your Word list (co-authors) | Nothing |
 | Journal articles per year, number of co-authors | Your Word list | Nothing |
 | Press and news | The department news feed on uni-bamberg.de (`/allgpsych/news/`) | Nothing, as long as the department posts the item there |
 | Podcast | The Psychokalypse RSS feed | Nothing |
 | Talks | “Invited presentations” and “Public symposiums” in the Word list | Nothing |
 | Profile, projects, honours, roles, press kit | `content/homepage-content.xlsx` | Edit a row when something changes |
 | Links on organisations, companies and journals | Tab *Links* (group `Organisations`) and the *link* column in *Editorial* | Add a row when a new organisation appears |
+| `cv-short-CCC.pdf` (download) | Generated from the workbook (two pages) | Nothing |
 | `cv-CCC.pdf` (download) | Your own `content/cv-CCC.pdf` if present, else generated from the workbook | Optional: upload your own PDF |
 | `publications-CCC.pdf` (download) | Generated from the publication data, always current | Nothing |
 
@@ -55,7 +56,11 @@ other old files you copy there stay untouched.
 
 ## PDF downloads
 
-The site offers two PDFs, rebuilt on every run:
+The site offers three PDFs, rebuilt on every run:
+
+- **cv-short-CCC.pdf**: a two-page CV generated from the workbook (current and
+  previous positions, education, selected honours, editorial roles, five
+  selected publications). The old address `cv_shorttrack.html` forwards to it.
 
 - **cv-CCC.pdf**: if `content/cv-CCC.pdf` exists, exactly that file is offered.
   Otherwise the CV is generated from the workbook (positions, education,

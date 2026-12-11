@@ -86,7 +86,8 @@
       <h3 class="row-label">Downloads</h3>
       <div class="row-body">
         <div class="actions">
-          {% if downloads.cv %}<a class="btn" href="{{ downloads.cv.file }}">CV (PDF{% if downloads.cv.pages %}, {{ downloads.cv.pages }} pages{% endif %})</a>{% endif %}
+          {% if downloads.cvshort %}<a class="btn" href="{{ downloads.cvshort.file }}">Short CV (PDF{% if downloads.cvshort.pages %}, {{ downloads.cvshort.pages }} pages{% endif %})</a>{% endif %}
+          {% if downloads.cv %}<a class="btn" href="{{ downloads.cv.file }}">{% if downloads.cvshort %}Full CV{% else %}CV{% endif %} (PDF{% if downloads.cv.pages %}, {{ downloads.cv.pages }} pages{% endif %})</a>{% endif %}
           {% if downloads.pubs %}<a class="btn" href="{{ downloads.pubs.file }}">Publications and talks (PDF{% if downloads.pubs.pages %}, {{ downloads.pubs.pages }} pages{% endif %})</a>{% endif %}
         </div>
       </div>
@@ -124,35 +125,6 @@
         </div>
       </div>
     </div>
-    {% if collab %}
-    <div class="row collab" id="collaborations">
-      <h3 class="row-label">Collaborations<small>OpenAlex, as of {{ collab.as_of }}</small></h3>
-      <div class="row-body">
-        <p class="collab-intro">Joint publications with co-authors at institutions in {{ collab.n_countries }} countries besides {{ collab.home_name }}. The lines start in Bamberg; the size of each circle shows the number of joint publications.</p>
-        <figure class="map-figure map-world" data-map>
-          {{ collab.world_svg|safe }}
-          <div class="map-tip" hidden></div>
-        </figure>
-        <div class="collab-detail">
-          {% if collab.europe_svg %}
-          <figure class="map-figure map-europe" data-map>
-            {{ collab.europe_svg|safe }}
-            <div class="map-tip" hidden></div>
-            <figcaption>Europe in detail</figcaption>
-          </figure>
-          {% endif %}
-          <div class="partner-wrap">
-            <h4 class="partner-head">Joint publications by country</h4>
-            <ol class="partner-list">
-              {% for p in collab.partners %}<li data-c="{{ p.code }}"{% if loop.index > 12 %} class="more"{% endif %}><span class="pn">{{ p.name }}</span><span class="pc">{{ p.n }}</span></li>{% endfor %}
-            </ol>
-            {% if collab.partners|length > 12 %}<button type="button" class="partner-toggle" aria-expanded="false">Show all {{ collab.partners|length }} countries</button>{% endif %}
-            <p class="partner-note">A publication counts for a country if at least one of its authors was at an institution there. Source: OpenAlex, updated every week.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    {% endif %}
   </div>
 </section>
 
@@ -162,6 +134,62 @@
     <div class="section-head">
       <h2 class="section-title" id="h-pubs">Publications</h2>
       <p class="section-intro">{{ n_total }} publications since 2004, {{ n_journal }} of them peer-reviewed journal articles, and {{ n_conf }} conference contributions.{% if downloads.pubs %} <a href="{{ downloads.pubs.file }}">Complete list as PDF</a>.{% endif %}</p>
+    </div>
+
+
+    {% if selected %}
+    <div class="row">
+      <h3 class="row-label">Selected</h3>
+      <div class="row-body">
+        <ol class="selected">
+          {% for x in selected %}{{ pub(x, "pub sel") }}{% endfor %}
+        </ol>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="row" id="explorer">
+      <h3 class="row-label sticky">All publications<small>Search and filter</small></h3>
+      <div class="row-body">
+        <div class="explorer-tools" hidden>
+          <div class="search">
+            <label class="vh" for="q">Search publications</label>
+            <input id="q" type="search" placeholder="Search titles, co-authors, journals, years" autocomplete="off" spellcheck="false">
+            <button class="clear" type="button" hidden>Clear</button>
+          </div>
+          <div class="chips" role="group" aria-label="Type">
+            {% for key, label, n in chips %}<button class="chip" type="button" data-cat="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}<span class="n">{{ n }}</span></button>{% endfor %}
+            <button class="chip" type="button" data-cat="all" aria-pressed="false">All<span class="n">{{ n_pubs }}</span></button>
+          </div>
+          <div class="chips" role="group" aria-label="Research theme">
+            <button class="chip" type="button" data-theme="" aria-pressed="true">All themes</button>
+            {% for t in themes %}<button class="chip" type="button" data-theme="{{ t.key }}" aria-pressed="false">{{ t.title }}</button>{% endfor %}
+          </div>
+          <p class="explorer-status" aria-live="polite"></p>
+        </div>
+        <div class="pub-list" data-initial="{{ initial }}">
+          {% for g in groups %}
+          <section class="year-group" aria-label="{{ g.label }}">
+            <h4 class="year-num">{{ g.label }}</h4>
+            <ol class="pubs">
+              {% for x in g['items'] %}{{ pub(x) }}{% endfor %}
+            </ol>
+          </section>
+          {% endfor %}
+        </div>
+        <p class="more" hidden><button class="btn" type="button" id="more-pubs">Show all</button></p>
+        <p class="source-note">The list follows the publication list maintained by {{ p.short_name }}. New papers registered with ORCID or indexed by OpenAlex appear automatically; DOIs, open-access links and citation counts come from OpenAlex and Crossref. Updated {{ updated }}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ SCIENTOMETRICS -->
+<section class="section" id="scientometrics" aria-labelledby="h-sci">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="h-sci">Scientometrics</h2>
+      <p class="section-intro">How the work is cited, which topics it connects, and with whom and where it is done. Everything here is recalculated every week from Google Scholar, OpenAlex and the publication list.</p>
     </div>
 
     {% if impact.any %}
@@ -217,50 +245,71 @@
     </div>
     {% endif %}
 
-    {% if selected %}
-    <div class="row">
-      <h3 class="row-label">Selected</h3>
+    {% if topicnet %}
+    <div class="row netrow" id="topics">
+      <h3 class="row-label">Topics<small>OpenAlex, as of {{ topicnet.as_of }}</small></h3>
       <div class="row-body">
-        <ol class="selected">
-          {% for x in selected %}{{ pub(x, "pub sel") }}{% endfor %}
-        </ol>
+        <p class="net-intro">The {{ topicnet.shown }} most frequent of {{ topicnet.n_topics }} research topics that OpenAlex assigns to {{ topicnet.n_works }} publications. Each circle is a topic, sized by its number of publications; a line joins two topics that occur in the same publications, and the thicker the line, the more often they do.</p>
+        <figure class="net-figure" data-net>
+          <div class="net-scroll">{{ topicnet.svg|safe }}</div>
+          <div class="net-tip" hidden></div>
+        </figure>
+        <details class="chart-data net-data">
+          <summary>Show as table</summary>
+          <table><thead><tr><th scope="col">Topic</th><th scope="col">Publications</th><th scope="col">Field</th><th scope="col">Most often together with</th></tr></thead>
+            <tbody>{% for r in topicnet.rows %}<tr><td>{{ r.name }}</td><td>{{ r.n }}</td><td>{{ r.field }}</td><td>{{ r.links }}</td></tr>{% endfor %}</tbody></table>
+        </details>
       </div>
     </div>
     {% endif %}
 
-    <div class="row" id="explorer">
-      <h3 class="row-label sticky">All publications<small>Search and filter</small></h3>
+    {% if peoplenet %}
+    <div class="row netrow" id="coauthors">
+      <h3 class="row-label">Co-authors<small>Publication list</small></h3>
       <div class="row-body">
-        <div class="explorer-tools" hidden>
-          <div class="search">
-            <label class="vh" for="q">Search publications</label>
-            <input id="q" type="search" placeholder="Search titles, co-authors, journals, years" autocomplete="off" spellcheck="false">
-            <button class="clear" type="button" hidden>Clear</button>
-          </div>
-          <div class="chips" role="group" aria-label="Type">
-            {% for key, label, n in chips %}<button class="chip" type="button" data-cat="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}<span class="n">{{ n }}</span></button>{% endfor %}
-            <button class="chip" type="button" data-cat="all" aria-pressed="false">All<span class="n">{{ n_pubs }}</span></button>
-          </div>
-          <div class="chips" role="group" aria-label="Research theme">
-            <button class="chip" type="button" data-theme="" aria-pressed="true">All themes</button>
-            {% for t in themes %}<button class="chip" type="button" data-theme="{{ t.key }}" aria-pressed="false">{{ t.title }}</button>{% endfor %}
-          </div>
-          <p class="explorer-status" aria-live="polite"></p>
-        </div>
-        <div class="pub-list" data-initial="{{ initial }}">
-          {% for g in groups %}
-          <section class="year-group" aria-label="{{ g.label }}">
-            <h4 class="year-num">{{ g.label }}</h4>
-            <ol class="pubs">
-              {% for x in g['items'] %}{{ pub(x) }}{% endfor %}
-            </ol>
-          </section>
-          {% endfor %}
-        </div>
-        <p class="more" hidden><button class="btn" type="button" id="more-pubs">Show all</button></p>
-        <p class="source-note">The list follows the publication list maintained by {{ p.short_name }}. New papers registered with ORCID or indexed by OpenAlex appear automatically; DOIs, open-access links and citation counts come from OpenAlex and Crossref. Updated {{ updated }}.</p>
+        <p class="net-intro">{{ "{:,}".format(peoplenet.n_coauthors) }} co-authors across {{ peoplenet.n_pubs }} publications. The circle shows the {{ peoplenet.shown }} most frequent: the closer to the centre and the larger, the more joint publications; a line between two co-authors means they published together with CCC.</p>
+        <figure class="net-figure" data-net>
+          <div class="net-scroll">{{ peoplenet.svg|safe }}</div>
+          <div class="net-tip" hidden></div>
+        </figure>
+        <h4 class="partner-head">Most frequent co-authors</h4>
+        <ol class="people-list" data-net-list>
+          {% for x in peoplenet.people %}<li data-id="{{ x.id }}"{% if loop.index > 18 %} class="more"{% endif %}><span class="pn">{{ x.name }}</span><span class="pc">{{ x.n }}</span><span class="py">{{ x.span }}</span></li>{% endfor %}
+        </ol>
+        {% if peoplenet.people|length > 18 %}<button type="button" class="partner-toggle people-toggle" aria-expanded="false">Show {{ peoplenet.people|length - 18 }} more</button>{% endif %}
       </div>
     </div>
+    {% endif %}
+
+    {% if collab %}
+    <div class="row collab" id="countries">
+      <h3 class="row-label">Countries<small>OpenAlex, as of {{ collab.as_of }}</small></h3>
+      <div class="row-body">
+        <p class="collab-intro">Joint publications with co-authors at institutions in {{ collab.n_countries }} countries besides {{ collab.home_name }}. The lines start in Bamberg; the size of each circle shows the number of joint publications.</p>
+        <figure class="map-figure map-world" data-map>
+          {{ collab.world_svg|safe }}
+          <div class="map-tip" hidden></div>
+        </figure>
+        <div class="collab-detail">
+          {% if collab.europe_svg %}
+          <figure class="map-figure map-europe" data-map>
+            {{ collab.europe_svg|safe }}
+            <div class="map-tip" hidden></div>
+            <figcaption>Europe in detail</figcaption>
+          </figure>
+          {% endif %}
+          <div class="partner-wrap">
+            <h4 class="partner-head">Joint publications by country</h4>
+            <ol class="partner-list">
+              {% for p in collab.partners %}<li data-c="{{ p.code }}"{% if loop.index > 12 %} class="more"{% endif %}><span class="pn">{{ p.name }}</span><span class="pc">{{ p.n }}</span></li>{% endfor %}
+            </ol>
+            {% if collab.partners|length > 12 %}<button type="button" class="partner-toggle" aria-expanded="false">Show all {{ collab.partners|length }} countries</button>{% endif %}
+            <p class="partner-note">A publication counts for a country if at least one of its authors was at an institution there. Source: OpenAlex, updated every week.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>
 

@@ -277,7 +277,7 @@
       li.addEventListener("pointerenter", function () { focus(li.getAttribute("data-c")); });
       li.addEventListener("pointerleave", function () { focus(null); });
     });
-    var btn = document.querySelector(".partner-toggle");
+    var btn = document.querySelector(".partner-wrap .partner-toggle");
     if (btn) btn.addEventListener("click", function () {
       var open = list.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -285,4 +285,62 @@
     });
     if (btn) btn.setAttribute("data-label", btn.textContent);
   }
+})();
+
+/* ------------------------------------------------------------ network figures */
+(function () {
+  var figs = document.querySelectorAll("[data-net]");
+  if (!figs.length) return;
+  function focus(svg, id, list) {
+    var nb = {};
+    if (id) {
+      var node = svg.querySelector('.nd[data-id="' + id + '"]');
+      ((node && node.getAttribute("data-nb")) || "").split(" ").forEach(function (x) { if (x) nb[x] = 1; });
+    }
+    svg.classList.toggle("has-focus", !!id);
+    svg.querySelectorAll(".nd").forEach(function (n) {
+      var me = n.getAttribute("data-id");
+      n.classList.toggle("on", !!id && me === id);
+      n.classList.toggle("nb", !!id && !!nb[me]);
+    });
+    svg.querySelectorAll(".ed, .sp").forEach(function (e) {
+      var a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
+      e.classList.toggle("on", !!id && (a === id || b === id));
+    });
+    if (list) list.querySelectorAll("li").forEach(function (li) { li.classList.toggle("on", !!id && li.getAttribute("data-id") === id); });
+  }
+  figs.forEach(function (fig) {
+    var svg = fig.querySelector("svg.net"), tip = fig.querySelector(".net-tip");
+    if (!svg || !tip) return;
+    var row = fig.closest(".row"), list = row && row.querySelector("[data-net-list]");
+    svg.querySelectorAll(".nd").forEach(function (n) {
+      var hit = n.querySelector(".hit");
+      if (hit) hit.setAttribute("aria-label", n.getAttribute("data-tip"));
+      n.addEventListener("pointerenter", function () {
+        var fr = fig.getBoundingClientRect(), dot = (n.querySelector(".dot") || n).getBoundingClientRect();
+        tip.textContent = n.getAttribute("data-tip");
+        tip.hidden = false;
+        var half = tip.offsetWidth / 2, cx = dot.left + dot.width / 2 - fr.left;
+        tip.style.left = Math.max(half, Math.min(fr.width - half, cx)) + "px";
+        tip.style.top = (dot.top - fr.top) + "px";
+        focus(svg, n.getAttribute("data-id"), list);
+      });
+      n.addEventListener("pointerleave", function () { tip.hidden = true; focus(svg, null, list); });
+    });
+    if (list) {
+      list.querySelectorAll("li").forEach(function (li) {
+        li.addEventListener("pointerenter", function () { focus(svg, li.getAttribute("data-id"), list); });
+        li.addEventListener("pointerleave", function () { focus(svg, null, list); });
+      });
+      var btn = row.querySelector(".people-toggle");
+      if (btn) {
+        var label = btn.textContent;
+        btn.addEventListener("click", function () {
+          var open = list.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.textContent = open ? "Show fewer" : label;
+        });
+      }
+    }
+  });
 })();

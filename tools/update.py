@@ -425,7 +425,7 @@ def orcid_details(http: Http, put_codes: list[int]):
 # ----------------------------------------------------------------------------
 OA_SELECT = ("id,doi,title,display_name,publication_year,publication_date,type,"
              "primary_location,best_oa_location,open_access,cited_by_count,authorships,biblio,is_retracted,"
-             "fwci,citation_normalized_percentile")
+             "fwci,citation_normalized_percentile,topics")
 
 
 def _oa_work(w):
@@ -440,6 +440,13 @@ def _oa_work(w):
             authors.append(n)
         countries.update(c for c in (a.get("countries") or []) if c)
     pct = w.get("citation_normalized_percentile") or {}
+    topics = []
+    for t in (w.get("topics") or [])[:3]:
+        if t.get("display_name"):
+            topics.append({"id": (t.get("id") or "").rsplit("/", 1)[-1], "name": t["display_name"],
+                           "field": _v(t, "field", "display_name") or "",
+                           "domain": _v(t, "domain", "display_name") or "",
+                           "score": round(float(t.get("score") or 0), 3)})
     b = w.get("biblio") or {}
     pages = "-".join(x for x in (b.get("first_page"), b.get("last_page")) if x)
     return {
@@ -455,7 +462,8 @@ def _oa_work(w):
         "is_oa": bool(oa.get("is_oa")),
         "authors": authors, "retracted": bool(w.get("is_retracted")),
         "countries": sorted(countries), "fwci": w.get("fwci"),
-        "top1": bool(pct.get("is_in_top_1_percent")), "top10": bool(pct.get("is_in_top_10_percent"))}
+        "top1": bool(pct.get("is_in_top_1_percent")), "top10": bool(pct.get("is_in_top_10_percent")),
+        "topics": topics}
 
 
 def update_openalex(http: Http):

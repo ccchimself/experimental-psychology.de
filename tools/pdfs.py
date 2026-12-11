@@ -2,6 +2,8 @@
 
 Called by build.py after the site folder (_site) has been assembled.
 
+  cv-short-CCC.pdf      a two-page CV generated from the workbook
+                        (or content/cv-short-CCC.pdf, if present)
   cv-CCC.pdf            1. content/cv-CCC.pdf, if present, is used as it is;
                         2. else content/cv-CCC.docx, if present, is converted;
                         3. else the CV is generated from the workbook data.
@@ -111,6 +113,14 @@ def make_pdfs(env, ctx: dict, out_dir: Path, content_dir: Path) -> dict:
         jobs.append(("cv", cv_name, env.get_template("print/cv.html").render(
             **ctx, doc_title="Claus-Christian Carbon, Curriculum vitae", doc_kind="Curriculum vitae",
             footer_label="Claus-Christian Carbon, Curriculum vitae"), None))
+
+    short_name = "cv-short-CCC.pdf"
+    if (content_dir / short_name).exists():
+        jobs.append(("cvshort", short_name, None, content_dir / short_name))
+    else:
+        jobs.append(("cvshort", short_name, env.get_template("print/cv-short.html").render(
+            **ctx, doc_title="Claus-Christian Carbon, Short CV", doc_kind="Short CV",
+            footer_label="Claus-Christian Carbon, Short CV"), None))
 
     if (content_dir / pub_name).exists():
         jobs.append(("pubs", pub_name, None, content_dir / pub_name))

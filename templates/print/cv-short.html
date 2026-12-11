@@ -1,0 +1,34 @@
+{% extends "print/base.html" %}
+{% block body %}
+<p class="lead">{{ p.bio_short or (p.bio.split("\n\n")[0] if p.bio else "") }}</p>
+
+{% if figures %}
+<div class="figures">
+  {% for v, lab in figures %}<div><b>{{ v }}</b><span>{{ lab }}</span></div>{% endfor %}
+</div>
+{% endif %}
+
+<h2>Current positions</h2>
+<ul class="rows">{% for x in pos_current %}<li><span class="when">{{ x.period }}</span><span>{{ x.role }}<span class="org">, {{ x.organisation|orgs }}</span></span></li>{% endfor %}</ul>
+
+{% if pos_past %}<h2>Previous positions</h2>
+<ul class="rows">{% for x in pos_past %}<li><span class="when">{{ x.period }}</span><span>{{ x.role }}<span class="org">, {{ x.organisation|orgs }}</span></span></li>{% endfor %}</ul>{% endif %}
+
+{% if pos_edu %}<h2>Education</h2>
+<ul class="rows">{% for x in pos_edu %}<li><span class="when">{{ x.period }}</span><span>{{ x.role }}<span class="org">, {{ x.organisation|orgs }}</span></span></li>{% endfor %}</ul>{% endif %}
+
+{% if honours or rank %}<h2>Selected honours</h2>
+<ul class="rows">
+  {% if rank %}<li><span class="when">{{ rank.first }}–{{ rank.last }}</span><span>{{ rank.title }}, {{ rank.body|orgs }}<span class="sub">. {{ rank.field }}: rank {{ rank.latest }} in {{ rank.last }}</span></span></li>{% endif %}
+  {% for h in honours[:4] %}<li><span class="when">{{ h.year }}</span><span>{{ h.title }}, {{ h.body|orgs }}</span></li>{% endfor %}
+</ul>{% endif %}
+
+{% set ed_now = editorial|selectattr("until", "equalto", "")|list %}
+{% if ed_now %}<h2>Editorial roles</h2>
+<ul class="rows">{% for e in ed_now[:6] %}<li><span class="when">{% if e.since %}since {{ e.since }}{% endif %}</span><span>{{ e.role }}, {% if e.link %}<a href="{{ e.link }}"><i>{{ e.journal }}</i></a>{% else %}<i>{{ e.journal }}</i>{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+
+{% if selected %}<h2>Selected publications</h2>
+<ol class="pubs">{% for x in selected[:5] %}<li><span class="num">{{ loop.index }}</span><span>{{ x.authors_html|safe }} ({{ x.year_label }}). {{ x.title }}. {{ x.venue_html|safe }}.{% if x.doi %} <span class="doi"><a href="https://doi.org/{{ x.doi }}">doi.org/{{ x.doi }}</a></span>{% endif %}</span></li>{% endfor %}</ol>{% endif %}
+
+<p class="endnote">Full CV: {{ cfg.site_url|replace("https://", "") }}/cv-CCC.pdf. Complete list of publications and talks: {{ cfg.site_url|replace("https://", "") }}/{{ pubs_file }}.</p>
+{% endblock %}
