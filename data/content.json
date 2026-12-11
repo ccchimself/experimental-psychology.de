@@ -97,6 +97,366 @@
    "label": "Department news",
    "url": "https://www.uni-bamberg.de/allgpsych/news/",
    "group": "Media"
+  },
+  {
+   "label": "University of Bamberg",
+   "url": "https://www.uni-bamberg.de/en/",
+   "group": "Organisations"
+  },
+  {
+   "label": "University Library Bamberg",
+   "url": "https://www.uni-bamberg.de/en/ub/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Centre for Innovative Applications of Informatics (ZIAI)",
+   "url": "https://www.uni-bamberg.de/zentren/ziai/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Bamberg Mathematical Consciousness Science Initiative (BAMΞ)",
+   "url": "https://www.uni-bamberg.de/en/bamxi/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Research focus Digital Humanities, Social and Human Sciences",
+   "url": "https://www.uni-bamberg.de/forschung/profil/digitale-geistes-sozial-humanwissenschaften/",
+   "group": "Organisations"
+  },
+  {
+   "label": "University of Vienna",
+   "url": "https://www.univie.ac.at/en/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Freie Universität Berlin",
+   "url": "https://www.fu-berlin.de/en/",
+   "group": "Organisations"
+  },
+  {
+   "label": "University of Trier",
+   "url": "https://www.uni-trier.de/en/",
+   "group": "Organisations"
+  },
+  {
+   "label": "University of Glasgow",
+   "url": "https://www.gla.ac.uk/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Delft University of Technology",
+   "url": "https://www.tudelft.nl/en/",
+   "group": "Organisations"
+  },
+  {
+   "label": "University of Warsaw",
+   "url": "https://en.uw.edu.pl/",
+   "group": "Organisations"
+  },
+  {
+   "label": "University of Pavia",
+   "url": "https://portale.unipv.it/en",
+   "group": "Organisations"
+  },
+  {
+   "label": "UniNettuno",
+   "url": "https://www.uninettunouniversity.net/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Kutaisi International University",
+   "url": "https://kiu.edu.ge/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Alma Mater Europaea",
+   "url": "https://www.almamater.eu/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Centre for the Study of Perception and Art (CArPe)",
+   "url": "https://www.dpg.unipd.it/en/carpe",
+   "group": "Organisations"
+  },
+  {
+   "label": "Humanities Laboratory, University of Bergen",
+   "url": "https://www.uib.no/en/rg/humlab",
+   "group": "Organisations"
+  },
+  {
+   "label": "Free University of Bozen",
+   "url": "https://www.unibz.it/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Virtual University of Bavaria (vhb)",
+   "url": "https://www.vhb.org/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Universität Bayern e.V.",
+   "url": "https://www.unibayern.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Netherlands Institute for Neuroscience",
+   "url": "https://nin.nl/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Schloss Dagstuhl",
+   "url": "https://www.dagstuhl.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Visual Science of Art Conference (VSAC)",
+   "url": "https://vsac.eu/",
+   "group": "Organisations"
+  },
+  {
+   "label": "European Conference on Visual Perception (ECVP)",
+   "url": "https://ecvp.eu/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Psychonomic Society",
+   "url": "https://www.psychonomic.org/",
+   "group": "Organisations"
+  },
+  {
+   "label": "International Association of Empirical Aesthetics (IAEA)",
+   "url": "https://www.science-of-aesthetics.org/",
+   "group": "Organisations"
+  },
+  {
+   "label": "German Psychological Society (DGPs)",
+   "url": "https://www.dgps.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Austrian Psychological Society (ÖGP)",
+   "url": "https://www.oegps.at/",
+   "group": "Organisations"
+  },
+  {
+   "label": "European Society for the Cognitive Sciences of Music (ESCOM)",
+   "url": "https://www.escom.org/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Applied Vision Association (AVA)",
+   "url": "https://www.theava.net/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Federation of German Scientists (VDW)",
+   "url": "https://vdw-ev.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "European Beer Consumers Union (EBCU)",
+   "url": "https://www.ebcu.org/",
+   "group": "Organisations"
+  },
+  {
+   "label": "FreaksToTable",
+   "url": "https://www.freakstotable.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "transform_EMN",
+   "url": "https://www.transform-emn.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Studierendenwerk Würzburg",
+   "url": "https://www.swerk-wue.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Sozialstiftung Bamberg",
+   "url": "https://www.sozialstiftung-bamberg.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "City of Bamberg",
+   "url": "https://www.stadt.bamberg.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "PsyAIHance GmbH",
+   "url": "https://psyaihance.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "BMW AG Munich",
+   "url": "https://www.bmwgroup.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "BMW Group",
+   "url": "https://www.bmwgroup.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Brose Fahrzeugteile",
+   "url": "https://www.brose.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Heinz-Glas",
+   "url": "https://www.heinz-glas.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "ista International GmbH",
+   "url": "https://www.ista.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Salts Healthcare",
+   "url": "https://www.salts.co.uk/",
+   "group": "Organisations"
+  },
+  {
+   "label": "BAUR Versand",
+   "url": "https://www.baur.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Orange labs",
+   "url": "https://www.orange.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "France Télécom",
+   "url": "https://www.orange.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Deutsche Bahn",
+   "url": "https://www.deutschebahn.com/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Postbank",
+   "url": "https://www.postbank.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Die Deutsche Wirtschaft",
+   "url": "https://die-deutsche-wirtschaft.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "German Research Foundation (DFG)",
+   "url": "https://www.dfg.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Austrian Science Fund (FWF)",
+   "url": "https://www.fwf.ac.at/",
+   "group": "Organisations"
+  },
+  {
+   "label": "National Science Foundation (NSF)",
+   "url": "https://www.nsf.gov/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Federal Ministry of Education and Research (BMBF)",
+   "url": "https://www.bmbf.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Federal Ministry of Defence",
+   "url": "https://www.bmvg.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Federal Ministry of Transport, Building and Urban Development",
+   "url": "https://bmv.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "German Federal Police",
+   "url": "https://www.bundespolizei.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "European Research Executive Agency (REA)",
+   "url": "https://rea.ec.europa.eu/",
+   "group": "Organisations"
+  },
+  {
+   "label": "EU Active and Assisted Living Programme (AAL)",
+   "url": "https://www.aal-europe.eu/",
+   "group": "Organisations"
+  },
+  {
+   "label": "European Social Fund (ESF)",
+   "url": "https://www.esf.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Bavarian Research Alliance (BayFOR)",
+   "url": "https://www.bayfor.org/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Bavarian Research Foundation",
+   "url": "https://www.forschungsstiftung.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Bavarian Ministry of Economic Affairs, Regional Development and Energy",
+   "url": "https://www.stmwi.bayern.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Free State of Bavaria",
+   "url": "https://www.bayern.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "BAYHOST",
+   "url": "https://www.bayhost.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Oberfrankenstiftung",
+   "url": "https://www.oberfrankenstiftung.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "GeBO – Gesundheitseinrichtungen des Bezirks Oberfranken",
+   "url": "https://www.gebo-med.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "City of Vienna, Cultural Affairs (MA 7)",
+   "url": "https://www.wien.gv.at/kultur/abteilung/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Austrian Federal Ministry of Science and Research",
+   "url": "https://www.bmfwf.gv.at/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Stanford University & Elsevier",
+   "url": "https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw",
+   "group": "Organisations"
+  },
+  {
+   "label": "Royal Netherlands Academy of Arts and Sciences",
+   "url": "https://www.knaw.nl/en",
+   "group": "Organisations"
+  },
+  {
+   "label": "Design Science Society",
+   "url": "https://www.designsociety.org/",
+   "group": "Organisations"
   }
  ],
  "facts": [
@@ -1895,98 +2255,98 @@
    "role": "Editor, Short & Sweet",
    "since": "2013",
    "until": "",
-   "link": ""
+   "link": "https://journals.sagepub.com/home/pec"
   },
   {
    "journal": "i-Perception",
    "role": "Editor, Short & Sweet",
    "since": "2013",
    "until": "",
-   "link": ""
+   "link": "https://journals.sagepub.com/home/ipe"
   },
   {
    "journal": "Frontiers in Neuroscience",
    "role": "Associate Editor; Research Area Editor since 2021",
    "since": "2017",
    "until": "",
-   "link": ""
+   "link": "https://www.frontiersin.org/journals/neuroscience"
   },
   {
    "journal": "Frontiers in Psychology",
    "role": "Associate Editor",
    "since": "2017",
    "until": "",
-   "link": ""
+   "link": "https://www.frontiersin.org/journals/psychology"
   },
   {
    "journal": "Journal of Perceptual Imaging",
    "role": "Associate Editor",
    "since": "2020",
    "until": "",
-   "link": ""
+   "link": "https://library.imaging.org/jpi"
   },
   {
    "journal": "Advances in Cognitive Psychology",
    "role": "Associate Editor",
    "since": "2010",
    "until": "",
-   "link": ""
+   "link": "https://ac-psych.org/"
   },
   {
    "journal": "Musicae Scientiae",
    "role": "Editorial Board",
    "since": "2015",
    "until": "",
-   "link": ""
+   "link": "https://journals.sagepub.com/home/msx"
   },
   {
    "journal": "Open Psychology",
    "role": "Editorial Board",
    "since": "2017",
    "until": "",
-   "link": ""
+   "link": "https://www.degruyterbrill.com/journal/key/psych/html"
   },
   {
    "journal": "Journal of Basic & Applied Sciences",
    "role": "Editorial Board",
    "since": "2022",
    "until": "",
-   "link": ""
+   "link": "https://setpublisher.com/index.php/jbas"
   },
   {
    "journal": "Yearbook of Music Psychology",
    "role": "Editorial Board",
    "since": "2024",
    "until": "",
-   "link": ""
+   "link": "https://jbdgm.psychopen.eu/"
   },
   {
    "journal": "Vision",
    "role": "Editorial Board",
    "since": "2026",
    "until": "",
-   "link": ""
+   "link": "https://www.mdpi.com/journal/vision"
   },
   {
    "journal": "Frontiers in ICT, Computer Science, Digital Humanities",
    "role": "Review Editor",
    "since": "2019",
    "until": "",
-   "link": ""
+   "link": "https://www.frontiersin.org/journals/computer-science"
   },
   {
    "journal": "Cognitive Systems Research",
    "role": "Board of reviewers",
    "since": "",
    "until": "",
-   "link": ""
+   "link": "https://www.sciencedirect.com/journal/cognitive-systems-research"
   },
   {
    "journal": "Leadership, Education, Personality",
    "role": "Editorial Board",
    "since": "2020",
    "until": "2025",
-   "link": ""
+   "link": "https://link.springer.com/journal/42681"
   }
  ],
  "boards": [
