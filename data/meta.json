@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-11T12:13:59+00:00",
+ "checked_at": "2026-12-11T12:20:29+00:00",
  "status": {
   "content": {
    "ok": true,
-   "at": "2026-12-11T12:13:59+00:00",
+   "at": "2026-12-11T12:20:29+00:00",
    "tabs": {
     "profile": 1,
     "links": 16,
@@ -25,19 +25,19 @@
   },
   "publist": {
    "ok": true,
-   "source": "unchanged",
+   "source": "imported",
    "count": 1364
   },
   "orcid": {
    "ok": true,
    "works": 527,
-   "at": "2026-12-11T12:13:59+00:00"
+   "at": "2026-12-11T12:20:29+00:00"
   },
   "openalex": {
    "ok": true,
    "works": 392,
    "keyed": true,
-   "at": "2026-12-11T12:13:59+00:00"
+   "at": "2026-12-11T12:20:29+00:00"
   },
   "crossref": {
    "ok": true,
@@ -45,9 +45,9 @@
   },
   "publications": {
    "total": 1365,
-   "matched": 458,
+   "matched": 459,
    "added": 1,
-   "with_doi": 303
+   "with_doi": 304
   },
   "news": {
    "ok": true,
@@ -59,7 +59,7 @@
    "episodes": 101
   }
  },
- "seconds": 10.5,
+ "seconds": 11.0,
  "last_new_publications": [
   {
    "title": "Is average dominance phase duration a reliable measure of multistable stimuli dynamics?",

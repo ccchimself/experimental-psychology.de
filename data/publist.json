@@ -1,7 +1,7 @@
 {
- "sha1": "5c4f69741521da1117f1324e1795cff49278a24c",
+ "sha1": "b8b1c40bb1cd624faaea2a87662d931e8028cc46",
  "parser": 4,
- "imported": "2026-12-10T00:05:40+00:00",
+ "imported": "2026-12-11T12:20:29+00:00",
  "records": [
   {
    "id": "J278",
@@ -2671,9 +2671,9 @@
    "venue": "Proceedings of the Royal Society of London: Biological Sciences, 280(1769), 1-8",
    "authors": "Ditye, T., Javadi, A. H., Carbon, C. C., & Walsh, V.",
    "year": 2013,
-   "title": "Sleep links sensory adaptation to memory",
+   "title": "Sleep facilitates long-term face adaptation",
    "if": "5.863",
-   "text": "Ditye, T., Javadi, A. H., Carbon, C. C., & Walsh, V. (2013). Sleep links sensory adaptation to memory. Proceedings of the Royal Society of London: Biological Sciences, 280(1769), 1-8."
+   "text": "Ditye, T., Javadi, A. H., Carbon, C. C., & Walsh, V. (2013). Sleep facilitates long-term face adaptation. Proceedings of the Royal Society of London: Biological Sciences, 280(1769), 1-8."
   },
   {
    "id": "J81",
