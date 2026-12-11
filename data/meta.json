@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-10T23:54:34+00:00",
+ "checked_at": "2026-12-11T00:22:00+00:00",
  "status": {
   "content": {
    "ok": true,
-   "at": "2026-12-10T23:54:34+00:00",
+   "at": "2026-12-11T00:22:00+00:00",
    "tabs": {
     "profile": 1,
     "links": 16,
@@ -31,17 +31,17 @@
   "orcid": {
    "ok": true,
    "works": 527,
-   "at": "2026-12-10T23:54:34+00:00"
+   "at": "2026-12-11T00:22:00+00:00"
   },
   "openalex": {
    "ok": true,
    "works": 394,
    "keyed": true,
-   "at": "2026-12-10T23:54:34+00:00"
+   "at": "2026-12-11T00:22:00+00:00"
   },
   "crossref": {
    "ok": true,
-   "lookups": 49
+   "lookups": 0
   },
   "publications": {
    "total": 1368,
@@ -59,7 +59,7 @@
    "episodes": 101
   }
  },
- "seconds": 96.1,
+ "seconds": 14.3,
  "last_new_publications": [
   {
    "title": "How Inquiry-Based Service-Learning May Support Sustainability-Related Meaning-Making",
