@@ -25,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # the newest state of the branch, also when this run had to wait for another one
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v6
         with:
@@ -55,7 +58,8 @@ jobs:
             echo "Nothing changed."
           else
             git commit -m "Update homepage data"
-            git push || (git pull --rebase --autostash && git push)
+            # if the repository moved on meanwhile, add this run's data on top (its files win)
+            git push || (git pull --rebase -X theirs --autostash && git push)
           fi
 
       # ---- publish on GitHub Pages (when DEPLOY_TARGET is empty or "pages") ----
