@@ -196,7 +196,7 @@ button { font: inherit; color: inherit; }
 .hero-lede { margin-top: clamp(1.5rem, 4vh, 2.75rem); display: grid; gap: 1.1rem; max-width: 36rem; }
 .hero-intro { font-size: var(--s2); line-height: 1.3; font-weight: 350; }
 .hero-role { font-family: var(--display); font-size: var(--s0); color: var(--mute); line-height: 1.45; }
-.hero-tagline { display: block; color: var(--ink); }
+.hero-tagline { display: block; margin-top: .7rem; font-size: var(--s2); line-height: 1.2; font-weight: 400; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
 
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; align-content: space-between; row-gap: 2rem; }
