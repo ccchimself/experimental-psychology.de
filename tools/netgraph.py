@@ -426,3 +426,113 @@ def coauthor_graph(records, self_surname="carbon", top_k=36, list_k=60, W=860, H
         people.append({"id": f"p{i}" if i < n else "", "name": _display(variants[k]), "n": count[k], "span": span})
     return {"svg": "".join(out), "people": people, "n_coauthors": len(count), "n_pubs": len(pubs),
             "shown": n}
+
+
+# ---------------------------------------------------------------- journals (pie chart)
+def _oklch_hex(L, C, h):
+    """OKLCH -> sRGB hex (chroma reduced until the colour fits the gamut)."""
+    for _ in range(40):
+        a, b = C * math.cos(math.radians(h)), C * math.sin(math.radians(h))
+        l_ = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+        m_ = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+        s_ = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+        rgb = (4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
+               -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
+               -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_)
+        if all(-1e-4 <= c <= 1.0001 for c in rgb):
+            break
+        C *= 0.93
+    out = []
+    for c in rgb:
+        c = min(max(c, 0.0), 1.0)
+        c = 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+        out.append(round(c * 255))
+    return "#{:02x}{:02x}{:02x}".format(*out)
+
+
+def _journal_key(j):
+    j = j.lower().replace("&", " and ")
+    j = re.sub(r"[^\w\s-]", " ", j)
+    j = re.sub(r"\s+", " ", j).strip()
+    return re.sub(r"^the ", "", j)
+
+
+def journal_pie(records, types=("journal",), n_labels=10, W=860, H=430):
+    """Pie chart of all journals (one slice per journal), blue tones by number of
+    articles: the darker, the more articles."""
+    count, spell = Counter(), defaultdict(Counter)
+    for r in records:
+        if r.get("type") not in types:
+            continue
+        j = (r.get("journal") or "").strip().rstrip(".")
+        if not j:
+            continue
+        k = _journal_key(j)
+        count[k] += 1
+        spell[k][j] += 1
+    if len(count) < 3:
+        return None
+
+    def name(k):
+        # most frequent spelling; on a tie prefer one that keeps a lower-case start (i-Perception)
+        return max(spell[k], key=lambda s: (spell[k][s], s[:1].islower()))
+    items = sorted(count.items(), key=lambda kv: (-kv[1], name(kv[0]).lower()))
+    total = sum(count.values())
+    cmax = items[0][1]
+    cx, cy, r = 215, H / 2, 185
+    lx = cx + r + 46
+    slices, a0 = [], 0.0
+    for i, (k, c) in enumerate(items):
+        t = math.log(c) / math.log(cmax) if cmax > 1 else 1.0
+        light = _oklch_hex(0.86 - 0.52 * t, 0.045 + 0.145 * t, 264)
+        dark = _oklch_hex(0.47 + 0.36 * t, 0.075 + 0.07 * t, 270)
+        a1 = a0 + 2 * math.pi * c / total
+        x0, y0 = cx + r * math.sin(a0), cy - r * math.cos(a0)
+        x1, y1 = cx + r * math.sin(a1), cy - r * math.cos(a1)
+        large = 1 if a1 - a0 > math.pi else 0
+        d = f"M{cx},{cy}L{x0:.2f},{y0:.2f}A{r},{r} 0 {large} 1 {x1:.2f},{y1:.2f}Z"
+        share = 100 * c / total
+        slices.append({"id": f"j{i}", "name": name(k), "n": c, "share": share, "d": d, "light": light,
+                       "dark": dark, "mid": (a0 + a1) / 2,
+                       "tip": f"{name(k)}: {c} article{'s' if c != 1 else ''} ({share:.1f}%)"})
+        a0 = a1
+    # labels for the largest journals, in a column to the right, pushed apart vertically
+    cut = slices[min(n_labels, len(slices)) - 1]["n"]          # journals tied with the 10th get a label too
+    lab = [s for s in slices if s["n"] >= cut][:n_labels + 4]
+    lab = [s for s in lab if math.sin(s["mid"]) > 0.15] or lab
+    for s in lab:
+        s["ax"], s["ay"] = cx + (r + 6) * math.sin(s["mid"]), cy - (r + 6) * math.cos(s["mid"])
+        s["ly"] = s["ay"]
+    lab.sort(key=lambda s: s["ly"])
+    gap = 23
+    for _ in range(60):
+        moved = False
+        for a, b in zip(lab, lab[1:]):
+            if b["ly"] - a["ly"] < gap:
+                push = (gap - (b["ly"] - a["ly"])) / 2
+                a["ly"] -= push
+                b["ly"] += push
+                moved = True
+        for s in lab:
+            s["ly"] = min(max(s["ly"], 16), H - 10)
+        if not moved:
+            break
+    out = [f'<svg class="pie" viewBox="0 0 {W} {H}" role="img" aria-labelledby="pie-j-t">'
+           f'<title id="pie-j-t">Pie chart of the {len(items)} journals with {total} articles; '
+           f'largest: {", ".join(f"{s["name"]} ({s["n"]})" for s in slices[:3])}</title><g class="slices">']
+    for s in slices:
+        out.append(f'<path class="sl" data-id="{s["id"]}" data-tip="{esc(s["tip"])}" '
+                   f'style="--c:{s["light"]};--cd:{s["dark"]}" d="{s["d"]}"/>')
+    out.append(f'</g><circle class="rim" cx="{cx}" cy="{cy}" r="{r}"/><g class="plabels">')
+    for s in lab:
+        knee_x = cx + r + 26
+        out.append(f'<g class="pl" data-id="{s["id"]}"><polyline points="{s["ax"]:.1f},{s["ay"]:.1f} '
+                   f'{knee_x:.1f},{s["ly"]:.1f} {lx - 6:.1f},{s["ly"]:.1f}"/>'
+                   f'<text x="{lx}" y="{s["ly"] + 4:.1f}"><tspan class="pn">{esc(s["name"])}</tspan>'
+                   f'<tspan class="pc" dx="8">{s["n"]}</tspan></text></g>')
+    out.append("</g></svg>")
+    rows = [{"id": s["id"], "name": s["name"], "n": s["n"], "share": s["share"], "light": s["light"],
+             "dark": s["dark"]} for s in slices]
+    return {"svg": "".join(out), "rows": rows, "n_journals": len(items), "n_articles": total,
+            "top3_share": round(sum(s["share"] for s in slices[:3])),
+            "single": sum(1 for s in slices if s["n"] == 1)}

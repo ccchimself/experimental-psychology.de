@@ -344,3 +344,46 @@
     }
   });
 })();
+
+/* ------------------------------------------------------------ journals pie chart */
+(function () {
+  document.querySelectorAll("[data-pie]").forEach(function (fig) {
+    var svg = fig.querySelector("svg.pie"), tip = fig.querySelector(".net-tip");
+    if (!svg || !tip) return;
+    var row = fig.closest(".row"), list = row && row.querySelector("[data-pie-list]");
+    function focus(id) {
+      svg.classList.toggle("has-focus", !!id);
+      svg.querySelectorAll(".sl, .pl").forEach(function (el) { el.classList.toggle("on", !!id && el.getAttribute("data-id") === id); });
+      if (list) list.querySelectorAll("li").forEach(function (li) { li.classList.toggle("on", !!id && li.getAttribute("data-id") === id); });
+    }
+    function place(ev) {
+      var fr = fig.getBoundingClientRect();
+      var half = tip.offsetWidth / 2, x = ev.clientX - fr.left;
+      tip.style.left = Math.max(half, Math.min(fr.width - half, x)) + "px";
+      tip.style.top = (ev.clientY - fr.top - 6) + "px";
+    }
+    svg.querySelectorAll(".sl").forEach(function (sl) {
+      sl.setAttribute("aria-label", sl.getAttribute("data-tip"));
+      sl.addEventListener("pointerenter", function (ev) {
+        tip.textContent = sl.getAttribute("data-tip"); tip.hidden = false; place(ev); focus(sl.getAttribute("data-id"));
+      });
+      sl.addEventListener("pointermove", place);
+      sl.addEventListener("pointerleave", function () { tip.hidden = true; focus(null); });
+    });
+    if (list) {
+      list.querySelectorAll("li").forEach(function (li) {
+        li.addEventListener("pointerenter", function () { focus(li.getAttribute("data-id")); });
+        li.addEventListener("pointerleave", function () { focus(null); });
+      });
+      var btn = row.querySelector(".journal-toggle");
+      if (btn) {
+        var label = btn.textContent;
+        btn.addEventListener("click", function () {
+          var open = list.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.textContent = open ? "Show fewer" : label;
+        });
+      }
+    }
+  });
+})();

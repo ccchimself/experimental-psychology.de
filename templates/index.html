@@ -245,6 +245,24 @@
     </div>
     {% endif %}
 
+    {% if journalpie %}
+    <div class="row" id="journals">
+      <h3 class="row-label">Journals<small>Publication list</small></h3>
+      <div class="row-body">
+        <p class="net-intro">{{ journalpie.n_articles }} peer-reviewed journal articles in {{ journalpie.n_journals }} journals. Each slice is one journal: the larger and the darker the blue, the more articles. {{ journalpie.single }} journals hold one article each.</p>
+        <figure class="pie-figure" data-pie>
+          <div class="net-scroll">{{ journalpie.svg|safe }}</div>
+          <div class="net-tip" hidden></div>
+        </figure>
+        <h4 class="partner-head">All journals</h4>
+        <ol class="journal-list" data-pie-list>
+          {% for j in journalpie.rows %}<li data-id="{{ j.id }}"{% if loop.index > 15 %} class="more"{% endif %}><span class="sw" style="--c:{{ j.light }};--cd:{{ j.dark }}"></span><span class="pn">{{ j.name }}</span><span class="pc">{{ j.n }}</span></li>{% endfor %}
+        </ol>
+        {% if journalpie.rows|length > 15 %}<button type="button" class="partner-toggle journal-toggle" aria-expanded="false">Show all {{ journalpie.n_journals }} journals</button>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+
     {% if topicnet %}
     <div class="row netrow" id="topics">
       <h3 class="row-label">Topics<small>OpenAlex, as of {{ topicnet.as_of }}</small></h3>

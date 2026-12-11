@@ -13,7 +13,7 @@ to your ALL-INKL web space. You maintain almost nothing by hand.
 | DOIs, open-access links, citation counts per paper | OpenAlex and Crossref | Nothing |
 | Citations, h-index, i10-index, citations per year | Google Scholar profile (once a week) | Nothing (see “Google Scholar” below if it is ever blocked) |
 | Top-1 % / top-10 % papers, co-author countries, open-access share | OpenAlex | Nothing |
-| Scientometrics section: citations, topic network, co-author network, world map | Google Scholar, OpenAlex (topics, countries) and your Word list (co-authors) | Nothing |
+| Scientometrics section: citations, journals pie chart, topic network, co-author network, world map | Google Scholar, OpenAlex (topics, countries) and your Word list (journals, co-authors) | Nothing; journal names are merged ignoring case and punctuation, so fix misspellings in the Word list |
 | Journal articles per year, number of co-authors | Your Word list | Nothing |
 | Press and news | The department news feed on uni-bamberg.de (`/allgpsych/news/`) | Nothing, as long as the department posts the item there |
 | Podcast | The Psychokalypse RSS feed | Nothing |
@@ -25,6 +25,54 @@ to your ALL-INKL web space. You maintain almost nothing by hand.
 | `publications-CCC.pdf` (download) | Generated from the publication data, always current | Nothing |
 
 If a source is down, the site keeps the last good data. Nothing is ever emptied.
+
+## Everyday tasks
+
+| You want to… | Do this |
+|---|---|
+| Add a paper | Nothing. It appears once ORCID or OpenAlex knows it. When you next update your Word list, upload it to `content/` under the same file name |
+| Add a press item | If the department posts it on the uni news page, nothing. Otherwise add a row in the **Press** tab |
+| Add a talk | It comes with the Word list. For a talk not yet in the list, use **Talks extra** |
+| Add a project, honour, editorial role or board | One row in **Projects**, **Honours**, **Editorial** or **Boards** |
+| Link a new organisation or company | One row in **Links** with the group `Organisations` |
+| Change the biography or statement | **Profile** tab (`bio`, `statement`, `intro`); a blank line in `bio` starts a new paragraph |
+| Hide a wrong paper or press item | Put its DOI, its URL or part of its title into the **Hide** tab |
+| Change the key publications | **Selected** tab (part of the title is enough) |
+
+To upload a changed workbook or Word file: open the repository, go to the
+`content` folder, choose *Add file › Upload files*, drop the file (same name)
+and press *Commit changes*. The site updates a few minutes later.
+
+**Working in Google Sheets instead of Excel?** Import the workbook into Google
+Sheets (File › Import). Then use Share › “Anyone with the link: Viewer”. Put
+`https://docs.google.com/spreadsheets/d/YOUR-SHEET-ID/export?format=xlsx`
+into `config.json` as `content_workbook_url`. From then on edits in the sheet
+appear after the next weekly run, or right away if you press *Run workflow*.
+
+Everything on the website, in a shared sheet and in the public repository can
+be read by anyone. Keep internal figures (for example grant amounts) and
+private details out of it.
+
+## Let ORCID fill itself
+
+The more complete your ORCID record, the less you ever touch the publication list.
+
+1. **Crossref auto-update.** When a paper with a DOI lists your ORCID iD,
+   Crossref asks for permission to add it. Accept the request in your ORCID
+   inbox (bell icon) once and choose “allow auto-updates”. Most publishers
+   now collect ORCID iDs at submission, so new papers then arrive by themselves.
+2. **DataCite** does the same for OSF/Zenodo datasets and preprints: accept its
+   inbox request too.
+3. **Fill the gaps once.** ORCID › Works › *Add* › *Search & link*:
+   run the **Scopus to ORCID** and **Crossref Metadata Search** wizards. For
+   German book chapters without DOI, *Add manually* or import a BibTeX file
+   exported from EndNote.
+4. **Funding and distinctions** (optional). Grants and honours you add in ORCID
+   (*Funding*, *Distinctions*) are fetched too. They are stored in `data/orcid.json`
+   and can be shown on the site on request.
+
+OpenAlex also finds new papers without ORCID, from Crossref and repositories.
+Anything it attributes to you wrongly can be hidden with the **Hide** tab.
 
 ## How it is set up
 
@@ -54,6 +102,9 @@ and so on) are replaced by small forwarding pages. The upload never deletes
 anything on the server, so `material_SOM.html`, `ccc_psyscope.html` and any
 other old files you copy there stay untouched.
 
+Style sheet and script are linked with a version tag that changes with their
+content, so browsers load a changed design right away instead of an old copy.
+
 ## PDF downloads
 
 The site offers three PDFs, rebuilt on every run:
@@ -61,7 +112,6 @@ The site offers three PDFs, rebuilt on every run:
 - **cv-short-CCC.pdf**: a two-page CV generated from the workbook (current and
   previous positions, education, selected honours, editorial roles, five
   selected publications). The old address `cv_shorttrack.html` forwards to it.
-
 - **cv-CCC.pdf**: if `content/cv-CCC.pdf` exists, exactly that file is offered.
   Otherwise the CV is generated from the workbook (positions, education,
   honours, editorial roles, boards, memberships, projects, selected papers).
@@ -124,6 +174,10 @@ names the secret to check. Otherwise the cause is usually a temporarily
 unavailable API, and the next run fixes itself. If the Word list cannot be read
 (for example after a big layout change), the previous version is kept and the
 summary says so.
+
+If the page looks unstyled or a figure has no colours after an update, your
+browser still holds the old style sheet: reload with Ctrl+F5 (Windows) or
+Cmd+Shift+R (Mac).
 
 ## Local preview (optional)
 

@@ -645,3 +645,40 @@ a.org-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 /* nav with nine sections: keep the brand on one line, drop the name when space is short */
 .nav-brand { white-space: nowrap; }
 @media (max-width: 1000px) { .nav-brand span { display: none; } }
+
+/* ---------------------------------------------------------------- journals pie chart */
+.pie-figure { position: relative; margin: 0; }
+.pie { display: block; width: 100%; height: auto; overflow: visible; }
+.pie .sl { fill: var(--c); stroke: var(--paper); stroke-width: .8; stroke-linejoin: round; transition: opacity .2s; }
+.pie .rim { fill: none; stroke: var(--hair); stroke-width: 1; pointer-events: none; }
+.pie .pl polyline { fill: none; stroke: var(--mute); stroke-width: .8; }
+.pie .pl text { font-family: var(--display); font-size: 12.5px; fill: var(--ink); }
+.pie .pl .pc { fill: var(--mute); font-variant-numeric: tabular-nums; }
+.pie .pl { transition: opacity .2s; pointer-events: none; }
+.pie.has-focus .sl { opacity: .28; }
+.pie.has-focus .sl.on { opacity: 1; }
+.pie.has-focus .pl { opacity: .25; }
+.pie.has-focus .pl.on { opacity: 1; }
+.journal-list { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 2rem; font-family: var(--display); font-size: var(--s-1); }
+.journal-list li { display: grid; grid-template-columns: .7rem 1fr auto; column-gap: .6rem; align-items: baseline;
+  padding: .32rem 0; border-bottom: 1px solid var(--hair); break-inside: avoid; }
+.journal-list .sw { width: .7rem; height: .7rem; border-radius: 2px; background: var(--c); align-self: center; }
+.journal-list .pc { color: var(--mute); font-variant-numeric: tabular-nums; }
+.journal-list li.on { color: var(--accent); }
+.js .journal-list li.more { display: none; }
+.js .journal-list.is-open li.more { display: grid; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pie .sl { fill: var(--cd); }
+  :root:not([data-theme="light"]) .journal-list .sw { background: var(--cd); }
+}
+:root[data-theme="dark"] .pie .sl { fill: var(--cd); }
+:root[data-theme="dark"] .journal-list .sw { background: var(--cd); }
+@media (max-width: 1100px) { .journal-list { columns: 2; } }
+@media (max-width: 700px) {
+  /* phones: the pie fills the width, names come from the list below */
+  .pie-figure .net-scroll { overflow: hidden; margin-inline: 0; padding-inline: 0; }
+  .pie-figure .pie { width: 200%; max-width: none; }
+  .pie .plabels { display: none; }
+  .journal-list { columns: 1; }
+}
+@media print { .journal-toggle { display: none; } .journal-list li.more { display: grid !important; } }

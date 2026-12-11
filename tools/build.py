@@ -640,6 +640,17 @@ def _safe(fn, what):
         return None
 
 
+def asset_versions() -> dict:
+    """Short content hashes for CSS/JS. They go into the links as ?v=..., so browsers
+    load the new file after every change instead of an old cached copy."""
+    import hashlib
+    out = {}
+    for key, rel in (("css", "assets/css/site.css"), ("js", "assets/js/site.js")):
+        f = ROOT / rel
+        out[key] = hashlib.sha1(f.read_bytes()).hexdigest()[:10] if f.exists() else "1"
+    return out
+
+
 def kanizsa_svg() -> str:
     """Kanizsa triangle: three 'pac-man' inducers whose 60° cut-outs align to an
     illusory, downward-pointing triangle. Each inducer starts rotated (--from)
@@ -774,9 +785,11 @@ def main():
         oa=oa.get("author") or {}, impact=prepare_impact(scholar, oa, pubs_raw, dt.date.today().year),
         collab=prepare_collab(oa),
         topicnet=_safe(lambda: _with_date(netgraph.topic_graph(oa), oa), "topic network"),
+        journalpie=_safe(lambda: netgraph.journal_pie(pubs_raw), "journal pie chart"),
         peoplenet=_safe(lambda: netgraph.coauthor_graph(pubs_raw), "co-author network"),
         updated=fmt_date(updated[:10]), updated_iso=updated[:10],
         year=dt.date.today().year, today=today, kanizsa=kanizsa_svg(),
+        asset_v=asset_versions(),
     )
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
