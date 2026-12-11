@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-11T18:46:49+00:00",
+ "checked_at": "2026-12-11T18:48:06+00:00",
  "status": {
   "content": {
    "ok": true,
-   "at": "2026-12-11T18:46:49+00:00",
+   "at": "2026-12-11T18:48:06+00:00",
    "tabs": {
     "profile": 1,
     "links": 16,
@@ -31,17 +31,17 @@
   "orcid": {
    "ok": true,
    "works": 527,
-   "at": "2026-12-11T18:46:49+00:00"
+   "at": "2026-12-11T18:48:06+00:00"
   },
   "openalex": {
    "ok": true,
    "works": 392,
    "keyed": true,
-   "at": "2026-12-11T18:46:49+00:00"
+   "at": "2026-12-11T18:48:06+00:00"
   },
   "scholar": {
    "ok": false,
-   "error": "direct: https://scholar.google.com/citations: HTTP 429",
+   "error": "direct: https://scholar.google.com/citations: 403 Client Error: Forbidden for url: https://scholar.google.com/citations?user=RfizTekAAAAJ&hl=en",
    "last_ok": null
   },
   "crossref": {
@@ -64,7 +64,7 @@
    "episodes": 101
   }
  },
- "seconds": 11.1,
+ "seconds": 9.3,
  "last_new_publications": [
   {
    "title": "Is average dominance phase duration a reliable measure of multistable stimuli dynamics?",
