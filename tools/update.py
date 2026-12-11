@@ -110,6 +110,43 @@ def title_sim(a: str, b: str) -> float:
     return max(jacc, contain * 0.95 if small >= 5 else contain * 0.9)
 
 
+def _norm_words(s: str) -> list[str]:
+    return [w for w in publist.slug_title(s or "").split() if w not in STOP and len(w) > 1]
+
+
+def venue_match(list_rec: dict, work: dict) -> bool:
+    """Same journal? Compares the Word list's journal with the API's venue name."""
+    a = _norm_words(list_rec.get("journal") or list_rec.get("venue") or "")
+    b = _norm_words(work.get("venue") or "")
+    if not a or not b:
+        return False
+    a, b = a[:6], b[:6]
+    sa, sb = set(a), set(b)
+    if sa <= sb or sb <= sa:          # "Science" vs "Science"; "Perception" vs "i-Perception" differ
+        return " ".join(a) in " ".join(b) or " ".join(b) in " ".join(a)
+    return len(sa & sb) / len(sa | sb) >= 0.6
+
+
+def _surname(name: str) -> str:
+    name = (name or "").strip()
+    if "," in name:                   # "Grüter, T." (Word list)
+        name = name.split(",")[0]
+    else:                             # "Thomas Grüter" (API)
+        name = name.split()[-1] if name.split() else ""
+    return publist.slug_title(name).replace(" ", "")
+
+
+def first_author_match(list_rec: dict, work: dict) -> bool:
+    la = (list_rec.get("authors") or "").split("., ")[0]
+    wa = (work.get("authors") or [""])[0] if work.get("authors") else ""
+    a, b = _surname(la), _surname(wa)
+    if not a or not b:
+        return False
+    tr = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
+    a, b = a.translate(tr), b.translate(tr)
+    return a == b or a.replace("e", "") == b.replace("e", "")
+
+
 def year_ok(y1, y2, slack=1) -> bool:
     if not y1 or not y2:
         return True
@@ -614,15 +651,40 @@ def merge_publications(http: Http, base: list[dict], orcid: dict, openalex: dict
             for i in tok_index.get(t, []):
                 cand[i] = cand.get(i, 0) + 1
         best, bs = None, 0.0
+        oa_best, oa_bs = None, 0.0
+        slug_r = publist.slug_title(r["title"])
         for i, cnt in cand.items():
-            if cnt < max(2, len(tt) // 3):
+            if cnt < 2:
                 continue
             w = pool[i]
-            if not year_ok(r.get("year"), w.get("year"), slack=1 if r.get("status") is None else 2):
-                continue
             s = title_sim(r["title"], w["title"])
+            slack = 1 if r.get("status") is None else 2
+            if s >= 0.97:
+                slack = 3                 # online-first vs. issue year
+            if not year_ok(r.get("year"), w.get("year"), slack=slack):
+                continue
+            if s < 0.86 and r["type"] in ("journal", "editorial", "review"):
+                # Titles worded differently in the Word list (or the API drops a
+                # subtitle): accept only with independent evidence, i.e. the same
+                # journal AND the same first author, year within one.
+                same_venue = venue_match(r, w)
+                same_first = first_author_match(r, w)
+                slug_w = publist.slug_title(w["title"])
+                prefix = len(tokens(w["title"])) >= 2 and slug_r.startswith(slug_w + " ")
+                if same_venue and same_first and (s >= 0.55 or prefix) and year_ok(r.get("year"), w.get("year")):
+                    s = 0.86
+                elif same_first and s >= 0.8 and year_ok(r.get("year"), w.get("year"), slack=0):
+                    s = 0.86
             if s > bs:
                 best, bs = w, s
+            if w.get("src") == "openalex" and s >= 0.86 and s > oa_bs:
+                oa_best, oa_bs = w, s
+        # prefer the OpenAlex record (it carries citations) over an ORCID-only
+        # duplicate whose title happens to equal the Word list exactly
+        if oa_best is not None:
+            if best is not oa_best and best is not None and best.get("src") == "orcid":
+                oa_best["in_orcid"] = True
+            return oa_best
         return best if bs >= 0.86 else None
 
     matched_ids = set()
@@ -653,6 +715,30 @@ def merge_publications(http: Http, base: list[dict], orcid: dict, openalex: dict
         if r["type"] in ("journal", "editorial", "review") and len((r.get("journal") or "").strip()) < 3 and w.get("venue"):
             r["journal"] = w["venue"]
             r["venue"] = w["venue"] + (r["venue"][len(r.get("journal") or ""):] if r.get("venue") else "")
+    # one API record claimed by several journal entries of the Word list (the list
+    # sometimes holds the same title twice, in different journals): keep it only
+    # where the journal matches
+    oa_by_id = {w.get("openalex"): w for w in pool if w.get("openalex")}
+    orig_doi = {b["id"]: normalize_doi(b.get("doi")) for b in base}
+    claims: dict[str, list[dict]] = {}
+    for r in recs:
+        if r.get("openalex") and r["type"] in ("journal", "editorial", "review"):
+            claims.setdefault(r["openalex"], []).append(r)
+    for oid, rs in claims.items():
+        w = oa_by_id.get(oid)
+        if len(rs) < 2 or not w:
+            continue
+        good = [r for r in rs if venue_match(r, w)]
+        if not good:
+            continue
+        for r in rs:
+            if r in good:
+                continue
+            for k in ("openalex", "cited_by", "oa_url"):
+                r.pop(k, None)
+            if r.get("doi") and r["doi"] == w.get("doi") and not orig_doi.get(r["id"]):
+                r.pop("doi", None)
+            n_match -= 1
     log(f"merge: matched {n_match} list entries to ORCID/OpenAlex records")
 
     # DOIs for still-unmatched articles via Crossref (limited per run)
