@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Upload the built site (_site/) to a web space via SFTP (IONOS Linux hosting)
-# or FTPS. Called by the GitHub workflow; reads its settings from:
+# Upload the built site (_site/) to a web space via FTPS (e.g. ALL-INKL),
+# SFTP (e.g. IONOS) or plain FTP. Called by the GitHub workflow; reads its settings from:
 #   SFTP_HOST, SFTP_USER, LFTP_PASSWORD (the password), SFTP_DIR (target folder),
-#   PROTO (sftp | ftps), optional SFTP_PORT
+#   PROTO (ftps | sftp | ftp), optional SFTP_PORT
 # Files are added or overwritten, never deleted on the server.
 set -uo pipefail
 
@@ -28,7 +28,7 @@ echo "Target: ${PROTO}, port ${PORT}, folder '${DIR}' (host and user are hidden 
 
 # 1. Can we reach the server at all?
 if ! timeout 15 bash -c "</dev/tcp/${HOST}/${PORT}" 2>/dev/null; then
-  fail "Cannot reach the server on port ${PORT}. Check SFTP_HOST: it must be only the server name from IONOS (SFTP & SSH), e.g. access123456789.webspace-data.io, without sftp:// and without a port."
+  fail "Cannot reach the server on port ${PORT}. Check SFTP_HOST: it must be only the server name from IONOS (SFTP & SSH), e.g. w0123456.kasserver.com (ALL-INKL) or access123456789.webspace-data.io (IONOS), without ftp:// and without a port."
 fi
 echo "✓ Server reachable"
 
@@ -39,21 +39,29 @@ if [ "$PROTO" = "sftp" ]; then
   chmod 600 ~/.ssh/known_hosts 2>/dev/null || true
 fi
 
+# lftp: "ftps://" means implicit TLS (port 990). Most hosts (e.g. ALL-INKL) use
+# explicit TLS on port 21, so we connect with ftp:// and force TLS.
+SCHEME="$PROTO"; SSL=true
+case "$PROTO" in
+  ftps) [ "$PORT" = 990 ] || SCHEME=ftp ;;
+  ftp)  SSL=false; echo "::warning::Plain FTP is unencrypted; use ftps if your host supports it." ;;
+esac
+
 export LFTP_PASSWORD
-SETTINGS="set cmd:fail-exit yes; set sftp:auto-confirm yes; set ftp:ssl-force true;
+SETTINGS="set cmd:fail-exit yes; set sftp:auto-confirm yes; set ftp:ssl-force ${SSL}; set ftp:ssl-protect-data ${SSL}; set ftp:passive-mode true;
 set net:max-retries 2; set net:timeout 30; set net:reconnect-interval-base 5;
 set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=password,keyboard-interactive -o PubkeyAuthentication=no';"
 
 # 3. Log in and list the folder (clear error if user or password is wrong).
-if ! OUT="$(lftp -c "${SETTINGS} open --env-password -u '${USER_}' -p ${PORT} ${PROTO}://${HOST}; cls -1 . | head -n 5" 2>&1)"; then
+if ! OUT="$(lftp -c "${SETTINGS} open --env-password -u '${USER_}' -p ${PORT} ${SCHEME}://${HOST}; cls -1 . | head -n 5" 2>&1)"; then
   echo "$OUT" | sed 's/^/  /'
-  fail "Login failed. Check SFTP_USER (e.g. u12345678 or a12345678) and SFTP_PASSWORD (the SFTP password set in IONOS, not your IONOS customer login)."
+  fail "Login failed. Check SFTP_USER (ALL-INKL: the FTP login, e.g. w0123456 or f0123456) and SFTP_PASSWORD (the password of that FTP account, not your KAS/customer login)."
 fi
 echo "✓ Logged in"
 
 # 4. Upload.
 lftp -c "${SETTINGS}
-open --env-password -u '${USER_}' -p ${PORT} ${PROTO}://${HOST};
+open --env-password -u '${USER_}' -p ${PORT} ${SCHEME}://${HOST};
 mkdir -p -f '${DIR}';
 mirror --reverse --no-perms --parallel=4 --verbose=1 _site/ '${DIR}';
 " || fail "Upload failed after login (see the lines above)."

@@ -33,7 +33,7 @@
     "press_initial": 8,
     "language": "en"
   },
-  "hosting": "ionos",
+  "hosting": "allinkl",
   "redirects": {
     "ccc.html": "./#profile",
     "cv_shorttrack.html": "./#profile",
