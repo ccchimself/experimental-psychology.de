@@ -52,18 +52,32 @@ SETTINGS="set cmd:fail-exit yes; set sftp:auto-confirm yes; set ftp:ssl-force ${
 set net:max-retries 2; set net:timeout 30; set net:reconnect-interval-base 5;
 set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=password,keyboard-interactive -o PubkeyAuthentication=no';"
 
-# 3. Log in and list the folder (clear error if user or password is wrong).
-if ! OUT="$(lftp -c "${SETTINGS} open --env-password -u '${USER_}' -p ${PORT} ${SCHEME}://${HOST}; cls -1 . | head -n 5" 2>&1)"; then
+# 3. Log in and list the folder. A rejected password stops at once with a clear
+#    message; any other failure (connection, TLS, server busy) is retried twice.
+PAUSE="${RETRY_PAUSE:-30}"
+login() { lftp -c "${SETTINGS} open --env-password -u '${USER_}' -p ${PORT} ${SCHEME}://${HOST}; cls -1 . | head -n 5" 2>&1; }
+for attempt in 1 2 3; do
+  if OUT="$(login)"; then break; fi
   echo "$OUT" | sed 's/^/  /'
-  fail "Login failed. Check SFTP_USER (ALL-INKL: the FTP login, e.g. w0123456 or f0123456) and SFTP_PASSWORD (the password of that FTP account, not your KAS/customer login)."
-fi
+  if printf '%s' "$OUT" | grep -qiE '530|login incorrect|authentication fail'; then
+    fail "Login rejected: the server does not accept the user name or password. Check SFTP_USER (ALL-INKL: the FTP login, e.g. w0123456 or f0123456) and SFTP_PASSWORD (the password of that FTP account, not your KAS/customer login)."
+  fi
+  [ "$attempt" -lt 3 ] || fail "Could not log in after three attempts (reason in the lines above). This is usually a temporary problem at the server: run the workflow again later."
+  echo "Login attempt ${attempt} failed (not a password problem); trying again in ${PAUSE} seconds."
+  sleep "$PAUSE"
+done
 echo "✓ Logged in"
 
-# 4. Upload.
-lftp -c "${SETTINGS}
+# 4. Upload; tried a second time if the connection breaks off.
+upload() { lftp -c "${SETTINGS}
 open --env-password -u '${USER_}' -p ${PORT} ${SCHEME}://${HOST};
 mkdir -p -f '${DIR}';
 mirror --reverse --no-perms --parallel=4 --verbose=1 _site/ '${DIR}';
-" || fail "Upload failed after login (see the lines above)."
+"; }
+if ! upload; then
+  echo "Upload interrupted; trying again in ${PAUSE} seconds."
+  sleep "$PAUSE"
+  upload || fail "Upload failed after login (see the lines above)."
+fi
 
 echo "✓ Uploaded _site/ to folder '${DIR}'"
