@@ -32,7 +32,7 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-text">
-      <h1 class="hero-name">{% if p.short_name %}<span class="l">{{ p.short_name }}</span> {% endif %}{% if '-' in name_parts[0] %}<span class="l">{{ name_parts[0].split('-')[0] }}-</span><span class="l">{{ name_parts[0].split('-', 1)[1] }}</span>{% else %}<span class="l">{{ name_parts[0] }}</span>{% endif %} <span class="l">{{ name_parts[1] }}</span></h1>
+      <h1 class="hero-name">{% if p.short_name %}<span class="l abbr">{{ p.short_name }}</span> {% endif %}{% if '-' in name_parts[0] %}<span class="l">{{ name_parts[0].split('-')[0] }}-</span><span class="l">{{ name_parts[0].split('-', 1)[1] }}</span>{% else %}<span class="l">{{ name_parts[0] }}</span>{% endif %} <span class="l">{{ name_parts[1] }}</span></h1>
       <div class="hero-lede">
         <p class="hero-intro">{{ p.intro }}</p>
         {% set pos = p.position.rsplit(', ', 1) %}

@@ -187,6 +187,9 @@ button { font: inherit; color: inherit; }
   line-height: .92; letter-spacing: -.035em; margin-left: -.06em;
 }
 .hero-name .l { display: block; }
+.hero-name .abbr { width: max-content; font-weight: 600; letter-spacing: -.02em; }
+.hero-name .abbr::after { content: ""; display: block; height: max(1px, .008em); background: currentColor;
+  margin: .14em 0 .12em .03em; }
 .kanizsa.is-interactive { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .kanizsa.is-interactive:focus { outline: none; }
 .kanizsa.is-interactive:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
