@@ -249,7 +249,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------------------------------------------------------------- profile */
 .portrait { margin: 0; }
-.portrait img { width: 100%; filter: grayscale(1) contrast(1.04); aspect-ratio: 1206 / 1656; object-fit: cover; background: var(--field); }
+.portrait img { width: 100%; filter: grayscale(.6) contrast(1.04); aspect-ratio: 1206 / 1656; object-fit: cover; background: var(--field); }
 .portrait figcaption { font-family: var(--display); font-size: var(--s-1); color: var(--mute); margin-top: .6rem; }
 .profile-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--col-gap); row-gap: 3rem; }
 .profile-grid .portrait { grid-column: 1 / span 4; }
