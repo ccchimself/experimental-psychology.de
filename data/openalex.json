@@ -2982,7 +2982,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 2.9762,
+   "fwci": 2.9436,
    "top1": false,
    "top10": false,
    "topics": [
@@ -5244,7 +5244,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 3.3961,
+   "fwci": 3.3531,
    "top1": false,
    "top10": true,
    "topics": [
@@ -5559,7 +5559,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 3.1349,
+   "fwci": 3.0951,
    "top1": false,
    "top10": true,
    "topics": [
@@ -7270,7 +7270,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 1.0672,
+   "fwci": 1.0526,
    "top1": false,
    "top10": false,
    "topics": [
@@ -10675,7 +10675,7 @@
     "DE",
     "US"
    ],
-   "fwci": 1.2533,
+   "fwci": 1.2399,
    "top1": false,
    "top10": false,
    "topics": [
@@ -12903,7 +12903,7 @@
     "AT",
     "DE"
    ],
-   "fwci": 0.1255,
+   "fwci": 0.1244,
    "top1": false,
    "top10": false,
    "topics": [
@@ -13339,7 +13339,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 0.7878,
+   "fwci": 0.7775,
    "top1": false,
    "top10": false,
    "topics": [
@@ -14675,7 +14675,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 8.1962,
+   "fwci": 8.1074,
    "top1": false,
    "top10": true,
    "topics": [
@@ -20532,7 +20532,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 0.6609,
+   "fwci": 0.6541,
    "top1": false,
    "top10": false,
    "topics": [
@@ -21722,7 +21722,7 @@
     "AT",
     "NL"
    ],
-   "fwci": 2.1624,
+   "fwci": 2.1405,
    "top1": false,
    "top10": false,
    "topics": [
@@ -22518,7 +22518,7 @@
    "countries": [
     "AT"
    ],
-   "fwci": 0.7973,
+   "fwci": 0.7893,
    "top1": false,
    "top10": false,
    "topics": [
@@ -22774,7 +22774,7 @@
    "countries": [
     "AT"
    ],
-   "fwci": 1.3289,
+   "fwci": 1.3155,
    "top1": false,
    "top10": false,
    "topics": [
@@ -24476,9 +24476,9 @@
   }
  ],
  "author": {
-  "works_count": 386,
-  "cited_by_count": 10060,
-  "h_index": 53,
+  "works_count": 387,
+  "cited_by_count": 10097,
+  "h_index": 54,
   "i10_index": 165,
   "counts_by_year": [
    {
@@ -24551,7 +24551,7 @@
     "year": 2013,
     "works_count": 32,
     "oa_works_count": 14,
-    "cited_by_count": 373
+    "cited_by_count": 374
    },
    {
     "year": 2014,
@@ -24561,9 +24561,9 @@
    },
    {
     "year": 2015,
-    "works_count": 16,
+    "works_count": 17,
     "oa_works_count": 8,
-    "cited_by_count": 377
+    "cited_by_count": 378
    },
    {
     "year": 2016,
@@ -24575,13 +24575,13 @@
     "year": 2017,
     "works_count": 30,
     "oa_works_count": 11,
-    "cited_by_count": 454
+    "cited_by_count": 458
    },
    {
     "year": 2018,
     "works_count": 17,
     "oa_works_count": 10,
-    "cited_by_count": 540
+    "cited_by_count": 542
    },
    {
     "year": 2019,
@@ -24593,7 +24593,7 @@
     "year": 2020,
     "works_count": 11,
     "oa_works_count": 11,
-    "cited_by_count": 600
+    "cited_by_count": 605
    },
    {
     "year": 2021,
@@ -24605,7 +24605,7 @@
     "year": 2022,
     "works_count": 15,
     "oa_works_count": 12,
-    "cited_by_count": 871
+    "cited_by_count": 877
    },
    {
     "year": 2023,
@@ -24617,22 +24617,22 @@
     "year": 2024,
     "works_count": 18,
     "oa_works_count": 13,
-    "cited_by_count": 912
+    "cited_by_count": 914
    },
    {
     "year": 2025,
     "works_count": 27,
     "oa_works_count": 23,
-    "cited_by_count": 955
+    "cited_by_count": 962
    },
    {
     "year": 2026,
     "works_count": 24,
     "oa_works_count": 19,
-    "cited_by_count": 1057
+    "cited_by_count": 1066
    }
   ]
  },
  "complete": true,
- "fetched": "2026-12-12T09:43:19+00:00"
+ "fetched": "2026-12-12T14:17:39+00:00"
 }

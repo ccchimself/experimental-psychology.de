@@ -457,6 +457,16 @@
    "label": "Design Science Society",
    "url": "https://www.designsociety.org/",
    "group": "Organisations"
+  },
+  {
+   "label": "CCCarbon Capital Holding UG",
+   "url": "https://cccarbon.de/",
+   "group": "Organisations"
+  },
+  {
+   "label": "Gastronomy Innovation Hub",
+   "url": "https://gastronomyinnovationhub.de/",
+   "group": "Organisations"
   }
  ],
  "facts": [
@@ -2476,38 +2486,52 @@
   },
   {
    "organisation": "PsyAIHance GmbH, Berlin",
-   "role": "Co-founder",
+   "role": "Co-founder; CEO and CSO",
    "since": "2023",
    "until": "",
-   "group": "beyond"
+   "group": "commercial"
+  },
+  {
+   "organisation": "CCCarbon Capital Holding UG",
+   "role": "CEO",
+   "since": "2023",
+   "until": "",
+   "group": "commercial"
+  },
+  {
+   "organisation": "Gastronomy Innovation Hub",
+   "role": "Co-founder and CEO",
+   "since": "2026",
+   "until": "",
+   "group": "commercial"
   },
   {
    "organisation": "European Beer Consumers Union (EBCU), Brussels",
    "role": "Co-founder; executive board 2021–2024",
    "since": "2021",
    "until": "",
-   "group": "beyond"
+   "group": "societal"
   },
   {
    "organisation": "FreaksToTable (sustainable food network)",
    "role": "Co-founder; ambassador",
    "since": "2023",
    "until": "",
-   "group": "beyond"
+   "group": "societal"
   },
   {
    "organisation": "FreaksForFuture e.V.",
    "role": "Co-founder and chairman",
    "since": "2025",
    "until": "",
-   "group": "beyond"
+   "group": "societal"
   },
   {
    "organisation": "Digitalraum Main-Donau-Moldau",
    "role": "Co-founder",
    "since": "2023",
    "until": "",
-   "group": "beyond"
+   "group": "societal"
   }
  ],
  "talks_extra": [],
