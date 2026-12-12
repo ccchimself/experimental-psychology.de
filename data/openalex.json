@@ -967,7 +967,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 6.6107,
+   "fwci": 6.5832,
    "top1": false,
    "top10": true,
    "topics": [
@@ -1597,7 +1597,7 @@
    "volume": "10",
    "issue": null,
    "pages": "1655343",
-   "cited_by": 1,
+   "cited_by": 2,
    "oa_url": "https://public-pages-files-2025.frontiersin.org/journals/communication/articles/10.3389/fcomm.2025.1655343/pdf",
    "is_oa": true,
    "authors": [
@@ -1611,7 +1611,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 0.2843,
+   "fwci": 0.5656,
    "top1": false,
    "top10": false,
    "topics": [
@@ -2070,7 +2070,7 @@
     "AU",
     "DE"
    ],
-   "fwci": 0.1918,
+   "fwci": 0.1904,
    "top1": false,
    "top10": false,
    "topics": [
@@ -2266,7 +2266,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 1.5989,
+   "fwci": 1.5896,
    "top1": false,
    "top10": false,
    "topics": [
@@ -2572,7 +2572,7 @@
    "volume": "44",
    "issue": "5",
    "pages": "890-900",
-   "cited_by": 38,
+   "cited_by": 39,
    "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/01672533251331488",
    "is_oa": true,
    "authors": [
@@ -2583,7 +2583,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 15.6525,
+   "fwci": 15.9639,
    "top1": true,
    "top10": true,
    "topics": [
@@ -2848,7 +2848,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 0.7887,
+   "fwci": 0.7848,
    "top1": false,
    "top10": false,
    "topics": [
@@ -3111,7 +3111,7 @@
     "DE",
     "IT"
    ],
-   "fwci": 0.3132,
+   "fwci": 0.3121,
    "top1": false,
    "top10": false,
    "topics": [
@@ -4105,7 +4105,7 @@
    "volume": "10",
    "issue": null,
    "pages": "20552076241249604-20552076241249604",
-   "cited_by": 23,
+   "cited_by": 24,
    "oa_url": "https://doi.org/10.1177/20552076241249604",
    "is_oa": true,
    "authors": [
@@ -4116,7 +4116,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 1.0985,
+   "fwci": 1.1393,
    "top1": false,
    "top10": false,
    "topics": [
@@ -7872,7 +7872,7 @@
    "volume": "Volume 14",
    "issue": null,
    "pages": "1079-1087",
-   "cited_by": 17,
+   "cited_by": 18,
    "oa_url": "https://www.dovepress.com/getfile.php?fileID=73418",
    "is_oa": true,
    "authors": [
@@ -7890,7 +7890,7 @@
     "GB",
     "US"
    ],
-   "fwci": 1.0772,
+   "fwci": 1.0759,
    "top1": false,
    "top10": false,
    "topics": [
@@ -9061,7 +9061,7 @@
    "volume": "11",
    "issue": null,
    "pages": "166-166",
-   "cited_by": 26,
+   "cited_by": 27,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2020.00166/pdf",
    "is_oa": true,
    "authors": [
@@ -9074,7 +9074,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 0.4841,
+   "fwci": 0.4836,
    "top1": false,
    "top10": false,
    "topics": [
@@ -9187,7 +9187,7 @@
    "volume": "5",
    "issue": null,
    "pages": "e26",
-   "cited_by": 65,
+   "cited_by": 66,
    "oa_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4EB5E9A53C998069B8727B04AF8325B7/S2053470119000258a.pdf/div-class-title-psychology-of-design-div.pdf",
    "is_oa": true,
    "authors": [
@@ -9197,7 +9197,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 42.0025,
+   "fwci": 43.8112,
    "top1": true,
    "top10": true,
    "topics": [
@@ -9794,7 +9794,7 @@
    "volume": "2",
    "issue": "1",
    "pages": "010501-1-010501-7",
-   "cited_by": 53,
+   "cited_by": 54,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -9804,7 +9804,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 2.2389,
+   "fwci": 2.3474,
    "top1": false,
    "top10": false,
    "topics": [
@@ -10296,7 +10296,7 @@
    "volume": null,
    "issue": null,
    "pages": "107-119",
-   "cited_by": 25,
+   "cited_by": 24,
    "oa_url": "https://zenodo.org/record/3503645",
    "is_oa": true,
    "authors": [
@@ -10306,7 +10306,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 5.2001,
+   "fwci": 4.5848,
    "top1": false,
    "top10": true,
    "topics": [
@@ -11208,7 +11208,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 1.4571,
+   "fwci": 1.4549,
    "top1": false,
    "top10": false,
    "topics": [
@@ -11278,7 +11278,7 @@
     "ET",
     "NL"
    ],
-   "fwci": 1.2161,
+   "fwci": 1.2064,
    "top1": false,
    "top10": false,
    "topics": [
@@ -13584,7 +13584,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 1.1217,
+   "fwci": 1.1198,
    "top1": false,
    "top10": false,
    "topics": [
@@ -13875,7 +13875,7 @@
    "volume": "19",
    "issue": "4",
    "pages": "412-432",
-   "cited_by": 61,
+   "cited_by": 63,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -13888,7 +13888,7 @@
     "AT",
     "DE"
    ],
-   "fwci": 1.6682,
+   "fwci": 1.6653,
    "top1": false,
    "top10": false,
    "topics": [
@@ -14250,7 +14250,7 @@
    "volume": "9",
    "issue": "3",
    "pages": "206-216",
-   "cited_by": 139,
+   "cited_by": 140,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -14262,7 +14262,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 3.7204,
+   "fwci": 3.715,
    "top1": false,
    "top10": true,
    "topics": [
@@ -14289,14 +14289,11 @@
     }
    ],
    "keywords": [
-    "aesthetic appreciation",
-    "ambiguity in art",
-    "insight",
-    "modern art",
-    "contemporary art",
     "art appreciation",
-    "affect",
-    "interest"
+    "aesthetic perception",
+    "ambiguity",
+    "insight",
+    "aesthetic experience"
    ],
    "abstract_terms": "affect ambiguity ambiguity appeal appreciation art challenge for how insight opportunity paca paper perception press solvability",
    "vec": "0.1908305|ABf49QsbTOQkzdDyAO/0CA7nAP8d8+Hr3v/wBS/18CwLCOw/5y8T8drx1tUYwOYTDgul0q3D6+EHJiX2D+wCMST26gPG0EoZKwENDubq4xQw+sMd+cfo+/z/+sThEG3nAffzKTUv4tUJ3bvsze7o/EPy+QLk3hLnAugJBQfc/wD9BDILEPfa5fH2PQwfIQge7wf5D9Dp9+a2FerZ5gPjMAjM7+wf1BvzBw8AHgR/MvLZXhclJwkN5u/pI64WEg/2/FLDFh8rwdbV3Pvo7uEy7sgUHQXtFzrcBxIBLfYOBADu78wLHQLmGR8vEtvRFdfZEhvBRycOCsviVhPs3AAZ9+P8FA4hwvRD8fL+IdDwMPXv/RD4FAL57/zrFkUSLbUAFwUEDtIeCgb9BQYdAS353MvqBxDOSrDn2xoX/A7qIQDb+ez1/AwXzu4RLvv4GQX0JQXp8U71D9PLDN752yjxKv38EQTv6PsU+xYLB/EcOQTcQfrmNA427903wD1WLOfs",
@@ -14617,7 +14614,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 2.6941,
+   "fwci": 2.6902,
    "top1": false,
    "top10": false,
    "topics": [
@@ -14777,6 +14774,62 @@
    "vec_key": "4a1b45a03b54:372a5547cf770e85"
   },
   {
+   "openalex": "W2728163182",
+   "doi": "10.1511/2015.117.404",
+   "title": "Restoring Depth to Leonardo's Mona Lisa",
+   "year": 2015,
+   "date": "2015-01-01",
+   "type": "article",
+   "venue": "American Scientist",
+   "venue_type": "journal",
+   "volume": "103",
+   "issue": "6",
+   "pages": "404",
+   "cited_by": 4,
+   "oa_url": null,
+   "is_oa": false,
+   "authors": [
+    "Claus‐Christian Carbon",
+    "Vera M. Hesslinger"
+   ],
+   "retracted": false,
+   "countries": [],
+   "fwci": 1.2125,
+   "top1": false,
+   "top10": false,
+   "topics": [
+    {
+     "id": "T11212",
+     "name": "Cultural Heritage Materials Analysis",
+     "field": "Arts and Humanities",
+     "domain": "Social Sciences",
+     "score": 0.723
+    },
+    {
+     "id": "T13114",
+     "name": "Image Processing Techniques and Applications",
+     "field": "Engineering",
+     "domain": "Physical Sciences",
+     "score": 0.045
+    },
+    {
+     "id": "T10531",
+     "name": "Advanced Vision and Imaging",
+     "field": "Computer Science",
+     "domain": "Physical Sciences",
+     "score": 0.043
+    }
+   ],
+   "keywords": [
+    "Leonardo da Vinci",
+    "Mona Lisa",
+    "painting restoration",
+    "depth perception",
+    "optical illusions"
+   ],
+   "abstract_terms": ""
+  },
+  {
    "openalex": "W2037262798",
    "doi": "10.1167/14.10.91",
    "title": "Do task demands influence the perception of symmetry?",
@@ -14855,7 +14908,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 0.9791,
+   "fwci": 0.978,
    "top1": false,
    "top10": false,
    "topics": [
@@ -15080,7 +15133,7 @@
     "Matteo Tagliaferri",
     "Jana Boehringer",
     "Claus‐Christian Carbon",
-    "Tomaso Vecchi"
+    "Tomaso Elia Vecchi"
    ],
    "retracted": false,
    "countries": [
@@ -16117,7 +16170,7 @@
     "Chiara Renzi",
     "Susanna Schiavi",
     "Claus‐Christian Carbon",
-    "Tomaso Vecchi",
+    "Tomaso Elia Vecchi",
     "Juha Silvanto",
     "Zaira Cattaneo"
    ],
@@ -16920,7 +16973,7 @@
     "Chiara Renzi",
     "Susanna Schiavi",
     "Claus‐Christian Carbon",
-    "Tomaso Vecchi",
+    "Tomaso Elia Vecchi",
     "Juha Silvanto",
     "Zaira Cattaneo"
    ],
@@ -16930,7 +16983,7 @@
     "FI",
     "IT"
    ],
-   "fwci": 3.9405,
+   "fwci": 3.9371,
    "top1": false,
    "top10": true,
    "topics": [
@@ -17167,7 +17220,7 @@
    "volume": "4",
    "issue": null,
    "pages": "406-406",
-   "cited_by": 99,
+   "cited_by": 100,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00406/pdf",
    "is_oa": true,
    "authors": [
@@ -17181,7 +17234,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 4.6811,
+   "fwci": 4.6701,
    "top1": false,
    "top10": true,
    "topics": [
@@ -17245,7 +17298,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 2.3406,
+   "fwci": 2.335,
    "top1": false,
    "top10": false,
    "topics": [
@@ -17295,7 +17348,7 @@
    "volume": "4",
    "issue": null,
    "pages": "318-318",
-   "cited_by": 47,
+   "cited_by": 48,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00318/pdf",
    "is_oa": true,
    "authors": [
@@ -17306,7 +17359,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 2.2688,
+   "fwci": 2.2668,
    "top1": false,
    "top10": false,
    "topics": [
@@ -17478,8 +17531,8 @@
    "volume": "42",
    "issue": "8",
    "pages": "887-893",
-   "cited_by": 19,
-   "oa_url": "https://doi.org/10.1068/p7524",
+   "cited_by": 20,
+   "oa_url": "https://journals.sagepub.com/doi/pdf/10.1068/p7524",
    "is_oa": true,
    "authors": [
     "Claus‐Christian Carbon",
@@ -17489,7 +17542,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 27.1818,
+   "fwci": 26.9219,
    "top1": true,
    "top10": true,
    "topics": [
@@ -18143,7 +18196,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 1.8825,
+   "fwci": 1.8819,
    "top1": false,
    "top10": false,
    "topics": [
@@ -18984,7 +19037,7 @@
    "volume": "19",
    "issue": "3",
    "pages": "347-364",
-   "cited_by": 120,
+   "cited_by": 121,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -18999,7 +19052,7 @@
     "AT",
     "DE"
    ],
-   "fwci": 25.505,
+   "fwci": 25.3704,
    "top1": true,
    "top10": true,
    "topics": [
@@ -19051,7 +19104,7 @@
    "volume": "103",
    "issue": "1",
    "pages": "44-57",
-   "cited_by": 193,
+   "cited_by": 194,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -19065,7 +19118,7 @@
     "DE",
     "NL"
    ],
-   "fwci": 3.6001,
+   "fwci": 3.5985,
    "top1": false,
    "top10": true,
    "topics": [
@@ -19117,7 +19170,7 @@
    "volume": "37",
    "issue": "3",
    "pages": "615-625",
-   "cited_by": 79,
+   "cited_by": 80,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -19129,7 +19182,7 @@
     "DE",
     "GB"
    ],
-   "fwci": 3.2401,
+   "fwci": 3.2387,
    "top1": false,
    "top10": true,
    "topics": [
@@ -19367,7 +19420,7 @@
    "volume": "6",
    "issue": "1",
    "pages": "e15849-e15849",
-   "cited_by": 73,
+   "cited_by": 74,
    "oa_url": "https://doi.org/10.1371/journal.pone.0015849",
    "is_oa": true,
    "authors": [
@@ -19380,7 +19433,7 @@
     "DE",
     "NL"
    ],
-   "fwci": 6.1577,
+   "fwci": 6.1466,
    "top1": false,
    "top10": true,
    "topics": [
@@ -20215,7 +20268,7 @@
    "volume": "34",
    "issue": "3",
    "pages": "1075-1080",
-   "cited_by": 59,
+   "cited_by": 60,
    "oa_url": "https://hrcak.srce.hr/file/89539",
    "is_oa": true,
    "authors": [
@@ -20232,7 +20285,7 @@
    "countries": [
     "AT"
    ],
-   "fwci": 1.3875,
+   "fwci": 1.3871,
    "top1": false,
    "top10": false,
    "topics": [
@@ -20714,7 +20767,7 @@
    "volume": "134",
    "issue": "2",
    "pages": "233-244",
-   "cited_by": 185,
+   "cited_by": 186,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -20724,7 +20777,7 @@
    "countries": [
     "DE"
    ],
-   "fwci": 4.9192,
+   "fwci": 4.9178,
    "top1": false,
    "top10": true,
    "topics": [
@@ -22221,7 +22274,7 @@
    "volume": null,
    "issue": null,
    "pages": "489-500",
-   "cited_by": 7,
+   "cited_by": 8,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -22231,7 +22284,7 @@
    "countries": [
     "AT"
    ],
-   "fwci": 1.8374,
+   "fwci": 1.8425,
    "top1": false,
    "top10": false,
    "topics": [
@@ -23029,7 +23082,7 @@
    "volume": "121",
    "issue": "2",
    "pages": "176-198",
-   "cited_by": 398,
+   "cited_by": 399,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -23042,7 +23095,7 @@
     "AT",
     "DE"
    ],
-   "fwci": 0.9222,
+   "fwci": 0.9221,
    "top1": false,
    "top10": false,
    "topics": [
@@ -23216,7 +23269,7 @@
    "volume": "19",
    "issue": "5",
    "pages": "603-618",
-   "cited_by": 231,
+   "cited_by": 232,
    "oa_url": null,
    "is_oa": false,
    "authors": [
@@ -23228,7 +23281,7 @@
     "AT",
     "DE"
    ],
-   "fwci": 1.8444,
+   "fwci": 1.8442,
    "top1": false,
    "top10": false,
    "topics": [
@@ -24581,5 +24634,5 @@
   ]
  },
  "complete": true,
- "fetched": "2026-12-12T09:17:01+00:00"
+ "fetched": "2026-12-12T09:43:19+00:00"
 }

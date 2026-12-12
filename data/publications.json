@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T09:17:01+00:00",
+ "generated": "2026-12-12T09:43:19+00:00",
  "records": [
   {
    "id": "J278",
@@ -387,7 +387,7 @@
    "if": "2.0",
    "text": "Goetz, I., Bernhardt, L., Karg, F. M., Pastukhov, A., & Carbon, C. C. (2025). Art for art's sake? The influence of art framing and context on the evaluation of immoral behaviour. Frontiers in Communication, 10, 1655343.",
    "doi": "10.3389/fcomm.2025.1655343",
-   "cited_by": 1,
+   "cited_by": 2,
    "oa_url": "https://public-pages-files-2025.frontiersin.org/journals/communication/articles/10.3389/fcomm.2025.1655343/pdf",
    "openalex": "W4417416687",
    "in_orcid": true
@@ -691,7 +691,7 @@
    "if": "1.5",
    "text": "Klöpfer, S., & Carbon, C. C. (2025). Leadership and Trust in Remote Teams. Human Systems Management.",
    "doi": "10.1177/01672533251331488",
-   "cited_by": 38,
+   "cited_by": 39,
    "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/01672533251331488",
    "openalex": "W4409176143",
    "in_orcid": true
@@ -1013,7 +1013,7 @@
    "if": "3.9",
    "text": "Schramm, L., & Carbon, C. C. (2024). Critical success factors for creating sustainable digital health applications: A systematic review of the German case. Digital Health, 10, 1-14.",
    "doi": "10.1177/20552076241249604",
-   "cited_by": 23,
+   "cited_by": 24,
    "oa_url": "https://doi.org/10.1177/20552076241249604",
    "openalex": "W4395113211",
    "in_orcid": true
@@ -1887,7 +1887,7 @@
    "if": "2.489",
    "text": "Goldie, K., Cumming, D., Voropai, D., Mosahebi, A., Fabi, S., & Carbon, C. C. (2021). Aesthetic delusions: An investigation into the role of rapid visual adaptation in aesthetic practice.Clinical, Cosmetic and Investigational Dermatology, 2021, 1079—1087 .",
    "doi": "10.2147/ccid.s305976",
-   "cited_by": 17,
+   "cited_by": 18,
    "oa_url": "https://www.dovepress.com/getfile.php?fileID=73418",
    "openalex": "W3193966482",
    "in_orcid": true
@@ -2190,7 +2190,7 @@
    "if": "2.129",
    "text": "Mueller, R., Utz, S. Carbon, C. C., & Strobach, T. (2020). Face adaptation and face priming as tools for getting insights into the quality of face space. Frontiers in Psychology, 11(168), 1-17.",
    "doi": "10.3389/fpsyg.2020.00166",
-   "cited_by": 26,
+   "cited_by": 27,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2020.00166/pdf",
    "openalex": "W3004559053",
    "in_orcid": true
@@ -2228,7 +2228,7 @@
    "if": "n.a.",
    "text": "Carbon, C. C. (2019). Psychology of Design. Design Science, 5(e26), 1-18.",
    "doi": "10.1017/dsj.2019.25",
-   "cited_by": 65,
+   "cited_by": 66,
    "oa_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4EB5E9A53C998069B8727B04AF8325B7/S2053470119000258a.pdf/div-class-title-psychology-of-design-div.pdf",
    "openalex": "W2993321052",
    "in_orcid": true
@@ -2321,7 +2321,7 @@
    "if": "n/a",
    "text": "Carbon, C. C. (2019). Empirical approaches to capturing Art Experience. Journal of Perceptual Imaging.",
    "doi": "10.2352/j.percept.imaging.2019.2.1.010501",
-   "cited_by": 53,
+   "cited_by": 54,
    "openalex": "W2921869335",
    "in_orcid": true
   },
@@ -3024,8 +3024,10 @@
    "title": "Restoring depth to Leonardo’s Mona Lisa. Was La Gioconda the model for one of the world’s earliest attempts at threedimensional imaging?",
    "if": "0.556",
    "text": "Carbon, C. C., & Hesslinger, V. M. (2015). Restoring depth to Leonardo’s Mona Lisa. Was La Gioconda the model for one of the world’s earliest attempts at threedimensional imaging? American Scientist, 103(6), 404-409.",
-   "in_orcid": true,
-   "doi": "10.1511/2015.117.404"
+   "doi": "10.1511/2015.117.404",
+   "cited_by": 4,
+   "openalex": "W2728163182",
+   "in_orcid": true
   },
   {
    "id": "J110",
@@ -3041,7 +3043,7 @@
    "if": "0.809",
    "text": "Weth, K., Raab, M., & Carbon, C. C. (2015). Investigating emotional responses to self-selected sad music via self-report and automated facial analysis. Musicae Scientiae, 19(4), 412-432.",
    "doi": "10.1177/1029864915606796",
-   "cited_by": 61,
+   "cited_by": 63,
    "openalex": "W2313152224",
    "in_orcid": true
   },
@@ -3189,7 +3191,7 @@
    "if": "1.787",
    "text": "Muth, C., Hesslinger, V. M., & Carbon, C. C. (2015). The appeal of challenge in the perception of art: How ambiguity, solvability of ambiguity and the opportunity for insight affect appreciation. Psychology of Aesthetics, Creativity, and the Arts, 9(3), 206-216.",
    "doi": "10.1037/a0038814",
-   "cited_by": 139,
+   "cited_by": 140,
    "openalex": "W2144479418",
    "in_orcid": true
   },
@@ -3516,8 +3518,8 @@
    "if": "1.311",
    "text": "Carbon, C. C. & Hesslinger, V. M. (2013). Da Vinci’s Mona Lisa entering the next dimension. Perception, 42(8), 887-893.",
    "doi": "10.1068/p7524",
-   "cited_by": 19,
-   "oa_url": "https://doi.org/10.1068/p7524",
+   "cited_by": 20,
+   "oa_url": "https://journals.sagepub.com/doi/pdf/10.1068/p7524",
    "openalex": "W1987651061",
    "in_orcid": true
   },
@@ -3609,7 +3611,7 @@
    "if": "2.843",
    "text": "Raab, M., Ortlieb, S., Guthmann, K., Auer, N., & Carbon, C. C. (2013). Thirty shades of truth: Conspiracy theories as stories of individuation, not of pathological delusion. Frontiers in Personality Science and Individual Differences, 4(406), 1-9.",
    "doi": "10.3389/fpsyg.2013.00406",
-   "cited_by": 99,
+   "cited_by": 100,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00406/pdf",
    "openalex": "W2096595004",
    "in_orcid": true
@@ -3646,7 +3648,7 @@
    "title": "Face adaptation effects: Reviewing the impact of adapting information, time, and transfer",
    "text": "Strobach, T., & Carbon, C. C. (2013). Face adaptation effects: Reviewing the impact of adapting information, time, and transfer. Frontiers in Perception Science, 4(318), 1-12.",
    "doi": "10.3389/fpsyg.2013.00318",
-   "cited_by": 47,
+   "cited_by": 48,
    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00318/pdf",
    "openalex": "W1999200948",
    "in_orcid": true
@@ -4006,7 +4008,7 @@
    "if": "2.114",
    "text": "Blijlevens, J., Mugge, R., Carbon, C. C., & Schoormans, J. P. L. (2012). Aesthetic appraisal of product designs: Independent effects of typicality and arousal. British Journal of Psychology, 103, 44-57.",
    "doi": "10.1111/j.2044-8295.2011.02038.x",
-   "cited_by": 193,
+   "cited_by": 194,
    "openalex": "W1930399876",
    "in_orcid": true
   },
@@ -4152,7 +4154,7 @@
    "title": "Peer mentoring styles and their contribution to academic success among mentees: A person-oriented study in higher education",
    "text": "Leidenfrost, B., Strassnig, B., Schabmann, A., Spiel, C., & Carbon, C. C. (2011). Peer mentoring styles and their contribution to academic success among mentees: A person-oriented study in higher education. Mentoring & Tutoring: Partnership in Learning, 19(3), 347-364. {n.a.}",
    "doi": "10.1080/13611267.2011.597122",
-   "cited_by": 120,
+   "cited_by": 121,
    "openalex": "W2130933323",
    "in_orcid": true
   },
@@ -4206,7 +4208,7 @@
    "if": "2.947",
    "text": "Carbon, C. C., & Ditye, T. (2011). Sustained effects of adaptation on the perception of familiar faces. Journal of Experimental Psychology: Human Performance and Perception, 37(3), 615-625.",
    "doi": "10.1037/a0019949",
-   "cited_by": 79,
+   "cited_by": 80,
    "openalex": "W2111741245",
    "in_orcid": true
   },
@@ -4278,7 +4280,7 @@
    "if": "4.351",
    "text": "Gattol, V., Sääksjärvi, M. C., & Carbon, C. C. (2011). Extending the Implicit Association Test (IAT): Assessing consumer attitudes based on multi-dimensional implicit associations. PLoS One, 6(1), 1-11.",
    "doi": "10.1371/journal.pone.0015849",
-   "cited_by": 73,
+   "cited_by": 74,
    "oa_url": "https://doi.org/10.1371/journal.pone.0015849",
    "openalex": "W2093530984",
    "in_orcid": true
@@ -4405,7 +4407,7 @@
    "if": "2.155",
    "text": "Carbon, C. C. (2010). The cycle of preference: Long-term dynamics of design properties. Acta Psychologica, 134(2), 233-244.",
    "doi": "10.1016/j.actpsy.2010.02.004",
-   "cited_by": 185,
+   "cited_by": 186,
    "openalex": "W2028006503",
    "in_orcid": true
   },
@@ -4422,7 +4424,7 @@
    "title": "Laying eyes on headlights: Eye movements reveal facial features in cars",
    "if": "0.631",
    "text": "Windhager, S., Hutzler, F., Carbon, C. C., Oberzaucher, E., Schaefer, K., Thorstensen, T., Leder, H., & Grammer, K. (2010). Laying eyes on headlights: Eye movements reveal facial features in cars. Collegium Antropologicum, 34(3), 1075-1080.",
-   "cited_by": 59,
+   "cited_by": 60,
    "oa_url": "https://hrcak.srce.hr/file/89539",
    "openalex": "W2097825440",
    "in_orcid": true
@@ -4701,7 +4703,7 @@
    "if": "n.a.",
    "text": "Carbon, C. C. (2007). Autobahn People: Distance estimations between German cities biased by social factors and the Autobahn. Lecture Notes in Artificial Intelligence, 4387, 489-500.",
    "doi": "10.1007/978-3-540-75666-8_28",
-   "cited_by": 7,
+   "cited_by": 8,
    "openalex": "W1564380076",
    "in_orcid": true
   },
@@ -4826,7 +4828,7 @@
    "if": "2.094",
    "text": "Leder, H., Carbon, C. C., & Ripsas, A. (2006). Entitling art: Influence of title information on understanding and appreciation of paintings. Acta Psychologica, 121(2), 176-198.",
    "doi": "10.1016/j.actpsy.2005.08.005",
-   "cited_by": 398,
+   "cited_by": 399,
    "openalex": "W2138881701",
    "in_orcid": true
   },
@@ -4914,7 +4916,7 @@
    "if": "1.028",
    "text": "Leder, H., & Carbon, C. C. (2005). Dimensions in appreciation of car interior design. Applied Cognitive Psychology, 19(5), 603-618.",
    "doi": "10.1002/acp.1088",
-   "cited_by": 231,
+   "cited_by": 232,
    "openalex": "W2121141250",
    "in_orcid": true
   },
@@ -9145,7 +9147,7 @@
    "title": "Empirical Aesthetics: In quest of a clear terminology and valid methodology",
    "text": "Carbon, C. C. (2018). Empirical Aesthetics: In quest of a clear terminology and valid methodology. In Kapoula, Z., Volle, E., Renoult, J., & Andreatta, M. (Eds.), Exploring Transdisciplinarity in Art and Sciences (S. 107-119). Heidelberg: Springer Nature.",
    "doi": "10.1007/978-3-319-76054-4_5",
-   "cited_by": 25,
+   "cited_by": 24,
    "oa_url": "https://zenodo.org/record/3503645",
    "openalex": "W2888603043"
   },
