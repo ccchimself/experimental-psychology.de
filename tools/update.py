@@ -425,7 +425,28 @@ def orcid_details(http: Http, put_codes: list[int]):
 # ----------------------------------------------------------------------------
 OA_SELECT = ("id,doi,title,display_name,publication_year,publication_date,type,"
              "primary_location,best_oa_location,open_access,cited_by_count,authorships,biblio,is_retracted,"
-             "fwci,citation_normalized_percentile,topics")
+             "fwci,citation_normalized_percentile,topics,keywords,abstract_inverted_index")
+
+# Abstracts are kept only as an unordered list of content words (enough for the
+# topic search on the homepage, but not the publisher's text itself).
+_ABS_STOP = set("""about above after again against also among and any are because been before being below between
+both but can could did does doing down during each from further had has have having here into its itself just more
+most not now off once only other our out over own same should some such than that the their them then there these
+they this those through too under until very was were what when where which while who whom why will with would you
+your may might must shall upon via thus however therefore whereas although within without yet also""".split())
+
+
+def _abstract_terms(inv) -> str:
+    if not isinstance(inv, dict) or not inv:
+        return ""
+    words = []
+    for word, pos in inv.items():
+        wd = re.sub(r"[^\w-]", "", str(word).lower()).strip("-_")
+        if len(wd) < 3 or wd.isdigit() or wd in _ABS_STOP or wd.startswith(("http", "www")):
+            continue
+        words.extend([wd] * max(1, len(pos or [])))
+    words.sort()
+    return " ".join(words[:600])
 
 
 def _oa_work(w):
@@ -463,7 +484,9 @@ def _oa_work(w):
         "authors": authors, "retracted": bool(w.get("is_retracted")),
         "countries": sorted(countries), "fwci": w.get("fwci"),
         "top1": bool(pct.get("is_in_top_1_percent")), "top10": bool(pct.get("is_in_top_10_percent")),
-        "topics": topics}
+        "topics": topics,
+        "keywords": [k["display_name"] for k in (w.get("keywords") or [])[:8] if k.get("display_name")],
+        "abstract_terms": _abstract_terms(w.get("abstract_inverted_index"))}
 
 
 def update_openalex(http: Http):

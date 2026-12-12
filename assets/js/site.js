@@ -387,3 +387,358 @@
     }
   });
 })();
+
+/* ------------------------------------------------------------ ask: papers on a topic
+   Ranks CCC's publications by the words a question shares with their titles,
+   OpenAlex keywords and topics, and abstracts (BM25 with field weights, English
+   stemming, a few German translations and synonyms from his research fields).
+   Runs entirely in the browser; the question is never sent anywhere. */
+(function () {
+  var row = document.getElementById("ask");
+  if (!row || !window.fetch || !String.prototype.normalize) return;
+  row.hidden = false;
+  var form = row.querySelector(".ask-form"), input = row.querySelector("#ask-q");
+  var status = row.querySelector(".ask-status"), list = row.querySelector(".ask-results");
+  var moreP = row.querySelector(".ask-more"), moreBtn = moreP.querySelector("button");
+  var STEP = 8, MAX = 30, YEAR = new Date().getFullYear();
+  var index = null, pending = null, hits = [], shown = 0, lastQ = null, timer = 0;
+
+  /* ---- words ---- */
+  function fold(s) {
+    return String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+      .replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  var SPELL = {};
+  ("colour:color colours:colors behaviour:behavior behavioural:behavioral flavour:flavor flavours:flavors " +
+   "favour:favor favourite:favorite humour:humor labour:labor honour:honor neighbour:neighbor centre:center " +
+   "theatre:theater grey:gray analyse:analyze analysed:analyzed programme:program recognise:recognize " +
+   "recognised:recognized recognising:recognizing realise:realize organise:organize organisation:organization " +
+   "categorise:categorize categorisation:categorization characterise:characterize generalise:generalize " +
+   "visualise:visualize visualisation:visualization emphasise:emphasize optimise:optimize minimise:minimize " +
+   "maximise:maximize standardise:standardize modelling:modeling labelling:labeling judgement:judgment " +
+   "judgements:judgments ageing:aging aesthetic:aesthetic esthetic:aesthetic esthetics:aesthetics"
+  ).split(" ").forEach(function (p) { p = p.split(":"); SPELL[p[0]] = p[1]; });
+
+  var STOP = {};
+  ("a about above after again against all also am an and any are as at be because been before being below " +
+   "between both but by can cannot could did do does doing done down during each either etc few for from " +
+   "further get gets getting got had has have having he her here hers him himself his how however i if in " +
+   "into is it its itself just let me more most my myself no nor not now of off on once only or other others " +
+   "our ours out over own per perhaps rather same she should so some such than that the their theirs them " +
+   "then there these they this those though through thus to too under until up upon us very via was we were " +
+   "what whatever when where whether which while who whom whose why will with within without would you your " +
+   "yours make makes made interested know knowing tell show find finding look looking search searching want " +
+   "wants wanted wish need needs please give recommend recommended recommendation recommendations suggest " +
+   "something anything thing things topic topics field fields area areas kind kinds sort lot lots much many " +
+   "maybe really actually particular particularly specific specifically regarding concerning paper papers " +
+   "article articles publication publications publish published research researcher researchers study studies " +
+   "studied work works working read way ways ccc carbon claus christian prof professor dr " +
+   "aber alle allem allen aller alles als also am an andere anderen auch auf aus bei beim bin bis bist bitte da " +
+   "damit dann das dass daß dein deine dem den denn der des dich die dies diese diesem diesen dieser dieses dir " +
+   "doch dort du durch ein eine einem einen einer eines er es etwas euch für gegen gibt habe haben hat hatte " +
+   "hier ich ihm ihn ihr ihre im ins ist ja jede jedem jeden jeder jedes kann kein keine können man mehr mein " +
+   "meine mich mir mit möchte muss nach nicht nichts noch nur ob oder ohne sehr sein seine sich sie sind " +
+   "solche über um und uns unser unter viel vom von vor war waren warum was weil welche welchem welchen " +
+   "welcher welches wenn wer werden wie wieso weshalb wir wird wo wollen würde zu zum zur zwischen interessiere " +
+   "interessiert interessieren interesse gerne gern wissen lesen studie studien forschung thema themen arbeiten mal"
+  ).split(" ").forEach(function (w) { STOP[fold(w)] = 1; });
+
+  /* Porter stemmer (M. F. Porter, 1980) */
+  var stem = (function () {
+    var s2 = { ational: "ate", tional: "tion", enci: "ence", anci: "ance", izer: "ize", bli: "ble", alli: "al",
+      entli: "ent", eli: "e", ousli: "ous", ization: "ize", ation: "ate", ator: "ate", alism: "al",
+      iveness: "ive", fulness: "ful", ousness: "ous", aliti: "al", iviti: "ive", biliti: "ble", logi: "log" };
+    var s3 = { icate: "ic", ative: "", alize: "al", iciti: "ic", ical: "ic", ful: "", ness: "" };
+    var c = "[^aeiou]", v = "[aeiouy]", C = c + "[^aeiouy]*", V = v + "[aeiou]*";
+    var mgr0 = new RegExp("^(" + C + ")?" + V + C), meq1 = new RegExp("^(" + C + ")?" + V + C + "(" + V + ")?$");
+    var mgr1 = new RegExp("^(" + C + ")?" + V + C + V + C), sv = new RegExp("^(" + C + ")?" + v);
+    var cvc = new RegExp("^" + C + v + "[^aeiouwxy]$");
+    var memo = {};
+    return function (w) {
+      if (w.length < 3) return w;
+      if (memo[w]) return memo[w];
+      var orig = w, fp, st, re, y = w.charAt(0) === "y";
+      if (y) w = "Y" + w.slice(1);
+      if (/^(.+?)(ss|i)es$/.test(w)) w = w.replace(/^(.+?)(ss|i)es$/, "$1$2");
+      else if (/^(.+?)([^s])s$/.test(w)) w = w.replace(/^(.+?)([^s])s$/, "$1$2");
+      if ((fp = /^(.+?)eed$/.exec(w))) { if (mgr0.test(fp[1])) w = w.slice(0, -1); }
+      else if ((fp = /^(.+?)(ed|ing)$/.exec(w)) && sv.test(fp[1])) {
+        w = fp[1];
+        if (/(at|bl|iz)$/.test(w)) w += "e";
+        else if (/([^aeiouylsz])\1$/.test(w)) w = w.slice(0, -1);
+        else if (cvc.test(w)) w += "e";
+      }
+      if ((fp = /^(.+?)y$/.exec(w)) && sv.test(fp[1])) w = fp[1] + "i";
+      re = /^(.+?)(ational|tional|enci|anci|izer|bli|alli|entli|eli|ousli|ization|ation|ator|alism|iveness|fulness|ousness|aliti|iviti|biliti|logi)$/;
+      if ((fp = re.exec(w)) && mgr0.test(fp[1])) w = fp[1] + s2[fp[2]];
+      re = /^(.+?)(icate|ative|alize|iciti|ical|ful|ness)$/;
+      if ((fp = re.exec(w)) && mgr0.test(fp[1])) w = fp[1] + s3[fp[2]];
+      re = /^(.+?)(al|ance|ence|er|ic|able|ible|ant|ement|ment|ent|ou|ism|ate|iti|ous|ive|ize)$/;
+      if ((fp = re.exec(w))) { if (mgr1.test(fp[1])) w = fp[1]; }
+      else if ((fp = /^(.+?)(s|t)(ion)$/.exec(w))) { st = fp[1] + fp[2]; if (mgr1.test(st)) w = st; }
+      if ((fp = /^(.+?)e$/.exec(w))) {
+        st = fp[1];
+        if (mgr1.test(st) || (meq1.test(st) && !cvc.test(st))) w = st;
+      }
+      if (/ll$/.test(w) && mgr1.test(w)) w = w.slice(0, -1);
+      if (y) w = "y" + w.slice(1);
+      return (memo[orig] = w);
+    };
+  })();
+
+  function tokens(s) {
+    var out = [], raw = fold(s).split(/[^a-z0-9]+/);
+    for (var i = 0; i < raw.length; i++) if (raw[i]) out.push(SPELL[raw[i]] || raw[i]);
+    return out;
+  }
+  function terms(s) {        // content words of a text, stemmed, in order
+    var out = [], t = tokens(s);
+    for (var i = 0; i < t.length; i++) {
+      var w = t[i];
+      if (w.length < 2 || STOP[w] || /^\d+$/.test(w)) continue;
+      out.push(stem(w));
+    }
+    return out;
+  }
+
+  /* related words: [weight, words that belong together] (German words are translations) */
+  var RELATED = [
+    [.9, "perception perceive perceived perceptual percept"], [.9, "recognition recognize recognizing"],
+    [.9, "face faces facial"], [.9, "illusion illusions illusory"], [.9, "conspiracy conspiracies conspiratorial conspiracist"],
+    [.8, "art arts artwork artworks artistic artist artists painting paintings"], [.85, "innovation innovative innovativeness novelty novel"],
+    [.9, "attractiveness attractive attraction"], [.9, "emotion emotions emotional"], [.9, "symmetry symmetrical"],
+    [.9, "expertise expert experts"], [.85, "haptic haptics tactile touch"], [.85, "auditory sound sounds acoustic"],
+    [.9, "music musical"], [.9, "car cars automotive automobile vehicle vehicles"], [.85, "map maps mapping cartography cartographic"],
+    [.85, "typography typeface typefaces font fonts"], [.85, "taste gustatory flavor flavors"], [.8, "food foods eating"],
+    [.9, "child children kids"], [.85, "teaching education educational learning students"], [.9, "statistics statistical"],
+    [.85, "memory memories remember"], [.9, "attention attentional"], [.9, "museum museums gallery exhibition"],
+    [.9, "pandemic covid coronavirus corona"], [.85, "misinformation disinformation"], [.85, "belief beliefs believe"],
+    [.9, "prosopagnosia prosopagnosic"], [.9, "shape shapes"], [.85, "space spatial"], [.9, "stutter stuttering"],
+    [.9, "creativity creative"], [.85, "familiarity familiar exposure"], [.9, "ambiguity ambiguous"],
+    [.85, "eye eyes gaze"], [.6, "beauty beautiful aesthetic aesthetics attractiveness liking appreciation preference"],
+    [.6, "design product products"], [.6, "innovation creativity"], [.55, "emotion affect expression"],
+    [.9, "gesicht gesichter face"], [.9, "gesichtsblindheit prosopagnosie prosopagnosia"], [.9, "wahrnehmung wahrnehmen perception"],
+    [.9, "kunst kunstwerk kunstwerke malerei gemaelde art artwork painting"], [.9, "schoenheit schoen beauty beautiful"],
+    [.9, "aesthetik aesthetisch aesthetic"], [.8, "gefallen gefaellt liking preference"], [.9, "auto autos fahrzeug fahrzeuge car vehicle"],
+    [.9, "maske masken mask"], [.9, "gefuehl gefuehle emotionen emotion"], [.9, "verschwoerung verschwoerungen verschwoerungstheorie verschwoerungstheorien conspiracy"],
+    [.9, "taeuschung taeuschungen illusion"], [.9, "mond moon"], [.9, "musik music"], [.85, "klang geraeusch geraeusche auditory sound"],
+    [.9, "geschmack schmecken taste"], [.85, "essen lebensmittel nahrung food"], [.9, "bier beer"], [.9, "wein wine"],
+    [.85, "neuheit innovationen innovation novelty"], [.9, "kreativitaet kreativ creativity"], [.9, "farbe farben color"],
+    [.85, "tasten tastsinn haptik haptic touch"], [.9, "karte karten landkarte map"], [.85, "raum raeumlich spatial space"],
+    [.85, "gedaechtnis erinnerung memory"], [.9, "aufmerksamkeit attention"], [.85, "erkennen erkennung recognition"],
+    [.9, "kinder kind children"], [.9, "stottern stuttering"], [.85, "sprache language speech"], [.85, "schrift schriftart typography font"],
+    [.85, "lehre lernen studierende teaching learning"], [.9, "statistik statistics"], [.9, "nachhaltigkeit nachhaltig sustainability"],
+    [.85, "bewegung motion movement"], [.85, "mode kleidung fashion clothing"], [.85, "werbung advertising"], [.9, "museen ausstellung museum exhibition"]
+  ];
+  var PHRASES = [["face blindness", "prosopagnosia"], ["fake news", "misinformation"]];   // two words, one meaning
+  var REL = {}, PHR = [];
+  RELATED.forEach(function (g) {
+    var st = terms(g[1]);
+    st.forEach(function (a) {
+      st.forEach(function (b) {
+        if (a === b) return;
+        var list = REL[a] || (REL[a] = {});
+        list[b] = Math.max(list[b] || 0, g[0]);
+      });
+    });
+  });
+  PHRASES.forEach(function (p) { PHR.push([terms(p[0]), terms(p[1])]); });
+
+  /* ---- index ---- */
+  function count(list) { var m = {}; for (var i = 0; i < list.length; i++) m[list[i]] = (m[list[i]] || 0) + 1; return m; }
+  function prep(data) {
+    var docs = data.docs || [], df = {}, sum = 0;
+    docs.forEach(function (d) {
+      var t = terms(d.t), k = terms(d.k), w = terms(d.w), v = terms(d.v);
+      d._seq = t;
+      d._f = { t: count(t), k: count(k), w: count(w), v: count(v) };
+      d._len = 3 * t.length + 2 * k.length + w.length + 0.5 * v.length;
+      sum += d._len;
+      var seen = {};
+      [t, k, w, v].forEach(function (l) { l.forEach(function (x) { if (!seen[x]) { seen[x] = 1; df[x] = (df[x] || 0) + 1; } }); });
+    });
+    index = { docs: docs, df: df, n: docs.length, avg: sum / Math.max(1, docs.length), vocab: Object.keys(df) };
+  }
+  function idf(t) {           // rare words tell more about a topic than common ones
+    var n = index.df[t] || 0;
+    return Math.pow(Math.log(1 + (index.n - n + 0.5) / (n + 0.5)), 1.3);
+  }
+
+  /* ---- question -> groups of weighted stems ---- */
+  function parse(q) {
+    var raw = tokens(q), groups = [], seen = {};
+    for (var i = 0; i < raw.length; i++) {
+      var w = raw[i];
+      if (w === "like" && i > 0 && /^(would|d|i)$/.test(raw[i - 1]) && raw[i + 1] === "to") continue;
+      if (w.length < 2 || STOP[w] || /^\d+$/.test(w)) continue;
+      var s = stem(w);
+      if (seen[s]) continue;
+      seen[s] = 1;
+      groups.push({ word: w, stem: s, terms: {} });
+    }
+    for (var k = 0; k + 1 < groups.length; k++) {          // "face blindness" means prosopagnosia
+      PHR.forEach(function (p) {
+        if (groups[k + 1] && groups[k].stem === p[0][0] && groups[k + 1].stem === p[0][1]) {
+          groups.splice(k, 2, { word: groups[k].word + " " + groups[k + 1].word, stem: p[1][0], terms: {} });
+          groups[k].terms[p[0][0]] = 0.3;
+        }
+      });
+    }
+    groups.forEach(function (g) {
+      for (var t in g.terms) if (!index.df[t]) delete g.terms[t];
+      if (index.df[g.stem]) g.terms[g.stem] = 1;
+      var rel = REL[g.stem] || {};
+      for (var b in rel) if (index.df[b]) g.terms[b] = Math.max(g.terms[b] || 0, rel[b]);
+      if (!Object.keys(g.terms).length && g.stem.length >= 4) {      // unknown word: try longer forms
+        var n = 0;
+        for (var j = 0; j < index.vocab.length && n < 8; j++)
+          if (index.vocab[j].indexOf(g.stem) === 0) { g.terms[index.vocab[j]] = 0.7; n++; }
+      }
+      g.weight = 0;
+      for (var t2 in g.terms) g.weight = Math.max(g.weight, g.terms[t2] * idf(t2));
+    });
+    return groups;
+  }
+
+  function search(q) {
+    var all = parse(q), groups = all.filter(function (g) { return g.weight > 0; });
+    if (!groups.length) return { words: all, hits: [], full: true };
+    var k1 = 1.2, b = 0.45, out = [], total = 0, best = 0;
+    groups.forEach(function (g) { total += g.weight; });
+    index.docs.forEach(function (d, di) {
+      var s = 0, cover = 0, hit = [], f = d._f, lnorm = k1 * (1 - b + b * d._len / index.avg);
+      groups.forEach(function (g) {
+        var top = 0, sum = 0;
+        for (var t in g.terms) {
+          var tf = 3 * (f.t[t] || 0) + 2 * (f.k[t] || 0) + (f.w[t] || 0) + 0.5 * (f.v[t] || 0);
+          if (!tf) continue;
+          var x = g.terms[t] * idf(t) * tf * (k1 + 1) / (tf + lnorm);
+          sum += x; if (x > top) top = x;
+        }
+        if (top) { s += top + 0.3 * (sum - top); cover += g.weight; hit.push(g); }
+      });
+      if (!s) return;
+      for (var i = 0; i + 1 < groups.length; i++) {       // words that stand together in the title
+        var a = groups[i].stem, c = groups[i + 1].stem, seq = d._seq;
+        for (var j = 0; j + 1 < seq.length; j++)
+          if (seq[j] === a && seq[j + 1] === c) { s += 0.5 * (idf(a) + idf(c)); break; }
+      }
+      s *= 0.35 + 0.65 * cover / total;                   // covering the rare, telling words counts most
+      s *= 1 + 0.06 * Math.log(1 + (d.c || 0));          // a slight preference for well-cited papers
+      out.push([s, di, cover / total, hit]);
+    });
+    out.sort(function (x, y) { return y[0] - x[0]; });
+    if (!out.length) return { words: groups, hits: [], full: true };
+    var lead = out[0], used = groups.filter(function (g) { return lead[3].indexOf(g) >= 0; });
+    out = out.filter(function (x) { return x[0] >= 0.25 * lead[0]; }).slice(0, MAX);
+    return { words: lead[2] >= 0.6 ? used : groups, hits: out, full: lead[2] >= 0.6 };
+  }
+
+  /* ---- results ---- */
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function link(href, text) { var a = el("a", null, text); a.href = href; return a; }
+  function rate(c, y) {
+    var r = c / Math.max(1, YEAR - y + 1);
+    return r >= 10 ? String(Math.round(r)) : (Math.round(r * 10) / 10).toLocaleString("en");
+  }
+  function item(d) {
+    var li = el("li", "pub ask-hit"), p = el("p", "pub-title");
+    p.appendChild(d.u ? link(d.u, d.t) : document.createTextNode(d.t));
+    li.appendChild(p);
+    if (d.a && d.a.length) {
+      p = el("p", "pub-authors");
+      var names = d.a.slice(), etal = names[names.length - 1] === "et al.";
+      if (etal) names.pop();
+      names.forEach(function (n, i) {
+        if (i) p.appendChild(document.createTextNode(i === names.length - 1 && !etal ? " & " : ", "));
+        p.appendChild(/^Carbon,/.test(n) ? el("span", "me", n) : document.createTextNode(n));
+      });
+      p.appendChild(document.createTextNode((etal ? " et al." : "") + " (" + (d.y || d.s || "n.d.") + ")"));
+      li.appendChild(p);
+    }
+    p = el("p", "pub-venue");
+    if (d.ty !== "Journal article") p.appendChild(document.createTextNode(d.ty + (d.v ? ", " : "")));
+    if (d.v) p.appendChild(el("i", null, d.v));
+    li.appendChild(p);
+    var data = el("p", "ask-data"), part;
+    if (d.c != null) {
+      part = el("span"); part.appendChild(el("span", "k", "Citations")); part.appendChild(document.createTextNode(String(d.c)));
+      if (d.c > 0 && d.y) part.appendChild(el("span", "r", ", " + rate(d.c, d.y) + " a year"));
+      data.appendChild(part);
+    }
+    if (d.oa === 1 || d.oa === 0) {
+      part = el("span"); part.appendChild(el("span", "k", "Open access"));
+      part.appendChild(d.oa === 1 && d.o ? link(d.o, "yes") : el("span", d.oa ? null : "no", d.oa ? "yes" : "no"));
+      data.appendChild(part);
+    }
+    if (d.d) {
+      part = el("span"); part.appendChild(el("span", "k", "DOI")); part.appendChild(link("https://doi.org/" + d.d, d.d));
+      data.appendChild(part);
+    }
+    if (data.childNodes.length) li.appendChild(data);
+    return li;
+  }
+  function render(reset) {
+    if (reset) { list.textContent = ""; shown = 0; }
+    var end = Math.min(hits.length, shown + STEP), frag = document.createDocumentFragment();
+    for (var i = shown; i < end; i++) frag.appendChild(item(index.docs[hits[i][1]]));
+    list.appendChild(frag);
+    shown = end;
+    moreP.hidden = shown >= hits.length;
+  }
+  function say(parts) {          // parts: strings, or [text] for emphasis
+    status.textContent = "";
+    parts.forEach(function (x) { status.appendChild(typeof x === "string" ? document.createTextNode(x) : el("b", null, x[0])); });
+  }
+  function show(q) {
+    var r = search(q);
+    hits = r.hits;
+    render(true);
+    if (!r.words.length) { say(["Please describe a topic in a few words, for example faces, art, design or illusions."]); return; }
+    if (!hits.length) { say(["No publication matches these words. Try other or fewer words, for example faces, art, design or illusions."]); return; }
+    var words = [];
+    r.words.forEach(function (g, i) { if (i) words.push(i === r.words.length - 1 ? (r.full ? " and " : " or ") : ", "); words.push([g.word]); });
+    if (r.full || r.words.length < 2) {
+      say([hits.length === 1 ? "One paper" : hits.length + (hits.length === MAX ? " best papers" : " papers"), " on "]
+        .concat(words, [", best match first."]));
+    } else {
+      say(["No paper covers your whole question. These share some of its words: "].concat(words, [", best match first."]));
+    }
+  }
+
+  function load() {
+    if (!pending) {
+      pending = fetch(row.getAttribute("data-index")).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(prep).catch(function (e) { pending = null; throw e; });
+    }
+    return pending;
+  }
+  function run(q, now) {
+    q = (q || "").trim();
+    if (q === lastQ) return;
+    lastQ = q;
+    if (!q) { hits = []; render(true); status.textContent = ""; return; }
+    if (!index) status.textContent = "Loading the list of publications…";
+    load().then(function () { if (q === lastQ) show(q); }, function () {
+      status.textContent = "The list of publications could not be loaded. Please try again later.";
+      lastQ = null;
+    });
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); clearTimeout(timer); run(input.value, true); });
+  input.addEventListener("input", function () {
+    clearTimeout(timer);
+    var q = input.value;
+    timer = setTimeout(function () { if (q.trim().length >= 3 || !q.trim()) run(q); }, 350);
+  });
+  input.addEventListener("focus", function () { load().catch(function () {}); }, { once: true });
+  row.querySelectorAll(".ask-examples button").forEach(function (b) {
+    b.addEventListener("click", function () { input.value = b.textContent.trim(); run(input.value, true); });
+  });
+  moreBtn.addEventListener("click", function () { render(false); });
+
+  var start = new URLSearchParams(location.search).get("ask");       // shareable: ?ask=your+question
+  if (start) { input.value = start; run(start, true); setTimeout(function () { row.scrollIntoView(); }, 0); }
+})();

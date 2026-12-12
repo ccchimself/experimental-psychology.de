@@ -136,6 +136,28 @@
       <p class="section-intro">{{ n_total }} publications since 2004, {{ n_journal }} of them peer-reviewed journal articles, and {{ n_conf }} conference contributions.{% if downloads.pubs %} <a href="{{ downloads.pubs.file }}">Complete list as PDF</a>.{% endif %}</p>
     </div>
 
+    {% if ask %}
+    <div class="row" id="ask" data-index="{{ ask.url }}" hidden>
+      <h3 class="row-label">Ask<small>Papers on your topic</small></h3>
+      <div class="row-body">
+        <form class="ask-form" role="search">
+          <label class="vh" for="ask-q">Describe what you would like to read about</label>
+          <input id="ask-q" name="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false"
+                 placeholder="What would you like to read about?">
+          <button class="ask-go" type="submit">Find papers</button>
+        </form>
+        <p class="ask-examples"><span>For example</span>
+          <button type="button">How do face masks change the way we read emotions?</button>
+          <button type="button">What makes a car design look innovative?</button>
+          <button type="button">Why do people believe in conspiracy theories?</button>
+        </p>
+        <p class="ask-status" aria-live="polite"></p>
+        <ol class="pubs ask-results"></ol>
+        <p class="ask-more" hidden><button class="btn" type="button">Show more</button></p>
+        <p class="ask-note">Ranked by the words your question shares with the titles, keywords and abstracts of {{ ask.n }} publications. What you type stays in your browser.</p>
+      </div>
+    </div>
+    {% endif %}
 
     {% if selected %}
     <div class="row">

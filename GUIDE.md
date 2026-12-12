@@ -15,6 +15,7 @@ to your ALL-INKL web space. You maintain almost nothing by hand.
 | Top-1 % / top-10 % papers, co-author countries, open-access share | OpenAlex | Nothing |
 | Scientometrics section: citations, journals pie chart, topic network, co-author network, world map | Google Scholar, OpenAlex (topics, countries) and your Word list (journals, co-authors) | Nothing; journal names are merged ignoring case and punctuation, so fix misspellings in the Word list |
 | Journal articles per year, number of co-authors | Your Word list | Nothing |
+| “Ask” box (papers on a topic, with citations, open access and DOI) | Your Word list, plus OpenAlex keywords, topics, abstracts and citation counts | Nothing |
 | Press and news | The department news feed on uni-bamberg.de (`/allgpsych/news/`) | Nothing, as long as the department posts the item there |
 | Podcast | The Psychokalypse RSS feed | Nothing |
 | Talks | “Invited presentations” and “Public symposiums” in the Word list | Nothing |
@@ -52,6 +53,23 @@ appear after the next weekly run, or right away if you press *Run workflow*.
 Everything on the website, in a shared sheet and in the public repository can
 be read by anyone. Keep internal figures (for example grant amounts) and
 private details out of it.
+
+## The “Ask” box
+
+At the top of *Publications*, visitors describe a topic in a sentence (in
+English or German) and get your papers on it, best match first, each with
+citations (also per year), open access and DOI. The ranking works with the
+words the question shares with titles, OpenAlex keywords and topics, and
+abstracts; related words from your fields count too (for example “face
+blindness” finds prosopagnosia, “Kunst” finds art). It runs in the visitor's
+browser, so questions are never sent anywhere, and it needs no account or
+paid service.
+
+A question can be shared as a link:
+`https://www.experimental-psychology.de/?ask=face+masks+and+emotions`.
+
+Abstracts are stored only as an unordered list of words (`data/openalex.json`),
+enough for matching without republishing the publishers' text.
 
 ## Let ORCID fill itself
 
@@ -169,7 +187,7 @@ Auftragsverarbeitung).
 
 A red cross in the *Actions* tab means one run failed. The site stays as it
 was. Open the run to see which step failed. The upload step ends with one
-clear line, for example “Cannot reach the server” or “Login failed”, which
+clear line, for example “Cannot reach the server” or “Login rejected”, which
 names the secret to check. Otherwise the cause is usually a temporarily
 unavailable API, and the next run fixes itself. If the Word list cannot be read
 (for example after a big layout change), the previous version is kept and the

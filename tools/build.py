@@ -24,6 +24,7 @@ DATA = ROOT / "data"
 OUT = ROOT / "_site"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import netgraph  # noqa: E402
+import ask as askindex  # noqa: E402
 import publist  # noqa: E402
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -766,6 +767,9 @@ def main():
            "last": (eps[0]["date"][:4] if eps and eps[0].get("date") else (podcast.get("last") or "")[:4])}
 
     updated = meta.get("checked_at") or dt.datetime.now(dt.timezone.utc).isoformat()
+    ask_built = _safe(lambda: askindex.build_index(pubs_raw, oa), "ask index")
+    ask = ({"url": f"assets/data/ask-index.json?v={askindex.version(ask_built[0])}", "n": ask_built[1]}
+           if ask_built else None)
     ctx = dict(
         cfg=cfg, p=prof, links=links, link_groups=link_groups, facts=facts,
         pos_current=pos_current, pos_past=pos_past, pos_edu=pos_edu,
@@ -789,7 +793,7 @@ def main():
         peoplenet=_safe(lambda: netgraph.coauthor_graph(pubs_raw), "co-author network"),
         updated=fmt_date(updated[:10]), updated_iso=updated[:10],
         year=dt.date.today().year, today=today, kanizsa=kanizsa_svg(),
-        asset_v=asset_versions(),
+        asset_v=asset_versions(), ask=ask,
     )
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
@@ -803,6 +807,9 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns("map"))
+    if ask_built:                     # data for the "Ask" box (loaded only when a visitor uses it)
+        (OUT / "assets" / "data").mkdir(parents=True, exist_ok=True)
+        (OUT / "assets" / "data" / "ask-index.json").write_text(ask_built[0], encoding="utf-8")
 
     # PDF downloads (CV, publication list)
     ctx["downloads"] = {}
