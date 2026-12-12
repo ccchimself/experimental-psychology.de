@@ -711,6 +711,9 @@ a.org-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 .ask-status { font-family: var(--display); font-size: var(--s-1); color: var(--mute); margin-top: 1.4rem; min-height: 1.4em; }
 .ask-status b { font-weight: 400; color: var(--ink); }
 .ask-status:empty { min-height: 0; margin-top: 0; }
+.ask-ai { font-family: var(--display); font-size: var(--s-1); color: var(--mute); margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.ask-ai[hidden] { display: none; }
+.ask-ai button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .ask-results:empty { display: none; }
 .ask-results { margin-top: .4rem; }
 .ask-data { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; margin-top: .45rem; font-family: var(--display); font-size: var(--s-1); }

@@ -152,9 +152,10 @@
           <button type="button">Why do people believe in conspiracy theories?</button>
         </p>
         <p class="ask-status" aria-live="polite"></p>
+        <p class="ask-ai" hidden></p>
         <ol class="pubs ask-results"></ol>
         <p class="ask-more" hidden><button class="btn" type="button">Show more</button></p>
-        <p class="ask-note">Ranked by the words your question shares with the titles, keywords and abstracts of {{ ask.n }} publications. What you type stays in your browser.</p>
+        <p class="ask-note">{% if ask.ai_mb %}Ranked by meaning, with a small language model that runs in your browser (about {{ ask.ai_mb }} MB, loaded once when you first ask), and by the words your question shares with the titles, keywords and abstracts of {{ ask.n }} publications.{% else %}Ranked by the words your question shares with the titles, keywords and abstracts of {{ ask.n }} publications.{% endif %} What you type stays in your browser.</p>
       </div>
     </div>
     {% endif %}

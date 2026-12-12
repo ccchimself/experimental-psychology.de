@@ -768,8 +768,10 @@ def main():
 
     updated = meta.get("checked_at") or dt.datetime.now(dt.timezone.utc).isoformat()
     ask_built = _safe(lambda: askindex.build_index(pubs_raw, oa), "ask index")
-    ask = ({"url": f"assets/data/ask-index.json?v={askindex.version(ask_built[0])}", "n": ask_built[1]}
-           if ask_built else None)
+    ask = None
+    if ask_built:
+        ask = {"url": f"assets/data/ask-index.json?v={askindex.version(ask_built[0])}", "n": ask_built[1],
+               "ai_mb": round(askindex.ai_bytes() / 1e6) if ask_built[2] else None}
     ctx = dict(
         cfg=cfg, p=prof, links=links, link_groups=link_groups, facts=facts,
         pos_current=pos_current, pos_past=pos_past, pos_edu=pos_edu,
@@ -810,6 +812,8 @@ def main():
     if ask_built:                     # data for the "Ask" box (loaded only when a visitor uses it)
         (OUT / "assets" / "data").mkdir(parents=True, exist_ok=True)
         (OUT / "assets" / "data" / "ask-index.json").write_text(ask_built[0], encoding="utf-8")
+        if ask_built[2]:
+            (OUT / "assets" / "data" / "ask-vectors.bin").write_bytes(ask_built[2])
 
     # PDF downloads (CV, publication list)
     ctx["downloads"] = {}

@@ -436,6 +436,54 @@ they this those through too under until very was were what when where which whil
 your may might must shall upon via thus however therefore whereas although within without yet also""".split())
 
 
+def _abstract_text(inv) -> str:
+    """The abstract in reading order (used only to compute its sentence vector; never stored)."""
+    if not isinstance(inv, dict) or not inv:
+        return ""
+    pos = []
+    for word, where in inv.items():
+        for i in where or []:
+            pos.append((i, str(word)))
+    pos.sort()
+    return " ".join(w for _, w in pos)[:4000]
+
+
+def _add_vectors(works: list, prev: dict) -> None:
+    """Sentence vectors (title + abstract) for the Ask box. The abstract text is
+    dropped afterwards; only its 384 numbers are kept."""
+    old = {w.get("openalex"): w for w in (prev.get("works") or []) if w.get("openalex")}
+    todo = []
+    for w in works:
+        text = w.pop("abstract_text", "") or ""
+        o = old.get(w.get("openalex")) or {}
+        if not text:
+            if o.get("vec"):
+                w["vec"], w["vec_key"] = o["vec"], o.get("vec_key")
+            continue
+        full = (w.get("title") or "").strip() + ". " + text
+        try:
+            import ai
+            k = ai.text_key(full)
+        except Exception:
+            continue
+        if o.get("vec") and o.get("vec_key") == k:
+            w["vec"], w["vec_key"] = o["vec"], k
+        else:
+            todo.append((w, full, k))
+    if not todo:
+        return
+    try:
+        import ai
+        if not ai.available():
+            raise FileNotFoundError("model files missing in assets/ai")
+        enc = ai.Encoder()
+        for w, full, k in todo:
+            w["vec"], w["vec_key"] = ai.pack(enc.encode(full)), k
+        log(f"ai: {len(todo)} new paper vectors")
+    except Exception as exc:
+        log(f"ai: paper vectors skipped ({exc})")
+
+
 def _abstract_terms(inv) -> str:
     if not isinstance(inv, dict) or not inv:
         return ""
@@ -486,7 +534,8 @@ def _oa_work(w):
         "top1": bool(pct.get("is_in_top_1_percent")), "top10": bool(pct.get("is_in_top_10_percent")),
         "topics": topics,
         "keywords": [k["display_name"] for k in (w.get("keywords") or [])[:8] if k.get("display_name")],
-        "abstract_terms": _abstract_terms(w.get("abstract_inverted_index"))}
+        "abstract_terms": _abstract_terms(w.get("abstract_inverted_index")),
+        "abstract_text": _abstract_text(w.get("abstract_inverted_index"))}
 
 
 def update_openalex(http: Http):
@@ -553,6 +602,7 @@ def update_openalex(http: Http):
             known = {w.get("openalex") for w in prev["works"]}
             out["works"] = prev["works"] + [w for w in out["works"] if w.get("openalex") not in known]
             out["complete"] = True
+        _add_vectors(out["works"], prev)
         save_json(DATA / "openalex.json", out)
         STATUS["openalex"] = {"ok": True, "works": len(out["works"]), "keyed": bool(key),
                               "at": out["fetched"]}

@@ -69,10 +69,14 @@ done
 echo "✓ Logged in"
 
 # 4. Upload; tried a second time if the connection breaks off.
+#    The language model (assets/ai, about 20 MB) is sent only when its files change in size,
+#    not on every run.
 upload() { lftp -c "${SETTINGS}
 open --env-password -u '${USER_}' -p ${PORT} ${SCHEME}://${HOST};
 mkdir -p -f '${DIR}';
-mirror --reverse --no-perms --parallel=4 --verbose=1 _site/ '${DIR}';
+mirror --reverse --no-perms --parallel=4 --verbose=1 --exclude '^assets/ai/' _site/ '${DIR}';
+mkdir -p -f '${DIR}/assets/ai';
+mirror --reverse --no-perms --parallel=2 --verbose=1 --ignore-time _site/assets/ai/ '${DIR}/assets/ai';
 "; }
 if ! upload; then
   echo "Upload interrupted; trying again in ${PAUSE} seconds."

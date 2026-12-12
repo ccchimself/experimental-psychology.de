@@ -36,9 +36,9 @@ def _venue(v: str) -> str:
     return "i-Perception" if v.strip().lower() == "i-perception" else v.strip()
 
 
-def build_index(records: list[dict], oa: dict) -> tuple[str, int] | None:
+def build_index(records: list[dict], oa: dict) -> tuple[str, int, bytes | None] | None:
     works = {w.get("openalex"): w for w in (oa.get("works") or []) if w.get("openalex")}
-    docs = []
+    docs, sources = [], []
     for r in records:
         label = TYPES.get(r.get("type"))
         title = (r.get("title") or "").strip()
@@ -74,10 +74,79 @@ def build_index(records: list[dict], oa: dict) -> tuple[str, int] | None:
             "k": "; ".join(x for x in kw if x),
             "w": w.get("abstract_terms") or "",
         })
+        sources.append(w)
     if len(docs) < 5:
         return None
-    text = json.dumps({"n": len(docs), "docs": docs}, ensure_ascii=False, separators=(",", ":"))
-    return text, len(docs)
+    data = {"n": len(docs), "docs": docs}
+    vectors = None
+    try:
+        vectors = _vectors(docs, sources)
+    except Exception as exc:                        # the box still works with words
+        print(f"ask: language model skipped ({exc})")
+    if vectors:
+        data["ai"] = _ai_files(vectors)
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return text, len(docs), vectors
+
+
+def ai_bytes() -> int:
+    """Download size of the language model for a first-time visitor."""
+    import ai
+    return sum((ai.AI / n).stat().st_size for n in ("ort.wasm.bundle.min.js", "ort-wasm.bin", "model.bin", "vocab.txt"))
+
+
+def _ai_files(vectors: bytes) -> dict:
+    import ai
+    files = {"ort": ["ort-loader.js", "ort.wasm.bundle.min.js"], "wasm": ["ort-wasm.bin"],
+             "model": ["model.bin"], "vocab": ["vocab.txt"]}
+    out, total = {}, len(vectors)
+    for key, names in files.items():
+        h = hashlib.sha1()
+        for n in names:
+            b = (ai.AI / n).read_bytes()
+            h.update(b)
+            total += len(b) if n != "ort-loader.js" else 0
+        out[key] = f"assets/ai/{names[0]}?v={h.hexdigest()[:10]}"
+    out["vectors"] = f"assets/data/ask-vectors.bin?v={version(vectors.hex())}"
+    out["dim"], out["bytes"] = ai.DIM, total
+    return out
+
+
+def _vectors(docs: list[dict], sources: list[dict]) -> bytes | None:
+    """One sentence vector per paper: title + abstract where OpenAlex has the
+    abstract (computed in update.py), else title + keywords and topics (here)."""
+    import ai
+    if not ai.available():
+        return None
+    import numpy as np
+    cache_file = ai.ROOT / "data" / "ai-vectors.json"
+    try:
+        cache = json.loads(cache_file.read_text(encoding="utf-8"))
+    except Exception:
+        cache = {}
+    keep, enc, made, rows = {}, None, 0, []
+    for d, w in zip(docs, sources):
+        if w.get("vec") and ai.current(w.get("vec_key")):
+            rows.append(ai.unpack(w["vec"]))
+            continue
+        text = d["t"] + (". " + d["k"] if d["k"] else "")
+        k = ai.text_key(text)
+        if k in cache:
+            packed = cache[k]
+        else:
+            if enc is None:
+                enc = ai.Encoder()
+            packed, made = ai.pack(enc.encode(text)), made + 1
+        keep[k] = packed
+        rows.append(ai.unpack(packed))
+    m = np.vstack(rows).astype(np.float32)
+    m /= np.linalg.norm(m, axis=1, keepdims=True)
+    scale = np.abs(m).max(axis=1).astype(np.float32)
+    q = np.clip(np.rint(m / scale[:, None] * 127), -127, 127).astype(np.int8)
+    cache_file.write_text(json.dumps(keep, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    if made:
+        print(f"ask: {made} new title vectors")
+    return scale.astype("<f4").tobytes() + q.tobytes()
 
 
 def version(text: str) -> str:

@@ -15,7 +15,7 @@ to your ALL-INKL web space. You maintain almost nothing by hand.
 | Top-1 % / top-10 % papers, co-author countries, open-access share | OpenAlex | Nothing |
 | Scientometrics section: citations, journals pie chart, topic network, co-author network, world map | Google Scholar, OpenAlex (topics, countries) and your Word list (journals, co-authors) | Nothing; journal names are merged ignoring case and punctuation, so fix misspellings in the Word list |
 | Journal articles per year, number of co-authors | Your Word list | Nothing |
-| “Ask” box (papers on a topic, with citations, open access and DOI) | Your Word list, plus OpenAlex keywords, topics, abstracts and citation counts | Nothing |
+| “Ask” box (papers on a topic, with citations, open access and DOI) | Your Word list, plus OpenAlex keywords, topics, abstracts and citation counts; a language model ranks by meaning | Nothing |
 | Press and news | The department news feed on uni-bamberg.de (`/allgpsych/news/`) | Nothing, as long as the department posts the item there |
 | Podcast | The Psychokalypse RSS feed | Nothing |
 | Talks | “Invited presentations” and “Public symposiums” in the Word list | Nothing |
@@ -58,17 +58,31 @@ private details out of it.
 
 At the top of *Publications*, visitors describe a topic in a sentence (in
 English or German) and get your papers on it, best match first, each with
-citations (also per year), open access and DOI. The ranking works with the
-words the question shares with titles, OpenAlex keywords and topics, and
-abstracts; related words from your fields count too (for example “face
-blindness” finds prosopagnosia, “Kunst” finds art). It runs in the visitor's
-browser, so questions are never sent anywhere, and it needs no account or
-paid service.
+citations (also per year), open access and DOI. Two things rank the papers:
+
+- **Meaning.** A small language model (all-MiniLM-L6-v2, about 21 MB) runs in
+  the visitor's browser. The browser loads it from your own web space when
+  someone asks the first question and keeps it for later visits. The weekly job
+  computes each paper's vector (from title and abstract) with the same model;
+  they are stored in `data/openalex.json` and `data/ai-vectors.json`.
+- **Words** the question shares with titles, OpenAlex keywords and topics, and
+  abstracts, including related words from your fields (for example “face
+  blindness” finds prosopagnosia, “Kunst” finds art).
+
+Nothing typed leaves the browser, and there is no account or paid service. With
+a slow connection or data saving switched on, the box ranks by words and offers
+the model with a button; a browser that cannot run the model ranks by words.
+When no paper fits well, the box says so instead of pretending.
+
+The model files are in `assets/ai/` (the official int8 ONNX file, compressed,
+ONNX Runtime Web and the vocabulary; licences in `NOTICE.txt`). They are sent
+to the web space only when they change, not on every run. The privacy page has
+a paragraph on the box.
 
 A question can be shared as a link:
 `https://www.experimental-psychology.de/?ask=face+masks+and+emotions`.
 
-Abstracts are stored only as an unordered list of words (`data/openalex.json`),
+Abstracts are stored only as an unordered list of words and as vectors,
 enough for matching without republishing the publishers' text.
 
 ## Let ORCID fill itself

@@ -501,7 +501,7 @@
     return out;
   }
 
-  /* related words: [weight, words that belong together] (German words are translations) */
+  /* related words: [weight, words that belong together] */
   var RELATED = [
     [.9, "perception perceive perceived perceptual percept"], [.9, "recognition recognize recognizing"],
     [.9, "face faces facial"], [.9, "illusion illusions illusory"], [.9, "conspiracy conspiracies conspiratorial conspiracist"],
@@ -516,31 +516,39 @@
     [.9, "prosopagnosia prosopagnosic"], [.9, "shape shapes"], [.85, "space spatial"], [.9, "stutter stuttering"],
     [.9, "creativity creative"], [.85, "familiarity familiar exposure"], [.9, "ambiguity ambiguous"],
     [.85, "eye eyes gaze"], [.6, "beauty beautiful aesthetic aesthetics attractiveness liking appreciation preference"],
-    [.6, "design product products"], [.6, "innovation creativity"], [.55, "emotion affect expression"],
-    [.9, "gesicht gesichter face"], [.9, "gesichtsblindheit prosopagnosie prosopagnosia"], [.9, "wahrnehmung wahrnehmen perception"],
-    [.9, "kunst kunstwerk kunstwerke malerei gemaelde art artwork painting"], [.9, "schoenheit schoen beauty beautiful"],
-    [.9, "aesthetik aesthetisch aesthetic"], [.8, "gefallen gefaellt liking preference"], [.9, "auto autos fahrzeug fahrzeuge car vehicle"],
-    [.9, "maske masken mask"], [.9, "gefuehl gefuehle emotionen emotion"], [.9, "verschwoerung verschwoerungen verschwoerungstheorie verschwoerungstheorien conspiracy"],
-    [.9, "taeuschung taeuschungen illusion"], [.9, "mond moon"], [.9, "musik music"], [.85, "klang geraeusch geraeusche auditory sound"],
-    [.9, "geschmack schmecken taste"], [.85, "essen lebensmittel nahrung food"], [.9, "bier beer"], [.9, "wein wine"],
-    [.85, "neuheit innovationen innovation novelty"], [.9, "kreativitaet kreativ creativity"], [.9, "farbe farben color"],
-    [.85, "tasten tastsinn haptik haptic touch"], [.9, "karte karten landkarte map"], [.85, "raum raeumlich spatial space"],
-    [.85, "gedaechtnis erinnerung memory"], [.9, "aufmerksamkeit attention"], [.85, "erkennen erkennung recognition"],
-    [.9, "kinder kind children"], [.9, "stottern stuttering"], [.85, "sprache language speech"], [.85, "schrift schriftart typography font"],
-    [.85, "lehre lernen studierende teaching learning"], [.9, "statistik statistics"], [.9, "nachhaltigkeit nachhaltig sustainability"],
-    [.85, "bewegung motion movement"], [.85, "mode kleidung fashion clothing"], [.85, "werbung advertising"], [.9, "museen ausstellung museum exhibition"]
+    [.6, "design product products"], [.6, "innovation creativity"], [.55, "emotion affect expression"]
+  ];
+  /* German -> English (for the word search and, as a gloss, for the language model) */
+  var TRANS = [
+    ["gesicht gesichter", "face"], ["gesichtsblindheit prosopagnosie", "prosopagnosia"], ["wahrnehmung wahrnehmen", "perception"],
+    ["kunst kunstwerk kunstwerke malerei gemaelde", "art painting"], ["schoenheit schoen", "beauty"], ["aesthetik aesthetisch", "aesthetic"],
+    ["gefallen gefaellt", "liking preference"], ["auto autos fahrzeug fahrzeuge", "car vehicle"], ["maske masken", "mask"],
+    ["gefuehl gefuehle emotionen", "emotion"], ["verschwoerung verschwoerungen verschwoerungstheorie verschwoerungstheorien", "conspiracy"],
+    ["taeuschung taeuschungen", "illusion"], ["mond", "moon"], ["musik", "music"], ["klang geraeusch geraeusche", "sound"],
+    ["geschmack schmecken", "taste"], ["essen lebensmittel nahrung", "food"], ["bier", "beer"], ["wein", "wine"],
+    ["neuheit innovationen", "innovation novelty"], ["kreativitaet kreativ", "creativity"], ["farbe farben", "color"],
+    ["tasten tastsinn haptik", "haptic touch"], ["karte karten landkarte", "map"], ["raum raeumlich", "space"],
+    ["gedaechtnis erinnerung", "memory"], ["aufmerksamkeit", "attention"], ["erkennen erkennung", "recognition"],
+    ["kinder kind", "children"], ["stottern", "stuttering"], ["sprache", "language"], ["schrift schriftart", "typography font"],
+    ["lehre lernen studierende", "teaching learning"], ["statistik", "statistics"], ["nachhaltigkeit nachhaltig", "sustainability"],
+    ["bewegung", "motion"], ["mode kleidung", "fashion clothing"], ["werbung", "advertising"], ["museen ausstellung", "museum exhibition"],
+    ["glaube glauben", "belief"], ["entscheidung entscheidungen", "decision"], ["menschen mensch", "people"], ["wissenschaft", "science"]
   ];
   var PHRASES = [["face blindness", "prosopagnosia"], ["fake news", "misinformation"]];   // two words, one meaning
-  var REL = {}, PHR = [];
-  RELATED.forEach(function (g) {
-    var st = terms(g[1]);
+  var REL = {}, PHR = [], GLOSS = {};
+  function relate(st, w) {
     st.forEach(function (a) {
       st.forEach(function (b) {
         if (a === b) return;
         var list = REL[a] || (REL[a] = {});
-        list[b] = Math.max(list[b] || 0, g[0]);
+        list[b] = Math.max(list[b] || 0, w);
       });
     });
+  }
+  RELATED.forEach(function (g) { relate(terms(g[1]), g[0]); });
+  TRANS.forEach(function (t) {
+    relate(terms(t[0] + " " + t[1]), 0.9);
+    terms(t[0]).forEach(function (s) { GLOSS[s] = t[1]; });
   });
   PHRASES.forEach(function (p) { PHR.push([terms(p[0]), terms(p[1])]); });
 
@@ -557,7 +565,7 @@
       var seen = {};
       [t, k, w, v].forEach(function (l) { l.forEach(function (x) { if (!seen[x]) { seen[x] = 1; df[x] = (df[x] || 0) + 1; } }); });
     });
-    index = { docs: docs, df: df, n: docs.length, avg: sum / Math.max(1, docs.length), vocab: Object.keys(df) };
+    index = { docs: docs, df: df, n: docs.length, avg: sum / Math.max(1, docs.length), vocab: Object.keys(df), ai: data.ai || null };
   }
   function idf(t) {           // rare words tell more about a topic than common ones
     var n = index.df[t] || 0;
@@ -602,20 +610,21 @@
 
   function search(q) {
     var all = parse(q), groups = all.filter(function (g) { return g.weight > 0; });
-    if (!groups.length) return { words: all, hits: [], full: true };
+    if (!groups.length) return { words: all, hits: [], all: [], full: true };
     var k1 = 1.2, b = 0.45, out = [], total = 0, best = 0;
     groups.forEach(function (g) { total += g.weight; });
     index.docs.forEach(function (d, di) {
-      var s = 0, cover = 0, hit = [], f = d._f, lnorm = k1 * (1 - b + b * d._len / index.avg);
+      var s = 0, cover = 0, strong = 0, hit = [], f = d._f, lnorm = k1 * (1 - b + b * d._len / index.avg);
       groups.forEach(function (g) {
-        var top = 0, sum = 0;
+        var top = 0, sum = 0, inTitle = false;
         for (var t in g.terms) {
           var tf = 3 * (f.t[t] || 0) + 2 * (f.k[t] || 0) + (f.w[t] || 0) + 0.5 * (f.v[t] || 0);
           if (!tf) continue;
+          if (f.t[t] || f.k[t]) inTitle = true;
           var x = g.terms[t] * idf(t) * tf * (k1 + 1) / (tf + lnorm);
           sum += x; if (x > top) top = x;
         }
-        if (top) { s += top + 0.3 * (sum - top); cover += g.weight; hit.push(g); }
+        if (top) { s += top + 0.3 * (sum - top); cover += g.weight; hit.push(g); if (inTitle) strong += g.weight; }
       });
       if (!s) return;
       for (var i = 0; i + 1 < groups.length; i++) {       // words that stand together in the title
@@ -625,13 +634,14 @@
       }
       s *= 0.35 + 0.65 * cover / total;                   // covering the rare, telling words counts most
       s *= 1 + 0.06 * Math.log(1 + (d.c || 0));          // a slight preference for well-cited papers
-      out.push([s, di, cover / total, hit]);
+      out.push([s, di, cover / total, hit, strong / total]);    // [4]: share found in title or keywords
     });
     out.sort(function (x, y) { return y[0] - x[0]; });
-    if (!out.length) return { words: groups, hits: [], full: true };
-    var lead = out[0], used = groups.filter(function (g) { return lead[3].indexOf(g) >= 0; });
+    if (!out.length) return { words: groups, hits: [], all: [], full: true };
+    var lead = out[0], used = groups.filter(function (g) { return lead[3].indexOf(g) >= 0; }), all = out.slice();
     out = out.filter(function (x) { return x[0] >= 0.25 * lead[0]; }).slice(0, MAX);
-    return { words: lead[2] >= 0.6 ? used : groups, hits: out, full: lead[2] >= 0.6 };
+    var strongFull = all.some(function (x) { return x[4] >= 0.6; });
+    return { words: lead[2] >= 0.6 ? used : groups, hits: out, all: all, full: lead[2] >= 0.6, strongFull: strongFull };
   }
 
   /* ---- results ---- */
@@ -690,20 +700,255 @@
     status.textContent = "";
     parts.forEach(function (x) { status.appendChild(typeof x === "string" ? document.createTextNode(x) : el("b", null, x[0])); });
   }
+  function wordsOf(r, join) {
+    var words = [];
+    r.words.forEach(function (g, i) { if (i) words.push(i === r.words.length - 1 ? join : ", "); words.push([g.word]); });
+    return words;
+  }
+  function howMany(n) { return n === 1 ? "One paper" : n + (n === MAX ? " best papers" : " papers"); }
   function show(q) {
-    var r = search(q);
+    var r = search(q), aiOn = aiUsable() && AI.state !== "failed";
     hits = r.hits;
     render(true);
-    if (!r.words.length) { say(["Please describe a topic in a few words, for example faces, art, design or illusions."]); return; }
-    if (!hits.length) { say(["No publication matches these words. Try other or fewer words, for example faces, art, design or illusions."]); return; }
-    var words = [];
-    r.words.forEach(function (g, i) { if (i) words.push(i === r.words.length - 1 ? (r.full ? " and " : " or ") : ", "); words.push([g.word]); });
-    if (r.full || r.words.length < 2) {
-      say([hits.length === 1 ? "One paper" : hits.length + (hits.length === MAX ? " best papers" : " papers"), " on "]
-        .concat(words, [", best match first."]));
-    } else {
-      say(["No paper covers your whole question. These share some of its words: "].concat(words, [", best match first."]));
+    if (!r.words.length) { say(["Please describe a topic in a few words, for example faces, art, design or illusions."]); }
+    else if (!hits.length && !aiOn) { say(["No publication matches these words. Try other or fewer words, for example faces, art, design or illusions."]); }
+    else if (!hits.length) { say(["Looking for papers close in meaning…"]); }
+    else if (r.full || r.words.length < 2) { say([howMany(hits.length), " on "].concat(wordsOf(r, " and "), [", best match first."])); }
+    else { say(["No paper covers your whole question. These share some of its words: "].concat(wordsOf(r, " or "), [", best match first."])); }
+    if (!r.words.length || !aiOn) return;
+    if (AI.state === "ready") refine(q, r);
+    else if (AI.state !== "failed" && (AI.state === "loading" || !thrifty())) aiStart().then(function () { if (q === lastQ) refine(q, r); }, function () {
+      if (q === lastQ && !hits.length) say(["No publication matches these words. Try other or fewer words, for example faces, art, design or illusions."]);
+    });
+    else if (AI.state !== "failed") offer(q, r);
+  }
+  function refine(q, r) {
+    embed(q).then(function (qv) {
+      if (q !== lastQ) return;
+      var b = blend(r, similarities(qv), german(q));
+      hits = b.hits;
+      render(true);
+      if (!hits.length) { say(["No publication matches your question. Try other words, for example faces, art, design or illusions."]); return; }
+      var parts = b.close ? [howMany(hits.length), ", best match first, ranked by meaning"]
+                          : ["No paper is a close match. These come closest, ranked by meaning"];
+      if (r.words.length && r.all.length) parts = parts.concat([" and by the words "], wordsOf(r, r.full ? " and " : " or "));
+      say(parts.concat(["."]));
+    }).catch(function (e) { if (window.console) console.warn("ask: language model", e); });
+  }
+
+  /* ---- language model: all-MiniLM-L6-v2 (int8 ONNX) in the browser ---------
+     Papers were embedded with the same files when the site was built; here only
+     the question is embedded. Everything stays on this computer. */
+  var AI = { state: "", promise: null, ort: null, sess: null, vocab: null, vec: null, scale: null, dim: 384 };
+  var aiNote = row.querySelector(".ask-ai"), reP, reC, reMn;
+  try { reP = new RegExp("\\p{P}", "u"); reC = new RegExp("\\p{C}", "u"); reMn = new RegExp("\\p{Mn}", "gu"); } catch (e) { reP = null; }
+  function aiUsable() {
+    return !!(index && index.ai && reP && window.WebAssembly && window.BigInt64Array && window.DecompressionStream && window.Blob);
+  }
+  function thrifty() {
+    var c = navigator.connection;
+    return !!(c && (c.saveData || /2g/.test(c.effectiveType || "")));
+  }
+  function note(text, button) {
+    if (!aiNote) return;
+    aiNote.textContent = text || "";
+    if (button) aiNote.appendChild(button);
+    aiNote.hidden = !text && !button;
+  }
+  function offer(q, r) {
+    var b = el("button", null, "Use the language model (" + mb(index.ai.bytes) + ")");
+    b.type = "button";
+    b.addEventListener("click", function () { aiStart().then(function () { if (lastQ) refine(lastQ, search(lastQ)); }, function () {}); });
+    note("Your connection looks slow, so results are ranked by words only. ", b);
+  }
+  function mb(n) { return Math.round(n / 1e6) + " MB"; }
+  function readAll(resp, tick) {
+    if (!resp.body || !resp.body.getReader) return resp.arrayBuffer().then(function (b) { tick(b.byteLength); return b; });
+    var reader = resp.body.getReader(), parts = [], size = 0;
+    function pump() {
+      return reader.read().then(function (x) {
+        if (x.done) {
+          var out = new Uint8Array(size), o = 0;
+          parts.forEach(function (p) { out.set(p, o); o += p.length; });
+          return out.buffer;
+        }
+        parts.push(x.value); size += x.value.length; tick(x.value.length);
+        return pump();
+      });
     }
+    return pump();
+  }
+  function bytes(url, tick) {                   // from the browser's cache after the first visit
+    function net() { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r; }); }
+    var got = window.caches ? caches.open("ccc-ask-model").then(function (c) {
+      return c.match(url).then(function (hit) {
+        return hit || net().then(function (r) { c.put(url, r.clone()).catch(function () {}); return r; });
+      });
+    }).catch(net) : net();
+    return got.then(function (r) { return readAll(r, tick); }).then(function (buf) {
+      var b = new Uint8Array(buf);
+      if (b[0] !== 0x1f || b[1] !== 0x8b) return buf;          // already unpacked
+      return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    });
+  }
+  function ortModule(url) {
+    return new Promise(function (ok, fail) {
+      if (window.cccOrt) return ok(window.cccOrt);
+      var t = setTimeout(function () { fail(new Error("runtime did not load")); }, 60000);
+      window.addEventListener("ccc-ort", function () { clearTimeout(t); ok(window.cccOrt); }, { once: true });
+      var s = document.createElement("script");
+      s.type = "module"; s.src = url;
+      s.onerror = function () { clearTimeout(t); fail(new Error("runtime did not load")); };
+      document.head.appendChild(s);
+    });
+  }
+  function aiStart() {
+    if (AI.promise) return AI.promise;
+    var A = index.ai, got = 0, shown = -1;
+    AI.state = "loading";
+    function tick(n) {
+      got += n;
+      if (AI.state !== "loading") return;
+      var pct = Math.min(99, Math.floor(100 * got / A.bytes));
+      if (pct !== shown) { shown = pct; note("Loading the language model (" + mb(A.bytes) + ", only once): " + pct + " %"); }
+    }
+    tick(0);
+    AI.promise = Promise.all([
+      ortModule(A.ort), bytes(A.wasm, tick), bytes(A.model, tick),
+      bytes(A.vocab, tick), bytes(A.vectors, tick)
+    ]).then(function (x) {
+      var ort = x[0];
+      ort.env.wasm.numThreads = 1;
+      ort.env.wasm.proxy = false;
+      ort.env.wasm.wasmBinary = x[1];
+      ort.env.logLevel = "error";
+      var words = new TextDecoder().decode(x[3]).split("\n"), vocab = {};
+      for (var i = 0; i < words.length; i++) if (words[i]) vocab[words[i].replace(/\r$/, "")] = i;
+      var n = index.n, d = A.dim;
+      if (x[4].byteLength !== n * 4 + n * d) throw new Error("vectors do not fit the index");
+      AI.ort = ort; AI.vocab = vocab; AI.dim = d;
+      AI.scale = new Float32Array(x[4], 0, n);
+      AI.vec = new Int8Array(x[4], n * 4, n * d);
+      return ort.InferenceSession.create(new Uint8Array(x[2]), { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+    }).then(function (sess) {
+      AI.sess = sess; AI.state = "ready";
+      note("");
+    }).catch(function (e) {
+      AI.state = "failed";
+      note("");
+      if (window.console) console.warn("ask: language model not available", e);
+      throw e;
+    });
+    return AI.promise;
+  }
+
+  /* BERT (uncased) word pieces, exactly as the Python side (HF tokenizers) cuts them */
+  function cjk(cp) {
+    return (cp >= 0x4E00 && cp <= 0x9FFF) || (cp >= 0x3400 && cp <= 0x4DBF) || (cp >= 0x20000 && cp <= 0x2A6DF) ||
+      (cp >= 0x2A700 && cp <= 0x2B73F) || (cp >= 0x2B740 && cp <= 0x2B81F) || (cp >= 0x2B920 && cp <= 0x2CEAF) ||
+      (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0x2F800 && cp <= 0x2FA1F);
+  }
+  function space(cp) {
+    return (cp >= 9 && cp <= 13) || cp === 32 || cp === 0x85 || cp === 0xA0 || cp === 0x1680 || (cp >= 0x2000 && cp <= 0x200A) ||
+      cp === 0x2028 || cp === 0x2029 || cp === 0x202F || cp === 0x205F || cp === 0x3000;
+  }
+  function punct(ch, cp) {
+    return (cp >= 33 && cp <= 47) || (cp >= 58 && cp <= 64) || (cp >= 91 && cp <= 96) || (cp >= 123 && cp <= 126) || reP.test(ch);
+  }
+  function pieces(text, max) {
+    var clean = "", chars = Array.from(String(text));
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i], cp = ch.codePointAt(0);
+      if (cp === 0 || cp === 0xFFFD) continue;
+      if (space(cp)) clean += " ";
+      else if (reC.test(ch)) continue;
+      else if (cjk(cp)) clean += " " + ch + " ";
+      else clean += ch;
+    }
+    clean = clean.normalize("NFD").replace(reMn, "").toLowerCase();
+    var words = [], w = "";
+    Array.from(clean).forEach(function (ch) {
+      var cp = ch.codePointAt(0);
+      if (space(cp)) { if (w) words.push(w); w = ""; }
+      else if (punct(ch, cp)) { if (w) words.push(w); words.push(ch); w = ""; }
+      else w += ch;
+    });
+    if (w) words.push(w);
+    var ids = [AI.vocab["[CLS]"]], unk = AI.vocab["[UNK]"];
+    for (var k = 0; k < words.length && ids.length < max - 1; k++) {
+      var cs = Array.from(words[k]);
+      if (cs.length > 100) { ids.push(unk); continue; }
+      var start = 0, sub = [], bad = false;
+      while (start < cs.length) {
+        var end = cs.length, cur = null;
+        while (start < end) {
+          var piece = (start ? "##" : "") + cs.slice(start, end).join("");
+          if (AI.vocab[piece] !== undefined) { cur = AI.vocab[piece]; break; }
+          end--;
+        }
+        if (cur === null) { bad = true; break; }
+        sub.push(cur); start = end;
+      }
+      if (bad) ids.push(unk);
+      else for (var j = 0; j < sub.length && ids.length < max - 1; j++) ids.push(sub[j]);
+    }
+    ids.push(AI.vocab["[SEP]"]);
+    return ids;
+  }
+  function german(q) {
+    var t = tokens(q), n = 0;
+    t.forEach(function (w) { if (/^(der|die|das|und|ist|wie|wir|nicht|ein|eine|mit|von|fuer|auf|ich|sie|es|sich|werden|warum|welche|gibt|ueber|zum|zur|im|dem|den|des)$/.test(w)) n++; });
+    return n >= 2 || (n >= 1 && /[äöüß]/i.test(q));
+  }
+  function embed(q) {
+    var text = q;
+    if (german(q)) {                                 // the model reads English: add translations
+      var extra = [];
+      terms(q).forEach(function (s) { if (GLOSS[s]) extra.push(GLOSS[s]); });
+      if (extra.length) text = extra.join(" ") + ". " + q;
+    }
+    var ids = pieces(text, 256), n = ids.length, T = AI.ort.Tensor;
+    var a = new BigInt64Array(n), m = new BigInt64Array(n), z = new BigInt64Array(n), one = BigInt(1);
+    for (var i = 0; i < n; i++) { a[i] = BigInt(ids[i]); m[i] = one; }
+    return AI.sess.run({ input_ids: new T("int64", a, [1, n]), attention_mask: new T("int64", m, [1, n]),
+                         token_type_ids: new T("int64", z, [1, n]) }).then(function (out) {
+      var h = out.last_hidden_state.data, d = AI.dim, v = new Float32Array(d), len = 0;
+      for (var t = 0; t < n; t++) for (var k = 0; k < d; k++) v[k] += h[t * d + k];
+      for (var k2 = 0; k2 < d; k2++) len += v[k2] * v[k2];
+      len = Math.sqrt(len) || 1;
+      for (var k3 = 0; k3 < d; k3++) v[k3] /= len;
+      return v;
+    });
+  }
+  function similarities(qv) {
+    var n = index.n, d = AI.dim, out = new Float32Array(n), V = AI.vec;
+    for (var i = 0; i < n; i++) {
+      var s = 0, o = i * d;
+      for (var k = 0; k < d; k++) s += qv[k] * V[o + k];
+      out[i] = s * AI.scale[i] / 127;
+    }
+    return out;
+  }
+  function blend(r, sims, de) {
+    var n = sims.length, order = [];
+    for (var i = 0; i < n; i++) order.push(i);
+    order.sort(function (x, y) { return sims[y] - sims[x]; });
+    var top = sims[order[0]], s40 = sims[order[Math.min(n - 1, 39)]], med = sims[order[n >> 1]];
+    var lex = new Float32Array(n), ltop = 0;
+    r.all.forEach(function (x) { lex[x[1]] = x[0]; if (x[0] > ltop) ltop = x[0]; });
+    if (!ltop && top < 0.35) return { hits: [] };              // nothing close in words or meaning
+    if (top < 0.3 && !r.strongFull) return { hits: [] };        // off-topic: only stray words in common
+    var sure = Math.max(0.25, Math.min(1, (top - med - 0.2) / 0.25));
+    var A = 0.65 * sure * (de ? 0.6 : 1), out = [];
+    if (!r.strongFull) A = Math.max(A, 0.5);                    // weak word evidence: meaning has at least an equal say
+    for (var j = 0; j < n; j++) {
+      var sn = Math.max(0, Math.min(1, (sims[j] - s40) / Math.max(1e-6, top - s40)));
+      var f = ltop ? A * sn + (1 - A) * lex[j] / ltop : sn;
+      if (f > 0) out.push([f * (1 + 0.04 * Math.log(1 + (index.docs[j].c || 0))), j]);
+    }
+    out.sort(function (x, y) { return y[0] - x[0]; });
+    var best = out.length ? out[0][0] : 0;
+    return { hits: out.filter(function (x) { return x[0] >= 0.4 * best; }).slice(0, MAX), close: top >= 0.5 || (r.strongFull && top >= 0.3) };
   }
 
   function load() {
