@@ -621,7 +621,8 @@ def print_context(ctx, pubs, talks, content, scholar, n_projects):
         cur[1].append(t)
     projects = [(k, v) for k, v in ctx["archive"]]
     return {"figures": figures, "cats": cats, "talks": tk, "talk_years": talk_years,
-            "projects": projects, "memberships": content.get("memberships", []),
+            "projects": projects, "memberships": _members(content, "science"),
+            "commercial": _members(content, "commercial"), "societal": _members(content, "societal"),
             "as_of": fmt_date(dt.date.today().isoformat()),
             "pubs_file": "publications-CCC.pdf"}
 
@@ -639,6 +640,15 @@ def _safe(fn, what):
     except Exception as exc:
         print(f"{what}: skipped ({exc})")
         return None
+
+
+def _members(content: dict, kind: str) -> list[dict]:
+    """Rows of the Memberships tab by group: 'science' (or empty), 'commercial',
+    'societal' (the older group 'beyond' counts as societal)."""
+    def group(m):
+        g = (m.get("group") or "science").strip().lower()
+        return "societal" if g == "beyond" else g
+    return [m for m in content.get("memberships", []) if group(m) == kind]
 
 
 def asset_versions() -> dict:
@@ -782,8 +792,9 @@ def main():
         cur_projects=cur_projects, hi_projects=hi_projects, archive=archive, n_projects=n_projects,
         honours=honours, rank=rank_info, spark=spark,
         editorial=content.get("editorial", []), boards=content.get("boards", []),
-        memberships=[m for m in content.get("memberships", []) if m.get("group") != "beyond"],
-        beyond=[m for m in content.get("memberships", []) if m.get("group") == "beyond"],
+        memberships=_members(content, "science"),
+        commercial=_members(content, "commercial"),
+        societal=_members(content, "societal"),
         upcoming=upcoming, recent=recent, talk_years=talk_years, n_talks=len(talks),
         press=press, press_initial=(cfg.get("display") or {}).get("press_initial", 8),
         topics=content.get("media_topics", []), media_counts=media_counts, notable=notable,

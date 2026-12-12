@@ -35,6 +35,7 @@ If a source is down, the site keeps the last good data. Nothing is ever emptied.
 | Add a press item | If the department posts it on the uni news page, nothing. Otherwise add a row in the **Press** tab |
 | Add a talk | It comes with the Word list. For a talk not yet in the list, use **Talks extra** |
 | Add a project, honour, editorial role or board | One row in **Projects**, **Honours**, **Editorial** or **Boards** |
+| Add a membership or a role beyond academia | One row in **Memberships** with the group `science` (societies), `commercial` (companies) or `societal` (associations, initiatives) |
 | Link a new organisation or company | One row in **Links** with the group `Organisations` |
 | Change the biography or statement | **Profile** tab (`bio`, `statement`, `intro`); a blank line in `bio` starts a new paragraph |
 | Hide a wrong paper or press item | Put its DOI, its URL or part of its title into the **Hide** tab |

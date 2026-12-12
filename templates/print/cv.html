@@ -32,6 +32,12 @@
 {% if memberships %}<h2>Memberships</h2>
 <ul class="rows">{% for m in memberships %}<li><span class="when">{% if m.since %}since {{ m.since }}{% endif %}</span><span>{{ m.role }}, {{ m.organisation|orgs }}</span></li>{% endfor %}</ul>{% endif %}
 
+{% if commercial or societal %}<h2>Beyond academia</h2>
+{% for label, items in [("Commercial", commercial), ("Societal", societal)] if items %}
+<h3>{{ label }}</h3>
+<ul class="rows">{% for m in items %}<li><span class="when">{% if m.since %}since {{ m.since }}{% endif %}</span><span>{{ m.role }}, {{ m.organisation|orgs }}</span></li>{% endfor %}</ul>
+{% endfor %}{% endif %}
+
 {% if projects %}<h2>Funded projects <span class="n">({{ projects|length }})</span></h2>
 {% for cat, items in projects %}
 <h3>{{ cat }}</h3>

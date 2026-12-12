@@ -453,18 +453,27 @@
         </ul>
       </div>
     </div>
-    {% if beyond %}
+  </div>
+</section>
+
+{% if commercial or societal %}
+<!-- ================================================================ BEYOND ACADEMIA -->
+<section class="section" id="beyond" aria-labelledby="h-beyond">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" id="h-beyond">Beyond academia</h2></div>
+    {% for label, items in [("Commercial", commercial), ("Societal", societal)] if items %}
     <div class="row">
-      <h3 class="row-label">Beyond academia</h3>
+      <h3 class="row-label">{{ label }}</h3>
       <div class="row-body">
         <ul class="cols">
-          {% for m in beyond %}<li>{{ m.organisation|orgs }}{% if m.since %}<span class="since">since {{ m.since }}</span>{% endif %}<span class="r">{{ m.role }}</span></li>{% endfor %}
+          {% for m in items %}<li>{{ m.organisation|orgs }}{% if m.since %}<span class="since">since {{ m.since }}</span>{% endif %}<span class="r">{{ m.role }}</span></li>{% endfor %}
         </ul>
       </div>
     </div>
-    {% endif %}
+    {% endfor %}
   </div>
 </section>
+{% endif %}
 
 <!-- ================================================================ TALKS -->
 <section class="section" id="talks" aria-labelledby="h-talks">
