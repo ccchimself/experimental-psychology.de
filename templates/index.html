@@ -256,9 +256,9 @@
         </figure>
         <h4 class="partner-head">All journals</h4>
         <ol class="journal-list" data-pie-list>
-          {% for j in journalpie.rows %}<li data-id="{{ j.id }}"{% if loop.index > 15 %} class="more"{% endif %}><span class="sw" style="--c:{{ j.light }};--cd:{{ j.dark }}"></span><span class="pn">{{ j.name }}</span><span class="pc">{{ j.n }}</span></li>{% endfor %}
+          {% for j in journalpie.rows %}<li data-id="{{ j.id }}"{% if j.n < 3 %} class="more"{% endif %}><span class="sw" style="--c:{{ j.light }};--cd:{{ j.dark }}"></span><span class="pn">{{ j.name }}</span><span class="pc">{{ j.n }}</span></li>{% endfor %}
         </ol>
-        {% if journalpie.rows|length > 15 %}<button type="button" class="partner-toggle journal-toggle" aria-expanded="false">Show all {{ journalpie.n_journals }} journals</button>{% endif %}
+        {% if journalpie.rows|selectattr('n', 'lt', 3)|list %}<button type="button" class="partner-toggle journal-toggle" aria-expanded="false">Show all {{ journalpie.n_journals }} journals</button>{% endif %}
       </div>
     </div>
     {% endif %}
